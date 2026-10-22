@@ -72,11 +72,18 @@ def job_run(root, output, job, phase):
             run('audit', ['audit', '--run', run_path, '--output', str(quality)])
             run('tasks', ['tasks', '--run', run_path, '--output', str(tasks)])
             run('replay', ['replay', '--suite', str(tasks / 'suite.json'), '--output', str(replay)])
-            run('freeze', ['freeze', '--run', run_path, '--quality', str(quality / 'quality.json'),
-                           '--suite', str(tasks / 'suite.json'), '--replay', str(replay / 'replay.json'),
-                           '--output', str(delivery), '--version', output.name + '_' + job['id']])
-            result['delivery'] = str(delivery)
-            result['status'] = 'frozen_development'
+            replay_status = json.loads((replay / 'replay.json').read_text())['status']
+            if replay_status == 'no_accepted_tasks':
+                # Zero yield is a research result, not an execution failure.
+                # Retain the complete run and audit, without claiming a
+                # mechanism-certified release or silently retrying the seed.
+                result['status'] = 'audited_no_mechanism'
+            else:
+                run('freeze', ['freeze', '--run', run_path, '--quality', str(quality / 'quality.json'),
+                               '--suite', str(tasks / 'suite.json'), '--replay', str(replay / 'replay.json'),
+                               '--output', str(delivery), '--version', output.name + '_' + job['id']])
+                result['delivery'] = str(delivery)
+                result['status'] = 'frozen_development'
     except Exception as exc:
         result['status'] = 'failed'
         result['error'] = f'{type(exc).__name__}: {exc}'

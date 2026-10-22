@@ -1,5 +1,7 @@
 # CMNav 数据准备
 
+`proto/data` 的独立研究数据入口为 `research_deliveries/mp3d_oracle_dev_v1/learning.json`，原始运行位于 `research_runs/20261022T151658Z_13aac381/`。完整的消费路径、任务清单、权限与验收结果见 [研究数据交付](../DATA_DELIVERY.md)。场景资产可按 `WORKTREES.md` 从主工作区只读引用；新输出均保存在本目录。
+
 MP3D 已获得访问资格，用户已提供官方 `download_mp.py` 下载入口。CMNav 的场景、任务、下载缓存和数据来源清单统一保存在本目录。
 
 一次 PointNav 运行需要两类文件：场景资源用于渲染和运动，episode 文件指定起点、目标和场景引用。拥有其中一类不足以运行任务。

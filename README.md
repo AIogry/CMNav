@@ -1,5 +1,7 @@
 # CMNav
 
+本 checkout 为 `proto/data`。研究数据开发版 `mp3d_oracle_dev_v1` 已交付：6 条连续轨迹、32 个普通开发任务和 13 个实际重放通过的组合机制任务。数据入口、权限与主线读取示例见 [研究数据交付](DATA_DELIVERY.md)，设计规则见 [研究数据协议](DATA_PROTOCOL.md)。
+
 CMNav 是面向 CML / GCML 视觉导航研究的代码框架。现有环境检查可在 Habitat 中运行 RGB-D PointNav episode；第二阶段已加入固定起点的探索采集、完整轨迹离线读取和场景记忆快照接口。
 
 **当前尚未实现 CML、GCML、视觉状态关联、认知地图学习或导航训练。** 随机策略仅用于检查环境和数据流；其成功率不能作为研究结论。

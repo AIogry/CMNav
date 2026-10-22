@@ -1,0 +1,25 @@
+schema_version: 1
+protocol: oracle_waypoints_v1
+purpose: development
+base_config: mp3d_smoke.yaml
+seed: 104729
+collection:
+  trajectories: 6
+  actions_per_trajectory: 160
+  output_dir: data/research_runs
+  plan_dir: data/research_plans
+planning:
+  candidate_count: 256
+  candidate_cell_m: 0.75
+  max_landmarks: 16
+  landmark_spacing_m: 1.5
+  max_connectors: 8
+execution:
+  arrival_radius_m: 0.2
+  scan_turns: 12
+  revisit_every: 3
+  progress_epsilon_m: 0.05
+  no_progress_actions: 24
+  segment_actions: 96
+  recovery_turns: 2
+  max_selection_failures: 8

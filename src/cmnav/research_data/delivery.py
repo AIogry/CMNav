@@ -1,5 +1,6 @@
 """Seal a development delivery without modifying its completed raw inputs."""
 import json
+import uuid
 from pathlib import Path
 
 from cmnav.collection_config import data_path
@@ -9,7 +10,7 @@ from .common import _now, _save, _sha, source_state
 
 def inventory_roots(roots):
     records = []
-    for label, directory in roots.items():
+    for label, directory in sorted(roots.items()):
         root = Path(directory).resolve()
         for path in sorted(root.rglob("*")):
             if path.is_file():
@@ -42,7 +43,10 @@ def freeze(run, quality_path, suite_path, replay_path, output, version):
     if len(actual_ids) != len(set(actual_ids)) or set(actual_ids) != expected_ids:
         raise ValueError("Replay does not cover each accepted task exactly once")
     output = data_path(root, output)
-    output.mkdir(parents=True, exist_ok=False)
+    if output.exists():
+        raise FileExistsError(f"Delivery already exists: {output}")
+    stage = output.with_name(".pending_" + output.name + "_" + uuid.uuid4().hex[:8])
+    stage.mkdir(parents=True, exist_ok=False)
     roots = {"raw": str(run), "quality": str(quality_path.parent),
              "tasks": str(suite_path.parent), "replay": str(replay_path.parent)}
     inventory = {"roots": roots, "files": inventory_roots(roots)}
@@ -55,8 +59,8 @@ def freeze(run, quality_path, suite_path, replay_path, output, version):
                                   "scene_id": item["scene_id"], "path": str(run / item["path"]),
                                   "actions": item["actions"], "manifest_sha256": item["manifest_sha256"]}
                                  for item in dataset["trajectories"]]}
-    _save(output / "learning.json", learning)
-    _save(output / "inventory.json", inventory)
+    _save(stage / "learning.json", learning)
+    _save(stage / "inventory.json", inventory)
     release = {"schema_version": 1, "dataset_version": version, "created_at": _now(), "status": "frozen_development",
                "learning_manifest": str(output / "learning.json"), "roots": roots,
                "quality_report": str(quality_path), "task_suite": str(suite_path), "privileged_replay_report": str(replay_path),
@@ -74,10 +78,15 @@ def freeze(run, quality_path, suite_path, replay_path, output, version):
                "task_counts": {"ordinary_development": suite["ordinary"]["selected"], "mechanism_candidates": suite["mechanism"]["candidates"],
                                "mechanism_replay_passed": len(actual_ids)},
                "source": source_state(root)}
-    _save(output / "release.json", release)
-    _save(output / "seal.json", {"algorithm": "sha256", "files": {name: _sha(output / name)
+    _save(stage / "release.json", release)
+    _save(stage / "seal.json", {"algorithm": "sha256", "files": {name: _sha(stage / name)
           for name in ("learning.json", "inventory.json", "release.json")}})
-    verify(output)
+    try:
+        verify(stage)
+        stage.rename(output)
+    except BaseException as exc:
+        _save(stage / "failure.json", {"status": "failed", "error": f"{type(exc).__name__}: {exc}"})
+        raise
     return output / "release.json"
 
 

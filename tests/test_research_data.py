@@ -91,7 +91,7 @@ def fake_collection(tmp_path, monkeypatch):
            "environment_config": {"environment": {"rgbd": {}, "forward_step_size": 0.25, "turn_angle": 30}}}
 
     def run():
-        plan = {"config_sha256": digest(cfg), "fingerprints": {}, "navmesh": "mock",
+        plan = {"config_sha256": digest(cfg), "config": cfg, "fingerprints": {}, "navmesh": "mock",
                 "geometry_sha256": "geometry", "root_pose": pose(), "scene_asset": "/mock.glb",
                 "scene_id": "mock", "landmarks": [{"id": i, "position": [i, 0, 0]} for i in range(3)]}
         plan_path = tmp_path / "plan.json"
@@ -248,3 +248,47 @@ def test_inventory_detects_modified_and_added_artifacts(tmp_path):
     artifact.write_bytes(b"changed data")
     with pytest.raises(ValueError, match="inventory changed"):
         verify(root)
+
+
+def test_inventory_independent_of_root_dictionary_order(tmp_path):
+    from cmnav.research_data.delivery import inventory_roots
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.mkdir()
+    b.mkdir()
+    (a / "one").write_bytes(b"one")
+    (b / "two").write_bytes(b"two")
+    assert inventory_roots({"b": b, "a": a}) == inventory_roots({"a": a, "b": b})
+
+
+@pytest.mark.parametrize("reject_verify", [False, True])
+def test_delivery_publication_follows_verification(fake_collection, monkeypatch, reject_verify):
+    from cmnav.research_data import delivery
+    from cmnav.research_data.common import _save, _sha
+    run, cfg, _, _ = fake_collection
+    directory = run()
+    base = Path(cfg["project_root"]) / "data"
+    quality = base / "quality" / "quality.json"
+    suite = base / "tasks" / "suite.json"
+    replay = base / "replay" / "replay.json"
+    _save(quality, {"run_sha256": _sha(directory / "dataset.json"),
+                    "integrity": {"status": "passed", "all_frame_arrays_checked": True}})
+    _save(suite.parent / "mechanism_development.json", {"episodes": [{"episode_id": "m1"}]})
+    _save(suite, {"input_run_sha256": _sha(directory / "dataset.json"), "files": {
+                    "mechanism_development.json": _sha(suite.parent / "mechanism_development.json")},
+                  "ordinary": {"selected": 1}, "mechanism": {"candidates": 1}})
+    _save(replay, {"suite_sha256": _sha(suite), "status": "passed", "tasks": [{"task_id": "m1", "passed": True}],
+                   "action_calls_attempted": 3, "reset_calls_attempted": 1, "wall_seconds": .1})
+    monkeypatch.setattr(delivery, "source_state", lambda root: {"commit": "unit-test"})
+    target = base / "frozen"
+    if reject_verify:
+        def fail_verify(path):
+            raise ValueError("changed during seal")
+        monkeypatch.setattr(delivery, "verify", fail_verify)
+        with pytest.raises(ValueError, match="changed during seal"):
+            delivery.freeze(directory, quality, suite, replay, target, "test-v1")
+        assert not target.exists()
+        assert list(base.glob(".pending_frozen_*/failure.json"))
+    else:
+        delivery.freeze(directory, quality, suite, replay, target, "test-v1")
+        assert delivery.verify(target)["status"] == "passed"
+        assert not list(base.glob(".pending_frozen_*"))

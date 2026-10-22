@@ -9,7 +9,7 @@ import numpy as np
 
 from cmnav.trajectories import TrajectoryReader
 from cmnav.collection_config import data_path
-from .common import (_now, _save, _sha, certified, distance, pose_error,
+from .common import (_now, _save, _sha, certified, distance, pose_error, quaternion_angle,
                      source_state)
 
 
@@ -49,6 +49,10 @@ def load_run(run, *, verify_arrays=False):
         if start["attachment"]:
             attachments.append(start["attachment"])
         rows[tid] = {"truth": truth, "transitions": transitions, "events": events, "path": path}
+    offsets, elapsed = {}, 0
+    for tid, row in rows.items():
+        offsets[tid] = elapsed
+        elapsed += len(row["transitions"])
     for attachment in attachments:
         src_tid, src_index = attachment["source"]
         dst_tid, dst_index = attachment["destination"]
@@ -58,6 +62,11 @@ def load_run(run, *, verify_arrays=False):
         if not certified(a, b):
             raise ValueError("Uncertified reset joint; cannot create identity connection")
         attachment["verified_error"] = pose_error(a, b)
+        attachment["intervening_recorded_actions"] = offsets[dst_tid] - offsets[src_tid] - src_index
+        attachment["rgb_and_depth_identical"] = all(
+            _sha(rows[src_tid]["path"] / "frames" / f"{src_index:06d}.{suffix}") ==
+            _sha(rows[dst_tid]["path"] / "frames" / f"{dst_index:06d}.{suffix}")
+            for suffix in ("rgb.png", "depth.npy"))
     if sum(len(r["transitions"]) for r in rows.values()) != manifest["action_calls_attempted"]:
         raise ValueError("Dataset action accounting mismatch")
     if len(rows) != manifest["reset_calls_attempted"]:
@@ -140,7 +149,13 @@ def audit_run(run, output):
             if waypoint in previous_by_landmark:
                 previous = previous_by_landmark[waypoint]
                 same_traj_revisits.append({"trajectory_id": tid, "waypoint_id": waypoint,
-                                          "gap_actions": visit["observation_index"] - previous["observation_index"]})
+                                          "gap_actions": visit["observation_index"] - previous["observation_index"],
+                                          "view_angle_difference_degrees": quaternion_angle(
+                                              truth[visit["observation_index"]]["rotation_xyzw"],
+                                              truth[previous["observation_index"]]["rotation_xyzw"]),
+                                          "geodesic_separation_m": distance(pf,
+                                              truth[visit["observation_index"]]["position"],
+                                              truth[previous["observation_index"]]["position"])})
             previous_by_landmark[waypoint] = visit
         for a, b in zip(reached, reached[1:]):
             directed_connections.append({"source_waypoint": a["waypoint_id"], "destination_waypoint": b["waypoint_id"],
@@ -205,6 +220,9 @@ def audit_run(run, output):
                      "y_range_m": [min(all_y), max(all_y)], "scope": plan["scope"]},
         "relations": {"weak_components": len({frozenset(g) for g in groups.values()}),
                       "certified_cross_trajectory_joints": len(attachments),
+                      "planned_landmarks": len(plan["landmarks"]),
+                      "landmarks_with_reached_event": sorted({e["waypoint_id"] for row in rows.values()
+                                                             for e in row["events"] if e["kind"] == "waypoint_reached"}),
                       "observed_directed_landmark_connections": directed_connections,
                       "same_trajectory_landmark_revisits": same_traj_revisits,
                       "cross_trajectory_candidate_overlap": overlap},

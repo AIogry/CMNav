@@ -35,6 +35,7 @@ def fake_collection(tmp_path, monkeypatch):
 
     class Environment:
         bad_reset = False
+        fail_on_step = None
         def __init__(self, config, starts):
             self.start = starts[0]
             self.simulator = type("Sim", (), {"pathfinder": Pathfinder()})()
@@ -45,10 +46,14 @@ def fake_collection(tmp_path, monkeypatch):
                     "depth": np.ones((2, 2), dtype=np.float32)}
 
         def reset(self):
+            self.steps = 0
             self.x = self.start["start_position"][0] + (0.1 if self.bad_reset else 0)
             return self.observation()
 
         def step(self, action):
+            self.steps += 1
+            if self.steps == self.fail_on_step:
+                raise RuntimeError("simulator failure")
             if action == "MOVE_FORWARD":
                 self.x += 0.25
             return self.observation()
@@ -156,6 +161,20 @@ def test_reset_mismatch_aborts_without_inventing_data(fake_collection):
     assert manifest["trajectories"] == []
 
 
+def test_failed_action_call_remains_counted_and_partial_data_excluded(fake_collection):
+    run, cfg, environment, _ = fake_collection
+    environment.fail_on_step = 2
+    with pytest.raises(RuntimeError, match="simulator failure"):
+        run()
+    directory = next(Path(cfg["collection"]["output_dir"]).iterdir())
+    manifest = json.loads((directory / "dataset.json").read_text())
+    assert manifest["status"] == "failed"
+    assert manifest["action_calls_attempted"] == 2
+    assert manifest["trajectories"] == []
+    with pytest.raises((ValueError, FileNotFoundError)):
+        TrajectoryReader(directory / "trajectories/traj_000000")
+
+
 def test_graph_never_joins_independent_resets_implicitly():
     rows = {"a": {"transitions": [{"action": "MOVE_FORWARD"}]},
             "b": {"transitions": [{"action": "TURN_LEFT"}]}}
@@ -204,3 +223,28 @@ def test_audit_recomputes_joint_certificate(fake_collection):
     path.write_text("".join(json.dumps(row) + "\n" for row in records))
     with pytest.raises(ValueError, match="Uncertified reset joint"):
         load_run(directory)
+
+
+def test_inventory_detects_modified_and_added_artifacts(tmp_path):
+    from cmnav.research_data.delivery import inventory_roots, verify
+    from cmnav.research_data.common import _save, _sha
+    data = tmp_path / "raw"
+    data.mkdir()
+    artifact = data / "example.bin"
+    artifact.write_bytes(b"recorded data")
+    root = tmp_path / "delivery"
+    root.mkdir()
+    roots = {"raw": str(data)}
+    _save(root / "inventory.json", {"roots": roots, "files": inventory_roots(roots)})
+    _save(root / "learning.json", {})
+    _save(root / "release.json", {})
+    _save(root / "seal.json", {"files": {name: _sha(root / name)
+          for name in ("inventory.json", "learning.json", "release.json")}})
+    assert verify(root)["sealed_files"] == 1
+    (data / "extra.bin").write_bytes(b"late data")
+    with pytest.raises(ValueError, match="inventory changed"):
+        verify(root)
+    (data / "extra.bin").unlink()
+    artifact.write_bytes(b"changed data")
+    with pytest.raises(ValueError, match="inventory changed"):
+        verify(root)

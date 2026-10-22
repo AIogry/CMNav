@@ -8,6 +8,8 @@ import pytest
 from cmnav.research_data.common import certified, digest, quaternion_angle
 from cmnav.research_data import collector
 from cmnav.trajectories import TrajectoryReader
+from cmnav.research_data.tasks import experience_graph, least_source_route, raw_solution
+from cmnav.research_data.audit import load_run
 
 
 def pose(x=0, rotation=None):
@@ -152,3 +154,53 @@ def test_reset_mismatch_aborts_without_inventing_data(fake_collection):
     assert manifest["action_calls_attempted"] == 0
     assert manifest["reset_calls_attempted"] == 1
     assert manifest["trajectories"] == []
+
+
+def test_graph_never_joins_independent_resets_implicitly():
+    rows = {"a": {"transitions": [{"action": "MOVE_FORWARD"}]},
+            "b": {"transitions": [{"action": "TURN_LEFT"}]}}
+    graph = experience_graph(rows, [])
+    assert least_source_route(graph, ("a", 0), {("b", 1)}) is None
+
+
+def test_two_sources_require_true_joint_and_preserve_evidence():
+    rows = {"a": {"transitions": [{"action": "MOVE_FORWARD"}]},
+            "b": {"transitions": [{"action": "TURN_LEFT"}]}}
+    graph = experience_graph(rows, [{"source": ["a", 1], "destination": ["b", 0]}])
+    result = least_source_route(graph, ("a", 0), {("b", 1)})
+    assert result["source_runs"] == 2
+    assert result["actions"] == 2
+    assert [e.get("action") for e in result["path"]] == ["MOVE_FORWARD", None, "TURN_LEFT"]
+    # A reverse movement was never observed.
+    assert least_source_route(graph, ("b", 1), {("a", 0)}) is None
+
+
+def test_single_source_alternative_defeats_multi_source_claim():
+    rows = {"a": {"transitions": [{"action": "MOVE_FORWARD"}] * 3},
+            "b": {"transitions": [{"action": "MOVE_FORWARD"}]}}
+    graph = experience_graph(rows, [{"source": ["a", 1], "destination": ["b", 0]}])
+    result = least_source_route(graph, ("a", 0), {("b", 1), ("a", 3)})
+    assert result["source_runs"] == 1
+    assert result["actions"] == 3
+
+
+def test_full_raw_order_exclusion_ignores_windowing(monkeypatch):
+    from cmnav.research_data import tasks
+    monkeypatch.setattr(tasks, "distance", lambda pf, a, b: float(np.linalg.norm(np.array(a) - b)))
+    rows = {"whole": {"truth": [pose(2), pose(0), pose(1), pose(2)]}}
+    assert raw_solution(rows, None, pose(), [2, 0, 0]) == {
+        "trajectory_id": "whole", "start_index": 1, "goal_index": 3}
+    rows["whole"]["truth"] = [pose(2), pose(0), pose(1)]
+    assert raw_solution(rows, None, pose(), [2, 0, 0]) is None
+
+
+def test_audit_recomputes_joint_certificate(fake_collection):
+    run, _, _, _ = fake_collection
+    directory = run()
+    assert len(load_run(directory)[-1]) == 1
+    path = directory / "audit/traj_000001.jsonl"
+    records = [json.loads(line) for line in path.read_text().splitlines()]
+    records[0]["position"][0] += .01
+    path.write_text("".join(json.dumps(row) + "\n" for row in records))
+    with pytest.raises(ValueError, match="Uncertified reset joint"):
+        load_run(directory)

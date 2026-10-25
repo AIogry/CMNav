@@ -1,14 +1,22 @@
-"""Minimal consumer using only the pre-existing trajectory reader API.
+"""Minimal consumer using the trajectory reader API in either checkout.
 
-Run with either checkout's Python environment. No research audit module,
-simulator state, waypoint identity, or task witness is loaded.
+The pipeline moved its reader to cmnav.data.trajectories; the data branch
+still provides cmnav.trajectories. Fall back only when the new module itself
+is absent, so missing reader dependencies are never hidden. The stored
+trajectory schema is unchanged. No research audit module, simulator state,
+waypoint identity, or task witness is loaded.
 """
 import argparse
 import hashlib
 import json
 from pathlib import Path
 
-from cmnav.trajectories import TrajectoryReader
+try:
+    from cmnav.data.trajectories import TrajectoryReader
+except ModuleNotFoundError as exc:
+    if exc.name not in {"cmnav.data", "cmnav.data.trajectories"}:
+        raise
+    from cmnav.trajectories import TrajectoryReader
 
 
 def main():

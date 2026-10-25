@@ -267,19 +267,24 @@ def seal_output(output):
           "files": {str(p.relative_to(output)): _sha(p) for p in sorted(output.rglob("*.json")) if p.name != "seal.json"}})
 
 
+def graph_from_run(run, rows, attachments):
+    """Canonical graph with raw frame references taken from manifest directories."""
+    graph = build_graph(rows, attachments)
+    for node in graph["nodes"]:
+        tid, index = node["raw_index"]
+        prefix = str(rows[tid]["path"].relative_to(run))
+        node["raw_rgb"] = f"{prefix}/frames/{index:06d}.rgb.png"
+        node["raw_depth"] = f"{prefix}/frames/{index:06d}.depth.npy"
+    return graph
+
+
 def export_run(run, output, seed=20261025, per_stratum=8):
     run, manifest, plan, rows, attachments = load_run(run)
     if _sha(run / "audit/plan.json") != manifest["plan_sha256"]:
         raise ValueError("Changed collection plan")
     output = data_path(Path(plan["config"]["project_root"]), output)
     output.mkdir(parents=True, exist_ok=False)
-    graph = build_graph(rows, attachments)
-    # Use actual manifest paths even if a future collector changes trajectory directory names.
-    for node in graph["nodes"]:
-        tid, index = node["raw_index"]
-        prefix = str(rows[tid]["path"].relative_to(run))
-        node["raw_rgb"] = f"{prefix}/frames/{index:06d}.rgb.png"
-        node["raw_depth"] = f"{prefix}/frames/{index:06d}.depth.npy"
+    graph = graph_from_run(run, rows, attachments)
     queries = query_suite(graph, seed, per_stratum)
     _save(output / "graph.json", graph)
     _save(output / "queries.json", queries)
@@ -297,11 +302,18 @@ def export_run(run, output, seed=20261025, per_stratum=8):
         "files": {"graph": "graph.json", "queries": "queries.json", "sources": "source_inventory.json"},
         "validation": queries["verification"], "status": "complete_graph_verified_not_physically_replayed"})
     seal_output(output)
-    verify_output(output)
+    verify_output(output, verify_sources=True)
     return output / "manifest.json"
 
 
 def verify_output(output, *, verify_sources=False):
+    """Check serialization internally; --sources additionally grounds the graph.
+
+    A recomputed seal is not proof that edges came from raw experiences. Source
+    verification rebuilds the complete graph from the declared raw collection,
+    re-certifies identity joints and compares every node, edge and certificate.
+    Neither mode asserts simulator replay or authenticates an external publisher.
+    """
     output = Path(output).resolve()
     seal = json.loads((output / "seal.json").read_text())
     actual = {str(p.relative_to(output)) for p in output.rglob("*.json") if p.name != "seal.json"}
@@ -328,7 +340,22 @@ def verify_output(output, *, verify_sources=False):
             path = (root / rel).resolve()
             if not path.is_relative_to(root) or path.stat().st_size != expected["size_bytes"] or _sha(path) != expected["sha256"]:
                 raise ValueError("Source file changed")
-    return {"status": "verified", "queries": len(queries), "source_hashes_verified": verify_sources}
+        run, manifest, plan, rows, attachments = load_run(root)
+        if _sha(run / "audit/plan.json") != manifest["plan_sha256"]:
+            raise ValueError("Changed collection plan")
+        if inventory["files"] != source_inventory(run, rows)["files"]:
+            raise ValueError("Source inventory does not cover the complete source run")
+        metadata = json.loads((output / "manifest.json").read_text())
+        if (Path(metadata["run"]).resolve() != run or metadata["scene_id"] != plan["scene_id"]
+                or metadata["collection_seed"] != plan["config"]["seed"]):
+            raise ValueError("Diagnostic manifest source run, scene or seed mismatch")
+        if graph != graph_from_run(run, rows, attachments):
+            raise ValueError("Serialized graph differs from rebuilt source graph")
+    return {"status": "verified", "queries": len(queries), "source_hashes_verified": verify_sources,
+            "source_graph_rebuilt_and_matched": verify_sources,
+            "verification_scope": "source_grounded_graph_and_query_consistency" if verify_sources
+                                  else "serialized_graph_internal_consistency_only",
+            "physical_replay_verified": False}
 
 
 def main(argv=None):
@@ -342,7 +369,8 @@ def main(argv=None):
         command.add_argument("--per-stratum", type=int, default=8)
     verify = commands.add_parser("verify")
     verify.add_argument("output", type=Path)
-    verify.add_argument("--sources", action="store_true")
+    verify.add_argument("--sources", action="store_true",
+                        help="verify complete raw inventory and rebuild/match the source graph; without this only internal consistency is checked")
     args = parser.parse_args(argv)
     if args.command == "verify":
         print(json.dumps(verify_output(args.output, verify_sources=args.sources)))

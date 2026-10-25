@@ -2,6 +2,8 @@
 
 2026-10-23，`proto/data`。本轮保持 `oracle_waypoints_v1` 采集算法、传感器与动作设置，验证重复性、双 GPU 吞吐和跨场景行为；没有进行模型训练，也没有冻结正式训练预算。
 
+2026-10-25 后续已完成两个大场景的固定独立审计、6/12/24 条预算实验和参考图诊断，见 [DATA_BUDGET_REPORT.md](DATA_BUDGET_REPORT.md)。下文四场景基线结果与封存内容保持原样；不同报告的候选覆盖与独立固定点覆盖不能混用。
+
 ## 交付入口
 
 - 会话目录：[index.json](/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_batches/20261023_scale_catalog_v1/index.json)。每条 `sessions` 将单独的 `learning_manifest` 与 `task_suite` 绑定；`session_key` 在批次间唯一。

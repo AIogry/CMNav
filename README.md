@@ -1,10 +1,10 @@
 # CMNav
 
-本 checkout 为 `proto/data`。研究数据开发版 `mp3d_oracle_dev_v1` 已交付：6 条连续轨迹、32 个普通开发任务和 13 个实际重放通过的组合机制任务。数据入口、权限与主线读取示例见 [研究数据交付](DATA_DELIVERY.md)，设计规则见 [研究数据协议](DATA_PROTOCOL.md)。
+本 checkout 为 `proto/data`。最新已完成两个大场景的 6/12/24 条预算实验：新增 216 条物理轨迹记录、834 个实际重放通过的组合任务实例，并交付固定点审计与 288 个参考图查询。数据入口、预算前缀去重、覆盖收益及已发现的路段上限问题见 [预算实验报告](DATA_BUDGET_REPORT.md)。四场景三种子基线见 [扩展报告](DATA_SCALE_REPORT.md)，原始开发版仍保留于 [研究数据交付](DATA_DELIVERY.md)，设计规则见 [研究数据协议](DATA_PROTOCOL.md)。
 
 CMNav 是面向 CML / GCML 视觉导航研究的代码框架。现有环境检查可在 Habitat 中运行 RGB-D PointNav episode；第二阶段已加入固定起点的探索采集、完整轨迹离线读取和场景记忆快照接口。
 
-**当前尚未实现 CML、GCML、视觉状态关联、认知地图学习或导航训练。** 随机策略仅用于检查环境和数据流；其成功率不能作为研究结论。
+**本数据分支不包含主线最新的 GCML 训练与导航实现。** 以下基础框架说明保留早期开发背景；研究采集的当前状态以顶部报告与协议为准。随机策略仅用于检查环境和数据流，其成功率不能作为研究结论。
 
 MP3D 已获得使用资格，并已取得官方下载脚本。当前采用官方单场景包中的 `17DRP5sb8fy` 与对应 PointNav train 分片，使用 `configs/mp3d_smoke.yaml` 运行；场景、任务、下载缓存均存放在 `CMNav/data`。另提供 `configs/habitat_test_smoke.yaml`，用于公开 Habitat 测试场景的渲染检查。
 

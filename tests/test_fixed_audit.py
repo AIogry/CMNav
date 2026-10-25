@@ -88,3 +88,22 @@ def test_independent_seed_stable_and_scene_specific():
     assert scene_seed("pRbA3pwrgk9") == scene_seed("pRbA3pwrgk9")
     assert scene_seed("pRbA3pwrgk9") != scene_seed("D7N2EKCX4Sj")
     assert scene_seed("pRbA3pwrgk9") not in [104759, 104761, 104773]
+
+
+def test_changed_collection_plan_rejected_before_audit_publication(tmp_path, monkeypatch):
+    from cmnav.research_data import fixed_audit
+    from cmnav.research_data.common import _sha
+
+    run = tmp_path / "run"
+    (run / "audit").mkdir(parents=True)
+    plan_path = run / "audit/plan.json"
+    plan_path.write_text(json.dumps({"scene_id": "original"}))
+    manifest = {"plan_sha256": _sha(plan_path)}
+    plan_path.write_text(json.dumps({"scene_id": "tampered"}))
+    # load_run verifies trajectory arrays/journals, but its historical contract
+    # does not bind the plan file to dataset.json. The independent audit must.
+    monkeypatch.setattr(fixed_audit, "load_run", lambda *args, **kwargs: (run, manifest, {}, {}, []))
+    output = tmp_path / "new_audit"
+    with pytest.raises(ValueError, match="Changed collection plan"):
+        fixed_audit.audit_run(run, tmp_path / "points.json", output)
+    assert not output.exists()

@@ -240,6 +240,8 @@ def measure_rows(rows, points, pf, *, geodesic=distance):
 def audit_run(run, points_path, output):
     """New audit only: never overwrite a source collection or existing report."""
     run, manifest, plan, rows, attachments = load_run(run, verify_arrays=True)
+    if _sha(run / "audit/plan.json") != manifest["plan_sha256"]:
+        raise ValueError("Changed collection plan")
     output = data_path(Path(plan["config"]["project_root"]), output)
     if output.exists():
         raise FileExistsError(output)

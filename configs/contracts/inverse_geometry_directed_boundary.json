@@ -1,0 +1,16 @@
+{
+  "schema": "cmnav.inverse_geometry_protocol.v1",
+  "scope": "directed_negative_control_followup_to_bidirected_fixed_reference_guarantee",
+  "rcond": 1e-10,
+  "encodings": [{"name": "identity"}, {"name": "gaussian_full", "extra_dimensions": 16, "seed": 9811}],
+  "graphs": [
+    {"family": "directed_connected", "n_states": 8, "probability": 0.15, "graph_seed": 9801},
+    {"family": "directed_connected", "n_states": 8, "probability": 0.15, "graph_seed": 9802},
+    {"family": "directed_connected", "n_states": 16, "probability": 0.1, "graph_seed": 9803},
+    {"family": "directed_connected", "n_states": 16, "probability": 0.1, "graph_seed": 9804},
+    {"family": "directed_connected", "n_states": 32, "probability": 0.08, "graph_seed": 9805},
+    {"family": "directed_connected", "n_states": 32, "probability": 0.08, "graph_seed": 9806}
+  ],
+  "conditions": "All graphs strongly connected by a supplied directed cycle; reverse edges are never inferred. Exact inverse, all reachable distinct pairs, known current outgoing set.",
+  "interpretation": "No 100% guarantee is asserted. This followup tests a stated theorem boundary, not an independent estimate of robot navigation performance."
+}

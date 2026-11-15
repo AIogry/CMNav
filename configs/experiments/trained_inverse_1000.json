@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "operation": "diagnose-cml",
+  "profile": "trained-inverse",
+  "working_directory": "../..",
+  "options": {
+    "protocol": "configs/contracts/trained_inverse_1000.json"
+  }
+}

@@ -1,5 +1,40 @@
 # CMNav
 
+## CML/GCML 机制诊断与层次化对照（2026-11-15至16）
+
+新增有限图机制实验：最小范数逆模型的秩下界、严格振荡反例、
+固定起始参考查询、实际训练模型的 W/V/G 交叉消融，以及复用原有
+landmark 结构与执行器的三尺度对照。原 GCML 默认查询行为保持不变；
+`utility_reference: initial` 是显式新增条件。
+
+入口仍为 `cmnav experiment`，配置包括
+`configs/experiments/inverse_geometry.yaml`、`trained_inverse.yaml`、
+`hierarchy_mechanisms.yaml`。1000维与单候选确认、原MP3D经验图和搜索归因
+分别由 `trained_inverse_1000.json`、`hierarchy_single_candidate.json`、
+`observed_inverse.json`、`observed_search_attribution.json` 配置复用这些能力。
+一步普查与门控错误归因使用 `observed_model_census.json`、
+`gate_error_counterfactual.json`；新的64–256节点图验证使用
+`independent_graph_validation.json` 与 `independent_hierarchy_validation.json`。
+报告入口为 `report/cognitive-mechanisms`。
+`hierarchy_control_optimization.json` 和 `hierarchy_fallback_control.json`
+复用同一高低层模型，检查直接尝试策略及失败后的剩余预算恢复；失败工作全部计入。
+GPU 配置默认使用 `cuda:1`，复用运行的路径必须对应本机已保存资产。
+
+非负逆模型使用 `nonnegative_inverse_certified.json`、
+`observed_nonnegative_inverse.json` 与 `flow_supported_sampling.json`。
+它以约束优化代替线性逆查询，并可在正流支持内保留随机候选生成；
+额外校准、求解及支持构造成本均须计入。`report/nonnegative-inverse`
+支持 `--ideal`、`--observed`、`--sampling`，重新核验数值证书、保存模型身份、
+候选路线、噪声值与选择规则。报告不会向规划器反馈真实图审计结果。
+
+当前有限图结果、信息条件、理论推导与未完成事项见
+[持续研究记录](docs/11-15/认知地图机制研究状态.md)。双向、完整动作信息、
+满秩与精确读出等条件下的100%不代表有向图、原始参数或视觉导航100%。
+层次化既有改善也有退化，不能只报告最佳尺度或成功条件。
+已增加显式的模型内系统搜索：G提案、Q+V预测、原型检索和访问记忆，
+支持CML、固定与随机顺序对照。其完备性需要正确完整的离散模型和足够预算；
+不将搜索增强的成功称为原始CML/GCML单次查询的保证。
+
 ## 离散双层 GCML 阶段检查点（2026-10-28）
 
 本阶段在 `proto/pipeline` 保存离散经验图上的 CML/GCML、landmark 双层规划、

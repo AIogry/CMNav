@@ -1,0 +1,51 @@
+{
+  "schema": "cmnav.nonnegative_inverse_protocol.v1",
+  "scope": "ideal_exact_forward_full_rank_encoding_factorial_probe;new_iterative_solver_not_native_GCML_or_constant_time_query",
+  "rcond": 1e-10,
+  "tolerance": 1e-09,
+  "max_iterations": 10000,
+  "positive_threshold": 1e-10,
+  "pairs_per_graph": 64,
+  "seed": 25001,
+  "graphs": [
+    {
+      "family": "parallel_routes",
+      "branches": 3,
+      "length": 2
+    },
+    {
+      "family": "hanoi",
+      "disks": 3
+    },
+    {
+      "family": "directed_connected",
+      "n_states": 8,
+      "probability": 0.15,
+      "graph_seed": 9802
+    },
+    {
+      "family": "directed_connected",
+      "n_states": 16,
+      "probability": 0.1,
+      "graph_seed": 25002
+    },
+    {
+      "family": "directed_connected",
+      "n_states": 32,
+      "probability": 0.08,
+      "graph_seed": 25003
+    },
+    {
+      "family": "four_rooms_directed",
+      "room_side": 4,
+      "graph_seed": 25004
+    }
+  ],
+  "information": {
+    "solver": "Only a complete exact forward displacement matrix and target-minus-source embedding; no graph, current outgoing labels or shortest paths passed to the convex solver.",
+    "execution": "Closed-loop known-node control with true current outgoing actions, as in the earlier ideal inverse control; no claim of fully internal GCML imagination.",
+    "factorial": "Linear vs nonnegative minimum-energy inverse; current-source re-query vs fixed initial-source reference.",
+    "numerics": "SVD whitening and finite-iteration dual optimization are added computation; record nonconvergence, residual, duality gap and iterations; all failures retained."
+  },
+  "novelty": "Minimum-energy flow and convex dual solvers are established. This probes their relationship to CML inverse/query semantics, not novelty of flow optimization."
+}

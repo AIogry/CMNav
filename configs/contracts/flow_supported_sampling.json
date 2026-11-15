@@ -1,0 +1,47 @@
+{
+  "schema": "cmnav.flow_sampling_protocol.v1",
+  "source_run": "outputs/nonnegative_inverse_observed/20261115T165410Z_269b6872",
+  "device": "cpu",
+  "candidates": 16,
+  "positive_threshold": 1e-06,
+  "seeds": [
+    27001,
+    27017
+  ],
+  "conditions": [
+    {
+      "name": "noise02_free",
+      "noise_scale": 0.2,
+      "support_mask": false
+    },
+    {
+      "name": "noise02_support",
+      "noise_scale": 0.2,
+      "support_mask": true
+    },
+    {
+      "name": "noise10_free",
+      "noise_scale": 1.0,
+      "support_mask": false
+    },
+    {
+      "name": "noise10_support",
+      "noise_scale": 1.0,
+      "support_mask": true
+    },
+    {
+      "name": "random_support",
+      "noise_scale": 1.0,
+      "proposal": "random",
+      "support_mask": true
+    }
+  ],
+  "scope": "paired_noisy_native_GCML_control_using_identical_frozen_flows;existing_development_queries",
+  "information": {
+    "scores": "Reuse completed forward-only nonlinear inverse solve for each same task; account for solve cost in method, not as free preprocessing.",
+    "mask": "Goal-dependent global action support is flow>1e-6, intersected with state-dependent learned G. No true future edge mask.",
+    "noise": "Same indexed_full seed, shape and candidate/depth/action coordinates across paired conditions.",
+    "numerics": "Positive threshold removes numerical leakage; thresholded support need not inherit an exact flow theorem automatically. Audit acyclicity and non-goal terminals after all planning, without using audit labels for selection.",
+    "sampling": "Counts include every requested candidate and every task, including any solver failures; report route diversity and unsuccessful proposals."
+  }
+}

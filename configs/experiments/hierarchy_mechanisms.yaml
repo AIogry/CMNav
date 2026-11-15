@@ -1,0 +1,7 @@
+schema_version: 1
+operation: hierarchy
+profile: mechanisms
+working_directory: ../..
+options:
+  protocol: configs/contracts/hierarchy_mechanisms.json
+  source-run: outputs/inverse_geometry_trained/20261115T140213Z_9b8bd03f

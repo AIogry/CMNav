@@ -33,11 +33,17 @@ DEFAULT_CONFIG = {
     "latent_projection": "none",
     "noise_schedule": "indexed_full",
     "cycle_policy": "terminate_on_retrieved_state",
+    "utility_reference": "current",
+    "search_goal_test": "pop",
+    "model_search_direct_policy": "compete",
     "endpoint_candidates": 3,
     "max_graph_steps": 500,
     "max_model_transitions": 65536,
 }
-METHODS = frozenset({"flat_gcml", "hierarchical_dijkstra", "hierarchical_gcml", "dijkstra"})
+MODEL_SEARCH_METHODS = {"flat_model_search": "flat_gcml",
+                        "hierarchical_model_search": "hierarchical_gcml",
+                        "hierarchical_dijkstra_model_search": "hierarchical_dijkstra"}
+METHODS = frozenset({"flat_gcml", "hierarchical_dijkstra", "hierarchical_gcml", "dijkstra"} | set(MODEL_SEARCH_METHODS))
 
 
 def _integer(value: Any, label: str, *, minimum: int = 0) -> int:
@@ -78,6 +84,12 @@ def _configuration(config: dict[str, Any]) -> dict[str, Any]:
         raise ValueError("Unknown planning noise schedule")
     if result["cycle_policy"] not in {"none", "terminate_on_retrieved_state"}:
         raise ValueError("Unknown planning cycle policy")
+    if result["utility_reference"] not in {"current", "initial"}:
+        raise ValueError("Unknown goal utility reference")
+    if result["search_goal_test"] not in {"pop", "discovery"}:
+        raise ValueError("Unknown search goal test")
+    if result["model_search_direct_policy"] not in {"compete", "accept_if_found", "skip", "fallback_if_needed"}:
+        raise ValueError("Unknown model-search direct policy")
     return result
 
 
@@ -119,6 +131,7 @@ class _Task:
     high_costs: list[float]
     goal: int
     current: int
+    solver: str = "sampled"
     queries: list[dict[str, Any]] = field(default_factory=list)
     trace: list[dict[str, Any]] = field(default_factory=list)
     stages: list[dict[str, Any]] = field(default_factory=list)
@@ -134,10 +147,10 @@ class _Task:
         costs = [1.0] * len(edges) if level == "low" else self.high_costs
         query_id = len(self.queries)
         noise_role = ("high" if level == "high" else
-                      "flat" if phase in {"full_goal", "direct_candidate"} else "local")
+                      "flat" if phase in {"full_goal", "direct_candidate", "fallback_goal"} else "local")
         noise_scale = resolved_noise_scales(self.config)[noise_role]
         record: dict[str, Any] = {
-            "id": query_id, "kind": "gcml", "level": level, "phase": phase,
+            "id": query_id, "kind": "learned_model_search" if self.solver == "model_search" else "gcml", "level": level, "phase": phase,
             "start": start, "goal": goal, "horizon": horizon,
             "model_transitions_before": self.model_transitions,
             "ground_truth_audit_used_for_selection": False,
@@ -149,6 +162,35 @@ class _Task:
                           model_transitions=0, theoretical_reservation=0)
             return record
         remaining = self.config["max_model_transitions"] - self.model_transitions
+        if self.solver == "model_search":
+            from cmnav.planning.learned_graph_search import search_learned_graph
+            budget = min(remaining, model.n_edges)
+            record["kind"] = "learned_model_search"
+            if budget <= 0:
+                self.budget_blocked_queries += 1
+                record.update(status="model_budget_exhausted", actions=None, predicted_arrived=False,
+                              model_transitions=0, theoretical_reservation=0, remaining_transitions=remaining)
+                return record
+            diagnostics = search_learned_graph(
+                model, start, goal, transition_budget=budget, initial_outgoing=outgoing[start],
+                affordance_threshold=self.config["affordance_threshold"],
+                association_radius=self.config["association_radius"], association_margin=self.config["association_margin"],
+                utility_reference=self.config["utility_reference"], strategy="breadth_first", max_depth=horizon,
+                goal_test=self.config["search_goal_test"])
+            consumed = diagnostics["model_transitions"]
+            if consumed > budget:
+                raise RuntimeError("Learned search exceeded its reserved budget")
+            self.model_transitions += consumed
+            actions = diagnostics["actions"]
+            record.update(status="complete_plan" if actions is not None else diagnostics["status"], actions=actions,
+                          predicted_arrived=actions is not None, model_transitions=consumed,
+                          model_transitions_after=self.model_transitions, theoretical_reservation=budget,
+                          expanded_states=diagnostics["expanded_states"], diagnostics=diagnostics,
+                          search_objective="minimum_predicted_hops_not_weighted_macro_cost",
+                          sampling_candidates_used=False)
+            record["candidate_audits"] = ([] if actions is None else [{"id": 0, "selected": True,
+                "predicted_arrived": True, **audit_graph_actions(actions, start, goal, edges, costs)}])
+            return record
         requested_candidates = self.config["candidates"] if candidate_limit is None else candidate_limit
         candidates = min(requested_candidates, remaining // horizon)
         if candidates == 0:
@@ -167,6 +209,7 @@ class _Task:
             cycle_policy=self.config["cycle_policy"], diagnostic_detail="full",
             latent_projection=self.config["latent_projection"],
             noise_schedule=self.config["noise_schedule"],
+            utility_reference=self.config["utility_reference"],
         )
         consumed = _integer(diagnostics["model_transitions"], "planner model transitions")
         reservation = candidates * horizon
@@ -299,6 +342,9 @@ def _planning_summary(queries: list[dict[str, Any]]) -> dict[str, Any]:
         counts[f"{query['level']}_queries"] += 1
         counts[f"{query['level']}_model_transitions"] += query["model_transitions"]
         diagnostics = query.get("diagnostics", {})
+        if query["kind"] == "learned_model_search":
+            counts["search_queries"] += 1
+            counts["search_expanded_states"] += query.get("expanded_states", 0)
         counts["distinct_sequences_sum"] += diagnostics.get("distinct_action_sequences", 0)
         terminations.update(diagnostics.get("termination_counts", {}))
         for audit in query.get("candidate_audits", []):
@@ -312,6 +358,7 @@ def _planning_summary(queries: list[dict[str, Any]]) -> dict[str, Any]:
             "candidates", "invalid_candidates", "false_predicted_arrivals",
             "selected_invalid_candidates", "selected_false_predicted_arrivals")
     return {**{key: counts[key] for key in keys},
+            "search_queries": counts["search_queries"], "search_expanded_states": counts["search_expanded_states"],
             "distinct_sequences_sum": counts["distinct_sequences_sum"],
             "candidate_terminations": dict(terminations)}
 
@@ -332,7 +379,12 @@ def run_graph_task(
     """
     if method not in METHODS:
         raise ValueError(f"Unknown abstract graph method: {method}")
+    requested_method = method
+    solver = "model_search" if method in MODEL_SEARCH_METHODS else "sampled"
+    method = MODEL_SEARCH_METHODS.get(method, method)
     settings = _configuration(config)
+    if solver == "model_search" and any(value != 0 for value in resolved_noise_scales(settings).values()):
+        raise ValueError("Systematic model search requires zero effective noise scales")
     n_states = _integer(hierarchy["n_states"], "n_states", minimum=1)
     start, goal = _integer(start, "start"), _integer(goal, "goal")
     if start >= n_states or goal >= n_states:
@@ -370,12 +422,13 @@ def run_graph_task(
             raise ValueError("High model vocabulary does not match the landmark graph")
         high_model.reset_planning_rng((seed + 0x9E3779B97F4A7C15) % 2**64)
     task = _Task(settings, edges, _outgoing(n_states, edges), high_edges,
-                 _outgoing(len(landmarks), high_edges), high_costs, goal, start)
+                 _outgoing(len(landmarks), high_edges), high_costs, goal, start, solver=solver)
     options: list[dict[str, Any]] = []
     selected_option = None
     failure_phase = None
     reason = "goal_reached" if start == goal else "no_plan"
     endpoint_records: dict[str, Any] = {}
+    recovery = None
 
     if start != goal and method in {"dijkstra", "flat_gcml"}:
         query = (task.search(start, goal, level="low", phase="full_goal") if method == "dijkstra" else
@@ -387,14 +440,19 @@ def run_graph_task(
             reason = task.execute(query["actions"], goal, phase="full_goal", query_id=query["id"])
             failure_phase = None if task.current == goal else "full_goal_execution"
     elif start != goal:
-        direct = task.query(low_model, start, goal, level="low", phase="direct_candidate", horizon=settings["local_horizon"])
-        if direct["actions"] is not None:
+        direct_policy = settings["model_search_direct_policy"] if solver == "model_search" else "compete"
+        direct = (None if direct_policy in {"skip", "fallback_if_needed"} else task.query(
+            low_model, start, goal, level="low", phase="direct_candidate", horizon=settings["local_horizon"]))
+        if direct is not None and direct["actions"] is not None:
             options.append({"kind": "direct", "cost": float(len(direct["actions"])),
                             "entry_query": direct["id"], "high_actions": [],
                             "entry": None, "exit": None})
-        entries = _endpoint_candidates(hierarchy, start, "entry", settings["endpoint_candidates"])
-        exits = _endpoint_candidates(hierarchy, goal, "exit", settings["endpoint_candidates"])
+        accept_direct = direct_policy == "accept_if_found" and bool(options)
+        entries = [] if accept_direct else _endpoint_candidates(hierarchy, start, "entry", settings["endpoint_candidates"])
+        exits = [] if accept_direct else _endpoint_candidates(hierarchy, goal, "exit", settings["endpoint_candidates"])
         endpoint_records = {"entries": entries, "exits": exits}
+        if solver == "model_search":
+            endpoint_records.update(direct_policy=direct_policy, skipped_after_direct=accept_direct)
         entry_plans = [(record, task.query(low_model, start, record["landmark_node"], level="low",
                                           phase="entry_candidate", horizon=settings["local_horizon"]))
                        for record in entries]
@@ -474,10 +532,25 @@ def run_graph_task(
                         exit_plan = task.queries[option["exit_query"]]
                         reason = task.execute(exit_plan["actions"], goal, phase="exit", query_id=exit_plan["id"])
                         failure_phase = None if task.current == goal else "exit_execution"
+        if (solver == "model_search" and direct_policy == "fallback_if_needed"
+                and task.current != goal and len(task.trace) < settings["max_graph_steps"]):
+            # Keep all earlier work and actual movement. This is a single
+            # recovery query from the current state, using only remaining budget.
+            recovery = {"reason_before": reason, "failure_phase_before": failure_phase,
+                        "start": task.current, "model_transitions_before": task.model_transitions,
+                        "remaining_model_transitions": settings["max_model_transitions"] - task.model_transitions}
+            fallback = task.query(low_model, task.current, goal, level="low", phase="fallback_goal",
+                                  horizon=settings["flat_horizon"], candidate_limit=settings["flat_candidates"])
+            recovery["query_id"] = fallback["id"]
+            if fallback["actions"] is None:
+                reason, failure_phase = fallback["status"], "fallback_planning"
+            else:
+                reason = task.execute(fallback["actions"], goal, phase="fallback", query_id=fallback["id"])
+                failure_phase = None if task.current == goal else "fallback_execution"
     success = task.current == goal
     nodes = [start] + [step["target"] for step in task.trace]
     return {
-        "schema": "cmnav.hierarchical_graph_task.v1", "method": method,
+        "schema": "cmnav.hierarchical_graph_task.v1", "method": requested_method,
         "start": start, "goal": goal, "seed": seed, "config": settings,
         "success": success, "reason": "goal_reached" if success else reason,
         "failure_phase": None if success else failure_phase, "final_node": task.current,
@@ -491,14 +564,22 @@ def run_graph_task(
         "completed_macros": sum(stage["phase"] == "macro" and stage.get("target") is not None
                                 and stage.get("end") == stage["target"] for stage in task.stages),
         "endpoint_candidates": endpoint_records, "route_options": options,
+        "recovery": recovery,
         "selected_option": selected_option, "queries": task.queries,
         "stages": task.stages, "trace": task.trace,
         "planning_summary": _planning_summary(task.queries),
         "protocol": {
+            "query_solver": solver,
+            "search_goal_test": settings["search_goal_test"] if solver == "model_search" else None,
+            "direct_policy": settings["model_search_direct_policy"] if solver == "model_search" else "compete",
+            "search_scope": "CML_ordered_BFS_in_learned_projected_model" if solver == "model_search" else None,
             "state": "known_abstract_node_id", "fine_action": "one_observed_graph_edge",
             "execution": "cached_complete_local_plan_open_loop_until_actual_target",
             "arrival": "actual_node_id", "pass_other_landmark": "retain_selected_target",
-            "failure_recovery": "none", "model_parameter_updates": False,
+            "failure_recovery": ("single_flat_model_search_with_remaining_budget" if solver == "model_search"
+                                  and method not in {"flat_gcml", "dijkstra"}
+                                  and settings["model_search_direct_policy"] == "fallback_if_needed" else "none"),
+            "model_parameter_updates": False,
             "query_initial_mask": "observed_outgoing_at_known_query_start_including_prospective_endpoints",
             "learned_future_mask": "learned_G_only", "graph_audit_used_for_selection": False,
             "endpoint_ranking": "experience_median_steps_then_landmark_id",

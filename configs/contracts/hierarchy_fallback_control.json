@@ -1,0 +1,70 @@
+{
+  "schema": "cmnav.hierarchy_mechanism_protocol.v1",
+  "device": "cuda:1",
+  "seeds": [
+    101,
+    103
+  ],
+  "tasks": 16,
+  "task_seed": 24501,
+  "planning_seed": 24601,
+  "landmark_spans": [
+    4,
+    8,
+    16
+  ],
+  "high_epochs": 100,
+  "high_visits_per_edge": 10,
+  "transition_budget_per_state": 128,
+  "methods": [
+    "flat_model_search",
+    "hierarchical_model_search",
+    "hierarchical_dijkstra_model_search"
+  ],
+  "conditions": [
+    {
+      "name": "G_fallback_budget4",
+      "parameters": "G",
+      "reference": "current",
+      "noise_scale": 0,
+      "search_goal_test": "discovery",
+      "model_search_direct_policy": "fallback_if_needed",
+      "transition_budget_per_state": 4
+    },
+    {
+      "name": "G_fallback_budget128",
+      "parameters": "G",
+      "reference": "current",
+      "noise_scale": 0,
+      "search_goal_test": "discovery",
+      "model_search_direct_policy": "fallback_if_needed",
+      "transition_budget_per_state": 128
+    }
+  ],
+  "planning": {
+    "candidates": 1,
+    "flat_candidates": 1,
+    "endpoint_candidates": 1,
+    "association_radius": 0.1,
+    "noise_schedule": "indexed_full"
+  },
+  "scope": "adaptive_remaining_budget_fallback_control_on_same_frozen_graphs_and_queries;not_new_unseen_validation",
+  "controls": {
+    "structure": "Existing goal-independent build_landmark_hierarchy and witnessed balanced_macro_replay; no added reverse edges, no goal-conditioned landmark selection.",
+    "training": "Reuse the exact high and low checkpoints, hierarchy and replay from completed studies. No training in this run; retain original training and parameter costs.",
+    "execution": "Attempt hierarchy without a direct candidate. If planning/execution fails before the goal, issue one flat learned-model BFS query from the actual current state using remaining global prediction and execution budgets. No budget reset, replay-witness execution, or truth-audit veto.",
+    "task_identity": "Same tasks across methods, scales, and training seeds for each graph; seeds and scales do not create independent tasks.",
+    "compute": "One candidate for every flat, high, and low query; no duplicated zero-noise sampling. Same total model-transition cap; actual vocabulary sizes and additional high training are recorded.",
+    "parameters": "G calibrated identically at both levels; Q, V and W remain the frozen trained values. Current-state query reference.",
+    "negative_results": "Missing high edges, endpoint coverage failures, budget failures, and hierarchy regressions are retained.",
+    "tasks": "Reuse each parent native distance-stratified cohort before training; model seeds share identical task pairs; no selection from outcomes.",
+    "model_search": "Breadth-first search of G/Q/V-predicted transitions with CML sibling ordering, confident prototype retrieval and visited memory. Each subquery limited to the specified horizon and at most its action-vocabulary size; all subqueries share the same global transition cap. No future true targets or goal distances read.",
+    "costs": "Search minimizes predicted hop count; macro edge costs still determine joint-route ranking. This is not a weighted-optimality claim. Count actual low/high predictions, separate graph expansions, extra parameters and training.",
+    "budgets": "Evaluate both existing4n and128n total prediction caps. Charge failed hierarchy work and fallback work together.",
+    "optimization": "Compare fallback_if_needed against the completed skip/compete/accept controls on the identical hierarchy and tasks. Flat BFS uses goal discovery stopping in all conditions.",
+    "causal_scope": "Chosen after observing five no_high_plan failures in one directed graph/seed at span16. Tests all sixteen models and all three scales, not just the failures. This is an adaptive mechanism control."
+  },
+  "task_source": "parent_native",
+  "reuse_high_run": "outputs/hierarchy_mechanisms/20261115T152931Z_20dea224",
+  "comparison_baseline": "flat_model_search"
+}

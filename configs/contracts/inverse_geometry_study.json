@@ -1,0 +1,53 @@
+{
+  "schema": "cmnav.inverse_geometry_protocol.v1",
+  "scope": "finite_graph_mechanism_validation_after_exploratory_counterexample_not_visual_navigation",
+  "hypotheses": [
+    "An exact linear inverse has an irreducible one-hot residual determined by the rank of state differences.",
+    "Re-querying from each current state can cycle even with an exact model, exact current gate, and minimum-norm inverse.",
+    "Holding the initial source reference reaches all reachable goals on connected bidirected graphs when Q is injective on the incidence image and the inverse is exact.",
+    "The fixed-reference guarantee is not asserted for reduced-rank embeddings, arbitrary learned W, noise, incomplete gates, or directed graphs."
+  ],
+  "history": {
+    "exploratory_run": "outputs/inverse_geometry/exploratory_anchor_probe",
+    "random_graph_initial_probe": "100 graphs and 14700 pairs did not fail under either exact-inverse policy.",
+    "counterexample_development": "Two coupled hubs with parallel branches; all tested non-tie parameter settings cycled under re-querying.",
+    "validation_interpretation": "New graph seeds and parameter values validate a mechanism; relabelings are robustness checks, not independent graph instances."
+  },
+  "rcond": 1e-10,
+  "encodings": [
+    {"name": "identity"},
+    {"name": "gaussian_full", "extra_dimensions": 16, "seed": 8101},
+    {"name": "gaussian_reduced", "dimension": 3, "seed": 8101}
+  ],
+  "graphs": [
+    {"family": "parallel_routes", "branches": 3, "length": 2},
+    {"family": "parallel_routes", "branches": 2, "length": 3},
+    {"family": "parallel_routes", "branches": 5, "length": 4},
+    {"family": "parallel_routes", "branches": 7, "length": 4},
+    {"family": "parallel_routes", "branches": 5, "length": 6},
+    {"family": "parallel_routes", "branches": 3, "length": 2, "permutation_seed": 9021},
+    {"family": "parallel_routes", "branches": 3, "length": 2, "permutation_seed": 9022},
+    {"family": "path", "n_states": 32},
+    {"family": "cycle", "n_states": 32},
+    {"family": "hanoi", "disks": 3},
+    {"family": "hanoi", "disks": 4},
+    {"family": "random_connected", "n_states": 16, "probability": 0.15, "graph_seed": 9101},
+    {"family": "random_connected", "n_states": 32, "probability": 0.08, "graph_seed": 9102},
+    {"family": "random_connected", "n_states": 64, "probability": 0.04, "graph_seed": 9103},
+    {"family": "random_connected", "n_states": 64, "probability": 0.12, "graph_seed": 9104},
+    {"family": "directed_cycle", "n_states": 16}
+  ],
+  "information": {
+    "training": "All observed directed transitions; graph is supplied as a complete controlled input.",
+    "inverse": "Minimum-norm least-squares solution from Q and observed transition differences; no path labels.",
+    "query": "Current state, goal, optional initial reference, exact current outgoing actions; actual graph successor after acting.",
+    "audit": "BFS distances and full routes are used only for scoring, never query selection."
+  },
+  "budget": {
+    "maximum_actions_per_task": "number of graph states",
+    "cycle_rule": "stop on first repeated actual state for both deterministic policies",
+    "task_set": "all ordered reachable distinct state pairs",
+    "primary_counts": ["successes", "reachable_nonidentity_pairs", "score_queries", "path_stretch"],
+    "timing": "CPU numerical diagnostic only; no claim of fair native neural-hardware speed comparison"
+  }
+}

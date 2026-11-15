@@ -366,6 +366,24 @@ class GenerativeCognitiveMapLearner:
         return result
 
     @torch.no_grad()
+    def associate_states(self, latent: torch.Tensor, *, radius: float = .1,
+                         margin: float = .1) -> list[dict[str, Any]]:
+        """Retrieve known prototypes under the same confidence rule as imagination.
+
+        This exposes retrieval for explicit model-search controls without giving
+        the caller an observed transition's target. It does not update Q or z.
+        """
+        if (latent.ndim != 2 or latent.shape[0] != self.dimension
+                or latent.device != self.device or latent.dtype != self.Q.dtype):
+            raise ValueError("Latent batch must match the model's dimension, device, and dtype")
+        radius = _number(radius, "radius")
+        margin = _number(margin, "margin", allow_zero=True)
+        if margin > 1:
+            raise ValueError("Association margin must be <= 1")
+        _finite(latent, "retrieval latent")
+        return self._associate(latent, radius, margin)
+
+    @torch.no_grad()
     def plan_with_diagnostics(
         self, state: int, goal: int, outgoing_edge_indices: Iterable[int], edge_costs: Sequence[float],
         *, candidates: int = 64, horizon: int = 96, noise_scale: float = .2,
@@ -377,6 +395,9 @@ class GenerativeCognitiveMapLearner:
         first_step_affordance_mode: str = "observed_graph",
         latent_projection: str = "none",
         noise_schedule: str = "legacy_active",
+        utility_reference: str = "current",
+        fixed_utilities: Optional[torch.Tensor] = None,
+        global_action_mask: Optional[torch.Tensor] = None,
     ) -> tuple[Optional[int], dict[str, Any]]:
         """Generate bounded continuous rollouts and execute their best first edge.
 
@@ -406,6 +427,18 @@ class GenerativeCognitiveMapLearner:
         means no_plan. Complete candidates use summed observed edge costs,
         with candidate index as deterministic tie-break; no remaining-goal
         distance or ground-truth continuity audit influences selection.
+
+        Optional initial utility reference holds W(Q[goal]-Q[start]) throughout
+        a candidate rollout. G still receives the evolving imagined state and V
+        still advances it. This is a diagnostic intervention; no general success
+        guarantee holds for arbitrary learned readouts or noisy rollouts.
+
+        A supplied fixed_utilities vector replaces W's scores for the entire
+        rollout and requires utility_reference="initial". Its computation is
+        external and must be counted separately by the caller. G/V and state
+        retrieval are unchanged; this is an explicitly different score provider.
+        An optional global_action_mask intersects every state-dependent action
+        mask. Its source is external; the caller must declare any extra information.
         """
         started = time.perf_counter()
         state, goal = self._state(state), self._state(goal)
@@ -415,6 +448,22 @@ class GenerativeCognitiveMapLearner:
             raise ValueError("unknown latent_projection")
         if noise_schedule not in {"legacy_active", "indexed_full"}:
             raise ValueError("unknown noise_schedule")
+        if utility_reference not in {"current", "initial"}:
+            raise ValueError("unknown utility_reference")
+        external_utility = None
+        external_mask = None
+        if global_action_mask is not None:
+            supplied_mask = torch.as_tensor(global_action_mask, device=self.device)
+            if tuple(supplied_mask.shape) != (self.n_edges,) or not bool(((supplied_mask == 0) | (supplied_mask == 1)).all().item()):
+                raise ValueError("Global action mask must be a binary vector over actions")
+            external_mask = supplied_mask.bool().clone()
+        if fixed_utilities is not None:
+            if utility_reference != "initial":
+                raise ValueError("Fixed external utilities require an initial reference")
+            external_utility = torch.as_tensor(fixed_utilities, device=self.device, dtype=self.Q.dtype).clone()
+            if tuple(external_utility.shape) != (self.n_edges,):
+                raise ValueError("External utilities must contain one score per action")
+            _finite(external_utility, "external utilities")
         legal = self._legal(state, outgoing_edge_indices) if first_step_affordance_mode == "observed_graph" else []
         candidates, horizon = _integer(candidates, "candidates", 1), _integer(horizon, "horizon", 1)
         noise_scale = _number(noise_scale, "noise_scale", allow_zero=True)
@@ -430,6 +479,10 @@ class GenerativeCognitiveMapLearner:
             legal = (initial_affordance >= affordance_threshold).nonzero(as_tuple=False).flatten().cpu().tolist()
         if affordance_mode not in {"learned", "observed_graph", "learned_soft"}:
             raise ValueError("unknown affordance_mode")
+        if external_mask is not None:
+            if affordance_mode == "learned_soft":
+                raise ValueError("External support masking is not part of the learned-soft comparison")
+            legal = [action for action in legal if bool(external_mask[action].item())]
         if diagnostic_detail not in {"full", "compact"}:
             raise ValueError("unknown diagnostic_detail")
         if affordance_mode != "learned_soft" and diagnostic_detail != "full":
@@ -517,18 +570,45 @@ class GenerativeCognitiveMapLearner:
                               "true_graph_sinks_still_propose_actions": True},
                 "diagnostic_detail": diagnostic_detail, "soft_compact_topk": 8,
             })
+        if utility_reference == "initial":
+            result["planning"].update({
+                "utility_reference": "initial",
+                "utility_formula": "W(Q_goal-Q_query_start)_held_for_whole_rollout",
+                "affordance_reference": "evolving_imagined_state",
+                "extra_graph_or_goal_distance_information": False,
+            })
+        if external_utility is not None:
+            result["planning"].pop("extra_graph_or_goal_distance_information", None)
+            result["planning"].update(utility_provider="external_fixed_vector", global_W_used=False,
+                                       utility_formula="caller_supplied_fixed_action_scores",
+                                       external_information_scope="must_be_declared_by_caller_protocol",
+                                       external_utility_values=external_utility.cpu().tolist(),
+                                       external_computation_counted_here=False)
+        if external_mask is not None:
+            result["planning"].pop("extra_graph_or_goal_distance_information", None)
+            result["planning"].update(global_action_mask=external_mask.cpu().tolist(),
+                                       external_information_scope="must_be_declared_by_caller_protocol",
+                                       mask_combination="state_dependent_mask_intersection_external_support")
         if state != goal and legal:
             latent = self.Q[:, state, None].repeat(1, candidates)
             active = list(range(candidates))
             associations = [{"node": state, "nearest_distance": 0., "second_distance": None, "margin": 1., "associated": True}
                             for _ in range(candidates)]
             visited = [{state} for _ in range(candidates)]
+            fixed_utility = None
             for depth in range(horizon):
                 if not active:
                     break
                 column_ids = torch.tensor(active, dtype=torch.long, device=self.device)
                 current_latents = latent[:, column_ids]
-                utility = self.W @ (self.Q[:, goal, None] - current_latents)
+                if external_utility is not None:
+                    utility = external_utility[:, None].expand(-1, len(active))
+                elif utility_reference == "initial" and fixed_utility is not None:
+                    utility = fixed_utility.expand(-1, len(active))
+                else:
+                    utility = self.W @ (self.Q[:, goal, None] - current_latents)
+                    if utility_reference == "initial":
+                        fixed_utility = utility[:, :1].clone()
                 # In learned-first mode use the same current-state readout for
                 # eligibility and its logs, avoiding batch/vector rounding
                 # disagreement at the threshold. The default matmul is intact.
@@ -555,6 +635,8 @@ class GenerativeCognitiveMapLearner:
                         mask[:, local] = True
                     elif associations[candidate]["associated"]:
                         mask[list(self._outgoing[associations[candidate]["node"]]), local] = True
+                if external_mask is not None:
+                    mask &= external_mask[:, None]
                 soft_penalty = None
                 if affordance_mode == "learned_soft" and depth > 0:
                     soft_penalty = soft_weight * torch.nn.functional.logsigmoid(

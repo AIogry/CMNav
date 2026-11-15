@@ -1,0 +1,68 @@
+{
+  "schema": "cmnav.hierarchy_mechanism_protocol.v1",
+  "device": "cuda:1",
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "tasks": 16,
+  "task_seed": 9601,
+  "planning_seed": 9701,
+  "landmark_spans": [
+    2,
+    4,
+    6
+  ],
+  "high_epochs": 100,
+  "high_visits_per_edge": 10,
+  "transition_budget_per_state": 128,
+  "methods": [
+    "flat_gcml",
+    "hierarchical_dijkstra",
+    "hierarchical_gcml"
+  ],
+  "conditions": [
+    {
+      "name": "raw_current",
+      "parameters": "raw",
+      "reference": "current",
+      "noise_scale": 0
+    },
+    {
+      "name": "G_current",
+      "parameters": "G",
+      "reference": "current",
+      "noise_scale": 0
+    },
+    {
+      "name": "WVG_current",
+      "parameters": "WVG",
+      "reference": "current",
+      "noise_scale": 0
+    },
+    {
+      "name": "WVG_initial",
+      "parameters": "WVG",
+      "reference": "initial",
+      "noise_scale": 0
+    }
+  ],
+  "planning": {
+    "candidates": 1,
+    "flat_candidates": 1,
+    "endpoint_candidates": 1,
+    "association_radius": 0.1,
+    "noise_schedule": "indexed_full"
+  },
+  "scope": "single_candidate_noiseless_confirmation_on_1000d_models;paired_existing_graphs_not_unseen_topology_test",
+  "controls": {
+    "structure": "Existing goal-independent build_landmark_hierarchy and witnessed balanced_macro_replay; no added reverse edges, no goal-conditioned landmark selection.",
+    "training": "Reuse frozen low checkpoints and replay; train high model for fixed schedule; additional high updates and parameter costs must be reported.",
+    "execution": "Existing run_graph_task, actual node arrival, cached local candidate execution, no retries or witness-path fallback.",
+    "task_identity": "Same tasks across methods, scales, and training seeds for each graph; seeds and scales do not create independent tasks.",
+    "compute": "One candidate for every flat, high, and low query; no duplicated zero-noise sampling. Same total model-transition cap; actual vocabulary sizes and additional high training are recorded.",
+    "parameters": "raw, G calibrated, and W/V/G calibrated at both levels; anchoring is local to each subquery.",
+    "negative_results": "Missing high edges, endpoint coverage failures, budget failures, and hierarchy regressions are retained."
+  }
+}

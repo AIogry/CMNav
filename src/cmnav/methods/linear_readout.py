@@ -1,4 +1,4 @@
-"""Fit a linear availability readout to frozen state prototypes on CUDA."""
+"""Frozen linear readout fits and explicitly supervised score interventions."""
 from __future__ import annotations
 
 from time import perf_counter
@@ -6,6 +6,56 @@ from typing import Any
 
 import torch
 import numpy as np
+
+
+@torch.no_grad()
+def repair_availability_scores(Q: torch.Tensor, G: torch.Tensor, labels: torch.Tensor,
+                               *, repair: str, threshold: float = .5,
+                               rcond: float = 1e-10) -> tuple[torch.Tensor, dict[str, Any]]:
+    """Change selected prototype scores, preserving other scores if Q has full column rank.
+
+    This is an oracle-labelled counterfactual, not a training rule. All labels
+    refer to already-observed graph nodes/actions, with no goal/path labels.
+    Delta G = (target-GQ) Q+ gives the minimum-norm update for these targets.
+    Runtime classifications are measured with the same float32 vector queries
+    as planning; achieved masks must be checked after casting the solution.
+    """
+    if repair not in {"false_positives", "false_negatives", "sinks", "full"}:
+        raise ValueError("Unknown availability score intervention")
+    if (Q.ndim != 2 or G.ndim != 2 or G.shape[1] != Q.shape[0]
+            or labels.shape != (G.shape[0], Q.shape[1]) or G.device != Q.device or labels.device != Q.device):
+        raise ValueError("Availability intervention dimensions/devices differ")
+    if not 0 < rcond < 1 or not 0 <= threshold <= 1:
+        raise ValueError("Invalid solve or gate threshold")
+    if not all(bool(torch.isfinite(x).all()) for x in (Q, G, labels)) or not bool(((labels == 0) | (labels == 1)).all()):
+        raise ValueError("Intervention needs finite tensors and binary labels")
+    raw_runtime = torch.stack([G @ Q[:, state] for state in range(Q.shape[1])], dim=1)
+    truth = labels.bool()
+    if repair == "false_positives":
+        mask = (raw_runtime >= threshold) & ~truth
+    elif repair == "false_negatives":
+        mask = (raw_runtime < threshold) & truth
+    elif repair == "sinks":
+        mask = (~truth.any(dim=0))[None, :].expand_as(truth)
+    else:
+        mask = torch.ones_like(truth)
+    q64, g64 = Q.double(), G.double()
+    scores64 = g64 @ q64
+    desired = torch.where(mask, labels.double(), scores64)
+    result = (g64 + (desired - scores64) @ torch.linalg.pinv(q64, rtol=rcond)).to(G.dtype)
+    after = torch.stack([result @ Q[:, state] for state in range(Q.shape[1])], dim=1)
+    def counts(scores):
+        predicted = scores >= threshold
+        return {"false_positive": int((predicted & ~truth).sum()),
+                "false_negative": int((~predicted & truth).sum()),
+                "predicted_actions_across_states": int(predicted.sum())}
+    unaffected = (after - raw_runtime)[~mask]
+    return result, {"repair": repair, "requested_score_entries": int(mask.sum()),
+                    "before": counts(raw_runtime), "after": counts(after),
+                    "max_unrequested_runtime_score_change": float(unaffected.abs().max()) if unaffected.numel() else 0.,
+                    "weight_update_norm": float(torch.linalg.norm(result - G)),
+                    "label_scope": "observed graph availability; no evaluation goals or paths",
+                    "solve": "minimum_norm_update_(desired-GQ)Qplus_float64_then_original_dtype"}
 
 
 @torch.no_grad()

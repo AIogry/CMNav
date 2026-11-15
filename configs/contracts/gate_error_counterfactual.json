@@ -1,0 +1,86 @@
+{
+  "schema": "cmnav.observed_inverse_protocol.v1",
+  "scope": "CPU_counterfactual_attribution_of_gate_precision_recall_sinks_and_search_budget;fixed_development_queries",
+  "device": "cpu",
+  "checkpoint_variant": "raw",
+  "rcond": 1e-10,
+  "inputs": {
+    "graph": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/frozen_inputs/graph.json",
+    "checkpoint": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/checkpoints/epoch_100/model.pt",
+    "checkpoint_manifest": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/checkpoints/epoch_100/manifest.json",
+    "historical_tasks": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/frozen_inputs/supported_tasks.json"
+  },
+  "distance_bins": [
+    [
+      1,
+      4
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      9,
+      16
+    ],
+    [
+      17,
+      32
+    ],
+    [
+      33,
+      64
+    ],
+    [
+      65,
+      330
+    ]
+  ],
+  "pairs_per_bin": 8,
+  "task_seed": 9911,
+  "planning": {
+    "seed": 9921,
+    "candidates": 8,
+    "horizon_multiplier": 2,
+    "noise_scale": 0,
+    "association_radius": 0.1
+  },
+  "interventions": [],
+  "interpretation": {
+    "tasks": "Five original development pairs retained separately; new pairs sampled by graph distance exclude those five. All are queries on one already-observed scene, not unseen-scene generalization.",
+    "action_cost": "One directed observed graph edge, not metric distance or a Habitat motor action.",
+    "information": "Same graph vocabulary and frozen checkpoint; exact V and calibrated W/G explicitly use previously observed transition labels. Audit uses graph after plan selection.",
+    "guarantee": "Graph is directed; fixed-reference bidirected guarantee is not asserted.",
+    "oracle_distance_control": "Separate privileged closed-loop upper-bound: exact goal distances on the observed graph filter actions; not a learned method and not an unprivileged GCML result.",
+    "systematic_search": "Known graph-search augmentation: G proposes future actions, Q+V plus confident prototype retrieval predicts future states; visited-state memory and internal backtracking; no graph-edge targets or shortest-path labels passed to planner. Correct complete model and enough budget are stronger conditions.",
+    "counterfactual": "Global census found1862FP1FN; remove-FN-edge graph remains reachable for all53 prior queries. These are adaptive followup controls, not a new independent evaluation cohort. Repair score targets are chosen without task goals.",
+    "device": "Explicit CPU run to avoid interfering with independent-graph GPU training; compare work counts within this run, not timing against prior CUDA runs."
+  },
+  "oracle_distance_control": true,
+  "search_transition_budget": 495,
+  "search_conditions": [
+    {
+      "name": "raw_budget495"
+    },
+    {
+      "name": "raw_budget2356",
+      "transition_budget": 2356
+    },
+    {
+      "name": "precision_only",
+      "gate_repair": "false_positives"
+    },
+    {
+      "name": "recall_only",
+      "gate_repair": "false_negatives"
+    },
+    {
+      "name": "sink_labels_only",
+      "gate_repair": "sinks"
+    },
+    {
+      "name": "full_minimum_change",
+      "gate_repair": "full"
+    }
+  ]
+}

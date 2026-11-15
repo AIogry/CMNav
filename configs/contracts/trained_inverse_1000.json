@@ -1,0 +1,118 @@
+{
+  "schema": "cmnav.trained_inverse_protocol.v1",
+  "scope": "dimension_confirmation_of_frozen_128d_protocol_using_1000d_current_gcml;not_visual_navigation",
+  "device": "cuda:1",
+  "algorithm_reference": "configs/gcml_reference.json",
+  "dimensions": [
+    1000
+  ],
+  "seeds": [
+    7,
+    17,
+    27
+  ],
+  "epochs": 100,
+  "visits_per_edge": 10,
+  "trajectory_length": 32,
+  "rcond": 1e-10,
+  "graphs": [
+    {
+      "family": "parallel_routes",
+      "branches": 3,
+      "length": 2
+    },
+    {
+      "family": "parallel_routes",
+      "branches": 2,
+      "length": 3
+    },
+    {
+      "family": "hanoi",
+      "disks": 3
+    },
+    {
+      "family": "random_connected",
+      "n_states": 32,
+      "probability": 0.08,
+      "graph_seed": 9301
+    }
+  ],
+  "planning": {
+    "tasks": 12,
+    "task_seed": 9401,
+    "seed": 9501,
+    "candidates": 8,
+    "horizon_multiplier": 2,
+    "noise_scale": 0,
+    "association_radius": 0.1
+  },
+  "interventions": [
+    {
+      "name": "raw_current"
+    },
+    {
+      "name": "W_current",
+      "W": true
+    },
+    {
+      "name": "V_current",
+      "V": true
+    },
+    {
+      "name": "G_current",
+      "G": true
+    },
+    {
+      "name": "WV_current",
+      "W": true,
+      "V": true
+    },
+    {
+      "name": "WG_current",
+      "W": true,
+      "G": true
+    },
+    {
+      "name": "VG_current",
+      "V": true,
+      "G": true
+    },
+    {
+      "name": "WVG_current",
+      "W": true,
+      "V": true,
+      "G": true
+    },
+    {
+      "name": "raw_initial",
+      "reference": "initial"
+    },
+    {
+      "name": "WVG_initial",
+      "W": true,
+      "V": true,
+      "G": true,
+      "reference": "initial"
+    },
+    {
+      "name": "raw_current_noise",
+      "noise_scale": 0.2
+    },
+    {
+      "name": "raw_initial_noise",
+      "reference": "initial",
+      "noise_scale": 0.2
+    }
+  ],
+  "controls": {
+    "training": "Same current CMNav GCML fit, balanced observed-edge replay, no goal/path labels.",
+    "closed_loop": "All reachable ordered distinct pairs, true current mask and actual next-state observations; raw/fitted W crossed with current/initial reference.",
+    "native_gcml": "Existing continuous-latent candidate planner; crossed W/V/G replacements; complete selected route independently audited.",
+    "W": "Minimum-norm least-squares inverse of frozen Q state differences, float64 solve then float32 native readout.",
+    "V": "Exact frozen Q target-minus-source displacement for each observed action.",
+    "G": "Minimum-norm readout of observed outgoing labels for all known states.",
+    "conditioning": "Query reference and model interventions are separately labelled; all failed and invalid candidates retained.",
+    "native_task_cohorts": "Random fixed pairs plus explicit hub-to-shared-goal diagnostic for parallel-route graphs; not an unbiased random-task population estimate.",
+    "limits": "1000-dimensional confirmation on the same graph instances and task cohorts; this is not an independent unseen-graph generalization test."
+  }
+}

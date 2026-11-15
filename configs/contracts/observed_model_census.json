@@ -1,0 +1,31 @@
+{
+  "schema": "cmnav.model_census_protocol.v1",
+  "device": "cuda:1",
+  "inputs": {
+    "graph": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/frozen_inputs/graph.json",
+    "checkpoint": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/checkpoints/epoch_100/model.pt",
+    "checkpoint_manifest": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/checkpoints/epoch_100/manifest.json"
+  },
+  "checkpoint_variant": "raw",
+  "conditions": [
+    {
+      "name": "raw"
+    },
+    {
+      "name": "G",
+      "G": true
+    },
+    {
+      "name": "VG",
+      "V": true,
+      "G": true
+    },
+    {
+      "name": "WVG",
+      "W": true,
+      "V": true,
+      "G": true
+    }
+  ],
+  "scope": "Exhaustive known-node and observed-action census; no test goals, no model updates, audit never repairs planner output."
+}

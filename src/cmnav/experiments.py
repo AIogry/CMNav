@@ -15,6 +15,14 @@ import uuid
 # Values are maintained in code, never imported from a config-supplied module.
 # Profiles identify protocol/record formats, not a date, dimension or run ID.
 OPERATIONS = {
+    ("diagnose-cml", "inverse-geometry"): ("cmnav.workflows.inverse_geometry", "ideal_main"),
+    ("diagnose-cml", "trained-inverse"): ("cmnav.workflows.inverse_geometry", "trained_main"),
+    ("diagnose-cml", "observed-inverse"): ("cmnav.workflows.inverse_geometry", "observed_graph_main"),
+    ("diagnose-cml", "model-census"): ("cmnav.workflows.inverse_geometry", "census_main"),
+    ("diagnose-cml", "nonnegative-inverse"): ("cmnav.workflows.nonnegative_inverse", "main"),
+    ("diagnose-cml", "observed-nonnegative"): ("cmnav.workflows.nonnegative_inverse", "observed_main"),
+    ("diagnose-cml", "flow-sampling"): ("cmnav.workflows.nonnegative_inverse", "sampling_main"),
+    ("hierarchy", "mechanisms"): ("cmnav.workflows.hierarchy_mechanisms", "main"),
     ("hierarchy", "build"): ("cmnav.workflows.landmark_hierarchy", "build_main"),
     ("hierarchy", "train"): ("cmnav.workflows.landmark_hierarchy", "train_main"),
     ("hierarchy", "evaluate"): ("cmnav.workflows.landmark_hierarchy", "evaluate_main"),
@@ -41,6 +49,8 @@ OPERATIONS = {
     ("report", "dimensions"): ("cmnav.reporting.commands", "dimensions_main"),
     ("report", "mechanisms"): ("cmnav.reporting.commands", "mechanisms_main"),
     ("report", "readout"): ("cmnav.reporting.commands", "readout_main"),
+    ("report", "cognitive-mechanisms"): ("cmnav.reporting.cognitive_mechanisms", "main"),
+    ("report", "nonnegative-inverse"): ("cmnav.reporting.nonnegative_inverse", "main"),
 }
 
 

@@ -1,0 +1,6 @@
+schema_version: 1
+operation: diagnose-cml
+profile: inverse-geometry
+working_directory: ../..
+options:
+  protocol: configs/contracts/inverse_geometry_directed_boundary.json

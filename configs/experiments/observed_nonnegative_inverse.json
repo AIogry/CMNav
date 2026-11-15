@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "operation": "diagnose-cml",
+  "profile": "observed-nonnegative",
+  "working_directory": "../..",
+  "options": {
+    "protocol": "configs/contracts/observed_nonnegative_inverse.json"
+  }
+}

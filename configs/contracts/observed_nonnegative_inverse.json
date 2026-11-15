@@ -1,0 +1,23 @@
+{
+  "schema": "cmnav.observed_nonnegative_protocol.v1",
+  "scope": "native_GCML_with_calibrated_V_G_and_external_nonlinear_flow_scores;extra_per_query_optimization;fixed_development_cohort",
+  "device": "cpu",
+  "rcond": 1e-10,
+  "tolerance": 1e-09,
+  "max_iterations": 20000,
+  "planning_seed": 26001,
+  "inputs": {
+    "graph": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/frozen_inputs/graph.json",
+    "checkpoint": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/checkpoints/epoch_100/model.pt",
+    "checkpoint_manifest": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/checkpoints/epoch_100/manifest.json",
+    "tasks": "outputs/observed_inverse_geometry/20261115T143644Z_58d1db9c/tasks.json",
+    "task_manifest": "outputs/observed_inverse_geometry/20261115T143644Z_58d1db9c/manifest.json"
+  },
+  "information": {
+    "preprocessing": "Exact state differences from observed transitions in float64 for solver; rounded float32 V for imagination; minimum-norm G on known availability labels.",
+    "solver": "Only V and goal-source state displacement; no graph topology or shortest-path labels passed.",
+    "native_execution": "GCML candidate imagination uses external fixed flow utilities, learned G and V; one candidate, no noise; observed current mask at query start only.",
+    "audit": "True graph used after plan selection, and for post-hoc conservation audit only.",
+    "limits": "53 previously used development queries; not unseen-scene generalization. Extra optimization and global calibration are explicitly stronger conditions."
+  }
+}

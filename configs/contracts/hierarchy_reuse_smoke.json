@@ -1,0 +1,50 @@
+{
+  "schema": "cmnav.hierarchy_mechanism_protocol.v1",
+  "device": "cpu",
+  "seeds": [
+    7
+  ],
+  "tasks": 16,
+  "task_seed": 9601,
+  "planning_seed": 9701,
+  "landmark_spans": [
+    4
+  ],
+  "high_epochs": 100,
+  "high_visits_per_edge": 10,
+  "transition_budget_per_state": 128,
+  "methods": [
+    "flat_model_search",
+    "hierarchical_model_search"
+  ],
+  "conditions": [
+    {
+      "name": "G_accept",
+      "parameters": "G",
+      "reference": "current",
+      "noise_scale": 0,
+      "search_goal_test": "discovery",
+      "model_search_direct_policy": "accept_if_found"
+    }
+  ],
+  "planning": {
+    "candidates": 1,
+    "flat_candidates": 1,
+    "endpoint_candidates": 1,
+    "association_radius": 0.1,
+    "noise_schedule": "indexed_full"
+  },
+  "scope": "CPU_implementation_smoke_of_high_artifact_reuse_and_early_goal_tests;not_new_independent_benchmark",
+  "controls": {
+    "structure": "Existing goal-independent build_landmark_hierarchy and witnessed balanced_macro_replay; no added reverse edges, no goal-conditioned landmark selection.",
+    "training": "Reuse frozen low checkpoints and replay; train high model for fixed schedule; additional high updates and parameter costs must be reported.",
+    "execution": "Existing run_graph_task, actual node arrival, cached local candidate execution, no retries or witness-path fallback.",
+    "task_identity": "Same tasks across methods, scales, and training seeds for each graph; seeds and scales do not create independent tasks.",
+    "compute": "One candidate for every flat, high, and low query; no duplicated zero-noise sampling. Same total model-transition cap; actual vocabulary sizes and additional high training are recorded.",
+    "parameters": "raw, G calibrated, and W/V/G calibrated at both levels; anchoring is local to each subquery.",
+    "negative_results": "Missing high edges, endpoint coverage failures, budget failures, and hierarchy regressions are retained."
+  },
+  "reuse_high_run": "outputs/hierarchy_mechanisms/20261115T142620Z_c2f2db81",
+  "comparison_baseline": "flat_model_search",
+  "task_source": "parent_native"
+}

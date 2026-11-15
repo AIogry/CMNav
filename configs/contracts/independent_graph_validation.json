@@ -1,0 +1,139 @@
+{
+  "schema": "cmnav.trained_inverse_protocol.v1",
+  "scope": "frozen_out_of_development_topology_validation_on_64_144_256_state_graphs;known_graph_diagnostics",
+  "device": "cuda:1",
+  "algorithm_reference": "configs/gcml_reference.json",
+  "dimensions": [
+    1000
+  ],
+  "seeds": [
+    101,
+    103
+  ],
+  "epochs": 100,
+  "visits_per_edge": 10,
+  "trajectory_length": 32,
+  "rcond": 1e-10,
+  "graphs": [
+    {
+      "family": "four_rooms",
+      "room_side": 4,
+      "graph_seed": 24000
+    },
+    {
+      "family": "four_rooms_directed",
+      "room_side": 4,
+      "graph_seed": 24001
+    },
+    {
+      "family": "four_rooms",
+      "room_side": 6,
+      "graph_seed": 24010
+    },
+    {
+      "family": "four_rooms_directed",
+      "room_side": 6,
+      "graph_seed": 24011
+    },
+    {
+      "family": "four_rooms",
+      "room_side": 8,
+      "graph_seed": 24020
+    },
+    {
+      "family": "four_rooms_directed",
+      "room_side": 8,
+      "graph_seed": 24021
+    },
+    {
+      "family": "random_connected",
+      "n_states": 64,
+      "probability": 0.046875,
+      "graph_seed": 24100
+    },
+    {
+      "family": "random_connected",
+      "n_states": 256,
+      "probability": 0.01171875,
+      "graph_seed": 24101
+    }
+  ],
+  "planning": {
+    "tasks": 12,
+    "task_seed": 24300,
+    "seed": 24400,
+    "candidates": 1,
+    "horizon_multiplier": 2,
+    "noise_scale": 0,
+    "association_radius": 0.1
+  },
+  "interventions": [
+    {
+      "name": "raw_current"
+    },
+    {
+      "name": "G_current",
+      "G": true
+    },
+    {
+      "name": "G_initial",
+      "G": true,
+      "reference": "initial"
+    },
+    {
+      "name": "WVG_current",
+      "W": true,
+      "V": true,
+      "G": true
+    },
+    {
+      "name": "WVG_initial",
+      "W": true,
+      "V": true,
+      "G": true,
+      "reference": "initial"
+    }
+  ],
+  "controls": {
+    "training": "Same current CMNav GCML fit, balanced observed-edge replay, no goal/path labels.",
+    "closed_loop": "Fixed distance-stratified subsets chosen before training, shared across methods and model seeds; no all-pairs claim.",
+    "native_gcml": "Existing continuous-latent candidate planner; crossed W/V/G replacements; complete selected route independently audited.",
+    "W": "Minimum-norm least-squares inverse of frozen Q state differences, float64 solve then float32 native readout.",
+    "V": "Exact frozen Q target-minus-source displacement for each observed action.",
+    "G": "Minimum-norm readout of observed outgoing labels for all known states.",
+    "conditioning": "Query reference and model interventions are separately labelled; all failed and invalid candidates retained.",
+    "native_task_cohorts": "Random fixed pairs plus explicit hub-to-shared-goal diagnostic for parallel-route graphs; not an unbiased random-task population estimate.",
+    "limits": "Eight new topology instances, two training/replay seeds, fixed1000d100epochs; task pairs and seeds are not independent environments. All negative outcomes retained; no tuning based on these outcomes."
+  },
+  "task_sampling": {
+    "bins": [
+      [
+        1,
+        4
+      ],
+      [
+        5,
+        8
+      ],
+      [
+        9,
+        16
+      ],
+      [
+        17,
+        32
+      ],
+      [
+        33,
+        64
+      ],
+      [
+        65,
+        512
+      ]
+    ],
+    "native_per_bin": 4,
+    "closed_per_bin": 16,
+    "seed": 24200
+  }
+}

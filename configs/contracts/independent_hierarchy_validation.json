@@ -1,0 +1,75 @@
+{
+  "schema": "cmnav.hierarchy_mechanism_protocol.v1",
+  "device": "cuda:1",
+  "seeds": [
+    101,
+    103
+  ],
+  "tasks": 16,
+  "task_seed": 24501,
+  "planning_seed": 24601,
+  "landmark_spans": [
+    4,
+    8,
+    16
+  ],
+  "high_epochs": 100,
+  "high_visits_per_edge": 10,
+  "transition_budget_per_state": 128,
+  "methods": [
+    "flat_gcml",
+    "hierarchical_gcml",
+    "flat_model_search",
+    "hierarchical_model_search",
+    "hierarchical_dijkstra_model_search"
+  ],
+  "conditions": [
+    {
+      "name": "G_current_budget4",
+      "parameters": "G",
+      "reference": "current",
+      "noise_scale": 0,
+      "transition_budget_per_state": 4
+    },
+    {
+      "name": "G_current",
+      "parameters": "G",
+      "reference": "current",
+      "noise_scale": 0
+    },
+    {
+      "name": "WVG_current",
+      "parameters": "WVG",
+      "reference": "current",
+      "noise_scale": 0
+    },
+    {
+      "name": "WVG_initial",
+      "parameters": "WVG",
+      "reference": "initial",
+      "noise_scale": 0
+    }
+  ],
+  "planning": {
+    "candidates": 1,
+    "flat_candidates": 1,
+    "endpoint_candidates": 1,
+    "association_radius": 0.1,
+    "noise_schedule": "indexed_full"
+  },
+  "scope": "independent_large_graph_hierarchy_and_strong_model_search_comparison;frozen_parent_cohorts",
+  "controls": {
+    "structure": "Existing goal-independent build_landmark_hierarchy and witnessed balanced_macro_replay; no added reverse edges, no goal-conditioned landmark selection.",
+    "training": "Reuse frozen low checkpoints and replay; train high model for fixed schedule; additional high updates and parameter costs must be reported.",
+    "execution": "Existing run_graph_task, actual node arrival, cached local candidate execution, no retries or witness-path fallback.",
+    "task_identity": "Same tasks across methods, scales, and training seeds for each graph; seeds and scales do not create independent tasks.",
+    "compute": "One candidate for every flat, high, and low query; no duplicated zero-noise sampling. Same total model-transition cap; actual vocabulary sizes and additional high training are recorded.",
+    "parameters": "raw, G calibrated, and W/V/G calibrated at both levels; anchoring is local to each subquery.",
+    "negative_results": "Missing high edges, endpoint coverage failures, budget failures, and hierarchy regressions are retained.",
+    "tasks": "Reuse each parent native distance-stratified cohort before training; model seeds share identical task pairs; no selection from outcomes.",
+    "model_search": "Breadth-first search of G/Q/V-predicted transitions with CML sibling ordering, confident prototype retrieval and visited memory. Each subquery limited to the specified horizon and at most its action-vocabulary size; all subqueries share the same global transition cap. No future true targets or goal distances read.",
+    "costs": "Search minimizes predicted hop count; macro edge costs still determine joint-route ranking. This is not a weighted-optimality claim. Count actual low/high predictions, separate graph expansions, extra parameters and training.",
+    "budgets": "G/current has explicit4n and128n global prediction caps; other controls use128n. This is a pre-outcome two-budget control, not a tuned frontier."
+  },
+  "task_source": "parent_native"
+}

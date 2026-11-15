@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "operation": "hierarchy",
+  "profile": "mechanisms",
+  "working_directory": "../..",
+  "options": {
+    "protocol": "configs/contracts/independent_hierarchy_validation.json",
+    "source-run": "outputs/inverse_geometry_trained/20261115T151540Z_ab8b7d68"
+  }
+}

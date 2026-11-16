@@ -122,7 +122,7 @@ P0→P1 优先推进。P2 可利用已经封存的数据在 CPU 上独立进行�
 
 ## 2026-11-17：采集质量对照 Goal
 
-用户请求以 Goal 推进数据工作。当前对话已建立 active goal，完成范围为两项有界实验及交付：[冻结执行前计划](/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_goals/20261117_collection_quality_v1/plan.json)、[预检](/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_goals/20261117_collection_quality_v1/preflight.json)、[执行进度](/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_goals/20261117_collection_quality_v1/progress.json)。计划和预检已封存，进度文件独立更新。
+用户请求以 Goal 推进数据工作。本阶段的实验和交付已完成，结果与参数决策见 [DATA_QUALITY_REPORT.md](DATA_QUALITY_REPORT.md)。下文保留建立时的完成范围与预检状态：[冻结执行前计划](/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_goals/20261117_collection_quality_v1/plan.json)、[预检](/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_goals/20261117_collection_quality_v1/preflight.json)、[执行进度](/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_goals/20261117_collection_quality_v1/progress.json)。计划和预检已封存，进度文件独立更新。
 
 1. 对既有 19 个去重路段失败事件做 96/192/288 导航动作上限诊断，共 57 个条件，预定导航动作上限合计 10,944。固定起点位姿、目标、follower、到达与停滞规则，比较各条件及原始记录的共有动作和位姿前缀。保留不匹配、失败及重跑成本。诊断允许较长执行窗口，但原采集的每条 160 动作总预算是另一个限制，不能据此直接宣称修改上限就改善整套采集。诊断经验不加入旧学习记忆。
 2. 执行已准备的 pRb 三 seed、24×160 动作、路标上限 16→32 对照，新增 72 条轨迹、11,520 个采集动作。继续保持 96 动作路段上限和其余规划、扫描与重访参数，避免同时改两项。GPU 分配可按实际资源调整。

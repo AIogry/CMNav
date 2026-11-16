@@ -1,6 +1,6 @@
 # CMNav
 
-本 checkout 为 `proto/data`。最新已完成两个大场景的 6/12/24 条预算实验：新增 216 条物理轨迹记录、834 个实际重放通过的组合任务实例，并交付固定点审计与 288 个参考图查询。数据入口、预算前缀去重、覆盖收益及已发现的路段上限问题见 [预算实验报告](DATA_BUDGET_REPORT.md)。四场景三种子基线见 [扩展报告](DATA_SCALE_REPORT.md)，原始开发版仍保留于 [研究数据交付](DATA_DELIVERY.md)，设计规则见 [研究数据协议](DATA_PROTOCOL.md)。
+本 checkout 为 `proto/data`。最新完成 2026-11-17 采集质量 Goal：19 个路段案例的上限诊断、pRb 三 seed 的路标16→32同预算对照，新增72条物理轨迹；370个新机制任务和37个旧任务的新证据均实际重放通过。参数决策、消费入口及标签边界见 [采集质量报告](DATA_QUALITY_REPORT.md)。此前两个大场景的6/12/24条对照见 [预算实验报告](DATA_BUDGET_REPORT.md)，四场景基线见 [扩展报告](DATA_SCALE_REPORT.md)，原始开发版见 [研究数据交付](DATA_DELIVERY.md)，规则见 [研究数据协议](DATA_PROTOCOL.md)。
 
 CMNav 是面向 CML / GCML 视觉导航研究的代码框架。现有环境检查可在 Habitat 中运行 RGB-D PointNav episode；第二阶段已加入固定起点的探索采集、完整轨迹离线读取和场景记忆快照接口。
 

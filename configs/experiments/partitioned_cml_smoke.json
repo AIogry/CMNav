@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "operation": "hierarchy",
+  "profile": "partitioned-cml",
+  "working_directory": "../..",
+  "options": {
+    "protocol": "configs/contracts/partitioned_cml_smoke.json"
+  }
+}

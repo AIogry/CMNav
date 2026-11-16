@@ -1,0 +1,52 @@
+{
+  "schema": "cmnav.partitioned_cml_protocol.v1",
+  "scope": "pilot_known_observed_graphs_independent_regional_models_and_directed_portals",
+  "device": "cuda:0",
+  "gpu_memory_fraction": 0.1,
+  "algorithm_reference": "configs/gcml_reference.json",
+  "dimension": 64,
+  "high_dimension": 64,
+  "epochs": 100,
+  "visits_per_edge": 3,
+  "high_visits_per_edge": 3,
+  "seeds": [301, 307],
+  "task_seed": 33100,
+  "partition_seed": 33200,
+  "planning_seed": 33300,
+  "query_bins": [[1, 2], [3, 5], [6, 10], [11, 20], [21, 128]],
+  "queries_per_bin": 4,
+  "execution_steps_per_state": 4,
+  "decisions_per_state": 128,
+  "graphs": [
+    {"family": "four_rooms", "room_side": 4, "graph_seed": 33001},
+    {"family": "four_rooms_directed", "room_side": 4, "graph_seed": 33002},
+    {"family": "random_connected", "n_states": 64, "probability": 0.05, "graph_seed": 33003},
+    {"family": "parallel_routes", "branches": 3, "length": 2, "partition_size": 4}
+  ],
+  "partitions": [
+    {"name": "balanced_bfs", "method": "balanced_bfs", "max_nodes": 16},
+    {"name": "spectral_connected", "method": "spectral_connected", "max_nodes": 16},
+    {"name": "room_reference", "method": "room_reference", "max_nodes": 16}
+  ],
+  "conditions": [
+    {"name": "trained_current", "parameters": "raw", "reference": "current"},
+    {"name": "WVG_current", "parameters": "WVG", "reference": "current"},
+    {"name": "WVG_initial", "parameters": "WVG", "reference": "initial"}
+  ],
+  "flat_methods": ["flat_cml", "flat_gcml_zero", "flat_gcml_sample"],
+  "high_methods": ["dijkstra", "cml", "gcml_zero", "gcml_sample"],
+  "planning": {"gcml_candidates": 16, "noise_scale": 0.2, "association_radius": 0.1},
+  "controls": {
+    "data": "Complete synthetic observed graphs. Pre-outcome distance-stratified tasks; no visual, geometric or physical execution claim.",
+    "partition": "BFS and spectral proposals use observed undirected adjacency, then retain directed reachability in the interface. Room labels are explicitly privileged reference input only for room_reference.",
+    "local_learning": "Independent Q/V/W/G tensors per disjoint region. Initialize from matching global pre-training slices. Split the same replay at boundaries; each internal edge has identical visit quota and epochs. Cross-region actions remain explicit observed one-step bridges.",
+    "interface": "Every boundary endpoint retained. Intra-region directed reachability and shortest witness costs computed from the complete observed graph. These are additional preprocessing and memory, not freely inferred by CML. Witness action sequences never drive local execution.",
+    "attachments": "One nearest reachable outgoing start portal and incoming goal portal, selected from precomputed within-region distances. No global goal distance or high shortest route used by CML/GCML for selecting these attachments.",
+    "low_control": "Actual state feedback and exact current legal internal action set, as in the original CML affordance assumption. Compare the original global model restricted to the same region against independently trained regional models.",
+    "high_control": "Dijkstra reads the explicit weighted portal graph. CML chooses one macro with observed current macro availability and actual completion feedback. GCML imagines a full macro route with learned future G/V, no true future edge repair. Zero-noise C1 and noise0.2 C16 separate deterministic imagination from sampling.",
+    "calibration": "WVG conditions recompute readouts from each model's own learned Q and known transitions; record additional solve cost separately. They are stronger controls, not raw local learning.",
+    "failures": "Terminate local/high cycles, invalid imagined actions and budget exhaustion; no fallback. Store every failure and candidate audit.",
+    "costs": "Count all model decisions and dense W/G multiply-accumulates, actual fine steps, symbolic expansions, elapsed evaluation, preprocessing, training updates and total/active parameters. Decision caps are safety bounds, not matched FLOPs. The regional total includes the high model and all local models.",
+    "statistics": "Graph instances, training seeds and repeated tasks are identified separately. A pilot for mechanism comparison, not a generalization benchmark or novelty proof."
+  }
+}

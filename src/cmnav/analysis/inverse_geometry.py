@@ -61,3 +61,30 @@ def parallel_route_prediction(branches: int, length: int) -> dict[str, Any]:
     return {"hub_bridge_score": bridge, "hub_branch_score": branch,
             "strict_cycle_predicted": branches * length > branches + length,
             "strict_choice_margin": bridge - branch}
+
+
+def compare_restricted_inverse(graph: BenchmarkGraph, region, start: int, goal: int):
+    """Keep the state encoding fixed and distinguish masking from refitting."""
+    from cmnav.planning.goal_queries import rollout_goal_query
+    region = set(region)
+    if start not in region or goal not in region:
+        raise ValueError("Query must stay within the selected region")
+    action_ids = [a for a, (s, t) in enumerate(graph.edges) if s in region and t in region]
+    restricted = BenchmarkGraph(graph.n_states, tuple(graph.edges[a] for a in action_ids), "induced_region")
+    q = np.eye(graph.n_states)
+    full_inverse = np.linalg.pinv(graph.incidence(), rcond=1e-10)
+    global_inverse = full_inverse[action_ids]
+    local_inverse = np.linalg.pinv(restricted.incidence(), rcond=1e-10)
+    records = {}
+    for name, inverse in (("masked_global", global_inverse), ("local_refit", local_inverse)):
+        for reference in ("current", "initial"):
+            records[name+"_"+reference] = rollout_goal_query(restricted, q, inverse, start, goal,
+                reference=reference, trace=True)
+    return {"graph": graph.to_dict(), "region_nodes": sorted(region), "query": [start, goal],
+            "restricted_edges": [list(e) for e in restricted.edges], "global_action_ids": action_ids,
+            "fixed_scores": {"masked_global": (global_inverse@(q[:, goal]-q[:, start])).tolist(),
+                             "local_refit": (local_inverse@(q[:, goal]-q[:, start])).tolist()},
+            "tasks": records,
+            "unrestricted_global": {reference: rollout_goal_query(graph, q, full_inverse, start, goal,
+                reference=reference, trace=True) for reference in ("current", "initial")},
+            "scope": "exact_identity_encoding_and_inverse;structural_region_restriction_control;not_learned_model_performance"}

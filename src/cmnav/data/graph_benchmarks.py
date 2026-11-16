@@ -83,6 +83,24 @@ def parallel_routes(branches: int, length: int) -> BenchmarkGraph:
                                       "hubs": [0, 1], "diagnostic_goal": 2})
 
 
+def regional_shortcut_trap(branches: int = 3) -> BenchmarkGraph:
+    """Regional path whose global fixed-reference scores use outside shortcuts.
+
+    Region 0..4 is a simple path. Parallel length-two outside routes connect
+    node 1 to goal 4 and start 0 to node 3. For branches>2 the restricted
+    global inverse cycles at 1,2, whereas the regional inverse succeeds.
+    """
+    if isinstance(branches, bool) or not isinstance(branches, Integral) or branches < 1:
+        raise ValueError("branches must be a positive integer")
+    edges = [(0, 1), (1, 2), (2, 3), (3, 4)]
+    for node in range(5, 5+branches):
+        edges.extend([(1, node), (node, 4)])
+    for node in range(5+branches, 5+2*branches):
+        edges.extend([(0, node), (node, 3)])
+    return bidirected_graph(5+2*branches, edges, family="regional_shortcut_trap",
+        metadata={"region_nodes": list(range(5)), "branches": branches, "diagnostic_query": [0, 4]})
+
+
 def random_connected(n_states: int, probability: float, seed: int) -> BenchmarkGraph:
     if n_states < 2 or not 0 <= probability <= 1:
         raise ValueError("Invalid random graph size or extra-edge probability")
@@ -174,6 +192,8 @@ def build_benchmark(spec: dict[str, Any]) -> BenchmarkGraph:
     family = spec["family"]
     if family == "parallel_routes":
         graph = parallel_routes(spec["branches"], spec["length"])
+    elif family == "regional_shortcut_trap":
+        graph = regional_shortcut_trap(spec.get("branches", 3))
     elif family == "random_connected":
         graph = random_connected(spec["n_states"], spec["probability"], spec["graph_seed"])
     elif family == "hanoi":

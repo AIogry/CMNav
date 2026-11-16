@@ -23,6 +23,7 @@ OPERATIONS = {
     ("diagnose-cml", "observed-nonnegative"): ("cmnav.workflows.nonnegative_inverse", "observed_main"),
     ("diagnose-cml", "flow-sampling"): ("cmnav.workflows.nonnegative_inverse", "sampling_main"),
     ("hierarchy", "mechanisms"): ("cmnav.workflows.hierarchy_mechanisms", "main"),
+    ("hierarchy", "partitioned-cml"): ("cmnav.workflows.partitioned_cml", "main"),
     ("hierarchy", "build"): ("cmnav.workflows.landmark_hierarchy", "build_main"),
     ("hierarchy", "train"): ("cmnav.workflows.landmark_hierarchy", "train_main"),
     ("hierarchy", "evaluate"): ("cmnav.workflows.landmark_hierarchy", "evaluate_main"),
@@ -51,6 +52,7 @@ OPERATIONS = {
     ("report", "readout"): ("cmnav.reporting.commands", "readout_main"),
     ("report", "cognitive-mechanisms"): ("cmnav.reporting.cognitive_mechanisms", "main"),
     ("report", "nonnegative-inverse"): ("cmnav.reporting.nonnegative_inverse", "main"),
+    ("report", "partitioned-cml"): ("cmnav.reporting.partitioned_cml", "main"),
 }
 
 

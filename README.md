@@ -1,5 +1,21 @@
 # CMNav
 
+## 分区底层 CML 与门户接口（2026-11-17）
+
+新增各区独立训练的 Q/V/W/G 模型，通过全局状态身份和有向边界状态交接。
+同一接口分别接入 Dijkstra、高层 CML、无噪声 GCML 与随机多候选 GCML；
+同时比较全局低层模型在区内执行和独立区域模型，避免把子目标收益全部归因于分区训练。
+
+入口为 `cmnav experiment --operation hierarchy --profile partitioned-cml`，
+配置在 `configs/experiments/partitioned_cml_{smoke,pilot,layer_controls}.json`。
+`--source-run` 复用完成的模型银行，进行分层校准控制，不重新训练。
+独立复核使用 `report/partitioned-cml --run <run_directory>`，检查实际动作、
+模型身份、词表交接、CML评分、GCML候选、可达性和预算。
+
+本轮为完整观察图的探索：宏接口使用区内可达性与见证代价，实际局部动作由 CML 产生。
+已构造“仅屏蔽全局动作会循环、局部逆模型成功”的精确反例。
+接口假设、分区准则及结果见[分区研究记录](docs/11-17/分区底层CML的接口与探索实验.md)。
+
 ## CML/GCML 机制诊断与层次化对照（2026-11-15至16）
 
 新增有限图机制实验：最小范数逆模型的秩下界、严格振荡反例、

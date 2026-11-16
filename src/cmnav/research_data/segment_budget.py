@@ -20,7 +20,7 @@ import time
 import numpy as np
 
 from cmnav.runner import _versions
-from cmnav.trajectories import TrajectoryReader
+from cmnav.trajectories import TrajectoryReader, _arrays
 from .audit import load_run
 from .collector import OracleEnvironment, make_start
 from .common import (_now, _save, _sha, certified, distance,
@@ -28,16 +28,120 @@ from .common import (_now, _save, _sha, certified, distance,
 
 
 def observation_hashes(observation):
-    if set(observation) != {'rgb', 'depth'}:
-        raise ValueError('Diagnostic observations must retain the RGB-D interface')
+    # The writer accepts Habitat HxWx1 depth and stores HxW. Compare the same
+    # canonical contract, not the incidental in-memory channel dimension.
+    rgb, depth = _arrays(observation)
     result = {}
-    for name, value in observation.items():
+    for name, value in {'rgb': rgb, 'depth': depth}.items():
         array = np.ascontiguousarray(value)
         h = hashlib.sha256()
         h.update(json.dumps([array.dtype.str, list(array.shape)]).encode())
         h.update(array.tobytes())
         result[name] = h.hexdigest()
     return result
+
+
+def verify_completed_experiment(output, verification_output):
+    """CPU proof for frozen journals, including the legacy singleton-depth hash.
+
+    A legacy runtime hash is checked against the original pixels with exactly
+    the HxWx1 shape allowed by TrajectoryWriter. No pixels or seals are changed,
+    and no new physical interactions are performed by this verification.
+    """
+    import habitat_sim
+    output, verification_output = Path(output).resolve(), Path(verification_output).resolve()
+    if verification_output.exists():
+        raise FileExistsError(verification_output)
+    seal = json.loads((output / 'seal.json').read_text())
+    for name, expected in seal['files'].items():
+        path = (output / name).resolve()
+        if not path.is_relative_to(output) or _sha(path) != expected:
+            raise ValueError('Diagnostic sealed output changed')
+    inventory = json.loads((output / 'source_inventory.json').read_text())
+    for name, expected in inventory['files_sha256'].items():
+        if _sha(Path(name)) != expected:
+            raise ValueError('Diagnostic input changed')
+    summary = json.loads((output / 'summary.json').read_text())
+    checks, total_actions, total_resets, legacy_matches = [], 0, 0, 0
+    for item in summary['cases']:
+        case = item['case']
+        source_run = Path(case['source_run'])
+        reader = TrajectoryReader(source_run / 'trajectories' / case['trajectory_id'])
+        original_truth = [json.loads(line) for line in (source_run / 'audit' / (case['trajectory_id'] + '.jsonl')).read_text().splitlines()]
+        original_actions = [json.loads(line)['action'] for line in (source_run / 'trajectories' / case['trajectory_id'] / 'transitions.jsonl').read_text().splitlines()]
+        plan = json.loads((source_run / 'audit/plan.json').read_text())
+        pf = habitat_sim.PathFinder()
+        if not pf.load_nav_mesh(plan['navmesh']) or geometry_digest(pf) != plan['geometry_sha256']:
+            raise ValueError('Cannot independently verify geometry')
+        arm_traces = []
+        variants = []
+        for i in range(case['start_index'], case['failure_index'] + 1):
+            observation = reader.observation(i)
+            canonical = observation_hashes(observation)
+            depth = np.ascontiguousarray(observation['depth'][:, :, None])
+            h = hashlib.sha256()
+            h.update(json.dumps([depth.dtype.str, list(depth.shape)]).encode())
+            h.update(depth.tobytes())
+            variants.append((canonical, h.hexdigest()))
+        for arm in item['arms']:
+            folder = output / case['case_id']
+            trace = json.loads((folder / f"cap_{arm['cap']}.json").read_text())
+            arm_traces.append(trace)
+            journal = [json.loads(line) for line in (folder / f"cap_{arm['cap']}.jsonl").read_text().splitlines()]
+            n = len(trace['actions'])
+            operations = ['reset_attempt', 'observation'] + [op for _ in range(n) for op in ('action_attempt', 'observation')] + ['arm_finished']
+            if [j['operation'] for j in journal] != operations:
+                raise ValueError('Unexpected action journal order/accounting')
+            recorded_actions = [j['action'] for j in journal if j['operation'] == 'action_attempt']
+            recorded_observations = [{k: v for k, v in j.items() if k != 'operation'} for j in journal if j['operation'] == 'observation']
+            if (recorded_actions != trace['actions'] or recorded_observations != trace['observations']
+                    or n != trace['action_calls_attempted'] or trace['reset_calls_attempted'] != 1
+                    or n > arm['cap'] or n < 96):
+                raise ValueError('Journal and arm result differ')
+            if trace['status'] == 'arrived':
+                if trace['final_distance_m'] > case['arrival_radius_m']:
+                    raise ValueError('False arrival')
+            elif trace['status'] != 'segment_budget' or n != arm['cap']:
+                raise ValueError('Unverified termination')
+            if any(o['geodesic_distance_m'] <= case['arrival_radius_m'] for o in trace['observations'][:-1]):
+                raise ValueError('Continued after arrival')
+            if trace['actions'][:96] != original_actions[case['start_index']:case['failure_index']]:
+                raise ValueError('Source action/pose prefix differs')
+            if not all(certified(a, b) for a, b in zip(original_truth[case['start_index']:case['failure_index'] + 1], trace['observations'])):
+                raise ValueError('Source pose prefix differs')
+            for obs in trace['observations']:
+                if abs(distance(pf, obs['position'], case['target_position']) - obs['geodesic_distance_m']) > 1e-5:
+                    raise ValueError('Recorded distance differs from independent PathFinder')
+            used_legacy = 0
+            for (canonical, legacy_depth), actual in zip(variants, trace['observations']):
+                if actual['rgbd_sha256']['rgb'] != canonical['rgb']:
+                    raise ValueError('RGB pixels differ from original')
+                value = actual['rgbd_sha256']['depth']
+                if value == canonical['depth']:
+                    continue
+                if value != legacy_depth:
+                    raise ValueError('Depth pixels differ under both supported layouts')
+                used_legacy += 1
+            legacy_matches += used_legacy
+            total_actions += n
+            total_resets += 1
+            checks.append({'case_id': case['case_id'], 'cap': arm['cap'], 'source_pixel_equivalence': True,
+                           'legacy_singleton_depth_hashes': used_legacy, 'journal_verified': True,
+                           'geodesic_distances_independently_verified': True})
+        if len(arm_traces) != 3 or not all(compare_prefix(a, b)['matched'] for a, b in itertools.combinations(arm_traces, 2)):
+            raise ValueError('Cross-cap action/pose/raw RGB-D prefixes differ')
+    if len(checks) != 57:
+        raise ValueError('Not all registered arms are present')
+    verification_output.mkdir(parents=True)
+    report = {'status': 'passed', 'created_at': _now(), 'source_output': str(output),
+        'source_seal_sha256': _sha(output / 'seal.json'), 'arms': checks,
+        'physical_actions_verified': total_actions, 'physical_resets_verified': total_resets,
+        'legacy_depth_hashes_verified': legacy_matches, 'additional_physical_interactions': 0,
+        'meaning': 'All source pixels agree exactly after the existing writer HxWx1-to-HxW representation rule; original false raw-layout flags remain preserved.',
+        'verifier_source_sha256': _sha(Path(__file__))}
+    _save(verification_output / 'verification.json', report)
+    _save(verification_output / 'seal.json', {'files': {'verification.json': _sha(verification_output / 'verification.json')}})
+    return verification_output / 'verification.json'
 
 
 def compare_prefix(reference, actual):

@@ -6,7 +6,7 @@ import json
 import numpy as np
 import pytest
 
-from cmnav.research_data.segment_budget import compare_prefix, execute_arm
+from cmnav.research_data.segment_budget import compare_prefix, execute_arm, observation_hashes
 
 
 class Env:
@@ -123,3 +123,12 @@ def test_t_plus_one_contract_is_required_for_comparison():
     malformed['observations'].pop()
     with pytest.raises(ValueError, match='T\\+1'):
         compare_prefix(result, malformed)
+
+
+def test_habitat_singleton_depth_and_stored_depth_are_pixel_equivalent():
+    observation = Env().observation()
+    runtime = {**observation, 'depth': observation['depth'][:, :, None]}
+    assert observation_hashes(observation) == observation_hashes(runtime)
+    runtime['depth'] = runtime['depth'].copy()
+    runtime['depth'][0, 0, 0] = 1.0
+    assert observation_hashes(observation)['depth'] != observation_hashes(runtime)['depth']

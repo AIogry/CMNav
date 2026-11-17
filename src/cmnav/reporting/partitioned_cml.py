@@ -18,6 +18,7 @@ from cmnav.data.graph_benchmarks import regional_shortcut_trap
 from cmnav.analysis.inverse_geometry import compare_restricted_inverse
 from cmnav.data.graph_partitions import audit_portal_interface
 from cmnav.evaluation.gcml_diagnostics import audit_graph_actions
+from cmnav.evaluation.partitioned_cml import choose_portal_attachments
 from cmnav.evaluation.goal_queries import shortest_step_distances
 from cmnav.planning.graph_routes import dijkstra_route
 from cmnav.runtime.artifacts import atomic_write_json, sha256_file
@@ -56,7 +57,7 @@ def _check_choice(log, expected_actions, expected_scores=None):
         raise ValueError("Logged CML scores differ from the saved model and query reference")
 
 
-def _audit_record(record, graph, interface, condition, protocol, models):
+def audit_partitioned_record(record, graph, interface, condition, protocol, models):
     audit = audit_graph_actions(record["actions"], record["start"], record["goal"], graph.edges, [1.]*len(graph.edges))
     if (audit != record["audit"] or not audit["continuous_valid"] or audit["graph_arrived"] != record["success"]
             or audit["valid_prefix_nodes"] != record["nodes"] or len(record["actions"]) != record["graph_steps"]):
@@ -66,6 +67,14 @@ def _audit_record(record, graph, interface, condition, protocol, models):
     if record["graph_steps"] > record["config"]["max_graph_steps"] or record["counts"]["model_decisions"] > record["config"]["max_model_decisions"]:
         raise ValueError("Task exceeded its declared budget")
     owner = interface["owner"] if interface else [0]*graph.n_states
+    if interface is not None and record["attachments"] is not None:
+        expected_attachment = choose_portal_attachments(interface,record["start"],record["goal"],
+            record["config"].get("attachment_mode","nearest"))
+        if expected_attachment is None or any(record["attachments"][key]!=expected_attachment[key]
+                for key in ("entry","exit","selection")):
+            raise ValueError("Saved directed attachment selection differs from the declared policy")
+        if record["counts"].get("attachment_search_expansions",0)!=expected_attachment["reachability_search_expansions"]:
+            raise ValueError("Attachment search work differs from recomputation")
     low_decisions, low_score_queries, low_macs, low_actions = 0, 0, 0, []
     for query in record["queries"]:
         region, controller = query["region"], query["controller"]
@@ -180,7 +189,7 @@ def main(argv=None):
     manifest, protocol = read(args.run / "manifest.json"), read(args.run / "protocol.json")
     if manifest["status"] != "completed":
         raise ValueError("Regional study must be completed before reporting")
-    for path, digest in manifest.get("reused_input_hashes", {}).items():
+    for path, digest in {**manifest.get("frozen_input_hashes",{}),**manifest.get("reused_input_hashes", {})}.items():
         if sha256_file(Path(path)) != digest:
             raise ValueError("A reused source input changed")
         inputs[str(Path(path).resolve())] = digest
@@ -279,7 +288,7 @@ def main(argv=None):
                     pair = record["start"], record["goal"]
                     if pair in cohort or pair not in tasks[index]:
                         raise ValueError("Repeated/unexpected task in regional condition")
-                    candidates.update(_audit_record(record, graph, interface, condition, protocol, models))
+                    candidates.update(audit_partitioned_record(record, graph, interface, condition, protocol, models))
                     cohort[pair] = {k: record[k] for k in ("success", "status", "graph_steps", "counts", "elapsed_seconds", "failure_stage")}
                     counts.update(record["counts"])
                     counts["tasks"] += 1; counts["successes"] += int(record["success"])
@@ -365,9 +374,10 @@ def _report(output, summary, protocol):
         s = row["stats"]
         lines.append(f"| {row['family']} | {row['partition']} | {s['regions']} | {s['region_sizes']} | {s['port_states']} | {s['bridge_actions']} | {s['macro_actions']} | {row['boundary_compositions']['incompatible_entry_exit_pairs']} |")
     lines += ["", "所有门户接口均通过全体起终点可达性检查和逐条见证检查。不兼容入口出口对表示在同一区域内，某个进入状态无法到达某个离开状态；完整门户图会保留这种方向限制，单纯区域节点可能掩盖它。",
-              *(["", "![分区与边界状态](partition_maps.png)"] if any(r["family"] == "four_rooms" for r in summary["structures"]) else []),
-              "", "## 平坦参照", "",
-              "| 图族 | 参数与参考 | CML | 无噪声GCML | 16候选GCML |", "| --- | --- | ---: | ---: | ---: |"]
+              *(["", "![分区与边界状态](partition_maps.png)"] if any(r["family"] in {"four_rooms","mp3d_observed"} for r in summary["structures"]) else []),
+              *(["", "## 平坦参照", "",
+                 "| 图族 | 参数与参考 | CML | 无噪声GCML | 16候选GCML |", "| --- | --- | ---: | ---: | ---: |"]
+                if protocol["flat_methods"] else ["", "本次冻结模型运行只做层间控制；平坦参照见来源主实验，不重复生成平坦推理记录。"])]
     def fraction(key):
         c = groups[key]
         return f"{c['successes']}/{c['tasks']}"
@@ -375,6 +385,8 @@ def _report(output, summary, protocol):
     conditions = [r["name"] for r in protocol["conditions"]]
     for family in families:
         for condition in conditions:
+            if not protocol["flat_methods"]:
+                continue
             values = [fraction((family, "flat", condition, "global", m)) for m in protocol["flat_methods"]]
             lines.append(f"| {family} | {condition} | {' | '.join(values)} |")
     lines += ["", "## 独立区域模型的高层对照", "",
@@ -403,7 +415,7 @@ def _report(output, summary, protocol):
         lines.append(f"| {identity[0]} | {identity[1]} | {s['global_low_parameters']} | {s['regional_low_parameters']} | {s['high_parameters']} | {(s['regional_low_parameters']+s['high_parameters'])/s['global_low_parameters']:.3f} |")
     lines += ["", "## 独立复核与范围", "",
               f"已复核{summary['checked']['tasks']}条任务记录，逐步核对CML评分、动作选择、实际状态、跨区和区内动作、候选审计、计算计数与模型文件身份。",
-              "", "同一任务在两个训练种子、多个条件下重复出现，分母不是独立场景数。谱分区没有使用坐标或房间标签；房间参照使用额外标签。所有局部模型与高层均常驻，因此只能从总参数数评价存储，不能用单个小模型冒充整个系统的显存占用。",
+              "", "同一任务在多个训练种子和条件下重复出现，分母不是独立场景数。MP3D协议复用同一保存重放列表，模型种子也影响每轮批次洗牌；并非仅改变初始化。谱分区没有使用坐标或房间标签；房间参照使用额外标签。所有局部模型与高层均常驻，因此只能从总参数数评价存储，不能用单个小模型冒充整个系统的显存占用。",
               "", "区域接口保留可达性不保证CML/GCML控制成功；最近单附件选择及局部CML路线也不保证全局最短。结果用于决定下一阶段的接口、分区与学习对照。"]
     counterexample = summary["restriction_counterexample"]
     lines += ["", "## 屏蔽全局动作与局部逆模型的区别", "",
@@ -423,23 +435,22 @@ def _plots(output, summary, graphs, interfaces):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    available = [(i, g) for i, g in graphs.items() if g.family == "four_rooms"]
+    available = [(i, g) for i, g in graphs.items() if "positions_for_audit_only" in g.metadata]
     if not available:
         return
     index, graph = available[0]
     choices = [(name, interface) for (i, name), interface in interfaces.items() if i == index]
     positions = np.asarray(graph.metadata["positions_for_audit_only"])
-    fig, axes = plt.subplots(1, len(choices), figsize=(5*len(choices), 4.8), constrained_layout=True)
+    fig, axes = plt.subplots(1, len(choices), figsize=(4.5*len(choices), 5.8), constrained_layout=True)
     for ax, (name, interface) in zip(np.atleast_1d(axes), choices):
         owner = np.asarray(interface["owner"])
-        for source, target in graph.edges:
-            if source > target:
-                continue
+        for source, target in sorted({tuple(sorted(e)) for e in graph.edges}):
             color = "#bb5757" if owner[source] != owner[target] else "#cbd1d5"
             ax.plot(positions[[source,target],0], -positions[[source,target],1], color=color, lw=1.6, zorder=1)
-        ax.scatter(positions[:,0], -positions[:,1], c=owner, cmap="tab20", s=115, edgecolors="none", zorder=2)
+        marker = 115 if graph.n_states<=64 else 18
+        ax.scatter(positions[:,0], -positions[:,1], c=owner, cmap="tab20", s=marker, edgecolors="none", zorder=2)
         ports = interface["port_nodes"]
-        ax.scatter(positions[ports,0], -positions[ports,1], facecolors="none", edgecolors="#182c45", s=170, lw=1.5, zorder=3)
+        ax.scatter(positions[ports,0], -positions[ports,1], facecolors="none", edgecolors="#182c45", s=marker*1.7, lw=1, zorder=3)
         s = interface["stats"]
         ax.set_title(f"{name}\n{s['regions']} regions / {s['port_states']} portals / {s['macro_actions']} macro actions", fontsize=11)
         ax.set_aspect("equal"); ax.set_axis_off()

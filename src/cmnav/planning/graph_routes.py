@@ -29,6 +29,35 @@ def breadth_first_routes(n_states, edges, source, allowed_nodes=None):
     return routes
 
 
+def dijkstra_routes(n_states, edges, costs, source, allowed_nodes=None):
+    """All reachable paths, for explicit weighted interface construction."""
+    allowed = set(range(n_states)) if allowed_nodes is None else set(allowed_nodes)
+    if len(costs) != len(edges) or any(not 0 < cost < float("inf") for cost in costs):
+        raise ValueError("Interface costs must be finite and strictly positive")
+    adjacency = [[] for _ in range(n_states)]
+    for action, ((u, v), cost) in enumerate(zip(edges, costs)):
+        if u in allowed and v in allowed:
+            adjacency[u].append((v, action, float(cost)))
+    queue, distances, parents = [(0., source)], {source: 0.}, {}
+    while queue:
+        distance, u = heapq.heappop(queue)
+        if distance != distances[u]:
+            continue
+        for v, action, cost in adjacency[u]:
+            candidate = distance + cost
+            if candidate < distances.get(v, float("inf")):
+                distances[v], parents[v] = candidate, (u, action)
+                heapq.heappush(queue, (candidate, v))
+    routes = {}
+    for target in distances:
+        path, node = [], target
+        while node != source:
+            node, action = parents[node]
+            path.append(action)
+        routes[target] = path[::-1]
+    return routes
+
+
 def dijkstra_route(n_states, edges, costs, start, goal):
     adjacency = [[] for _ in range(n_states)]
     for action, ((source, target), cost) in enumerate(zip(edges, costs)):

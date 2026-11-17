@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "operation": "hierarchy",
+  "profile": "partitioned-cml",
+  "working_directory": "../..",
+  "options": {
+    "protocol": "configs/contracts/partitioned_cml_mp3d_layers.json",
+    "source-run": "outputs/partitioned_cml/20261117T030703Z_c0f9452d"
+  }
+}

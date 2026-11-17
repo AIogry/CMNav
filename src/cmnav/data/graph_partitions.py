@@ -10,7 +10,7 @@ from collections import deque
 from time import perf_counter
 import numpy as np
 
-from cmnav.planning.graph_routes import breadth_first_routes
+from cmnav.planning.graph_routes import breadth_first_routes, dijkstra_routes
 
 
 def _neighbors(graph):
@@ -109,7 +109,12 @@ def partition_graph(graph, method, max_nodes, seed):
             "information": "provided_room_labels_reference" if method == "room_reference" else "observed_adjacency_without_goals_or_coordinates"}
 
 
-def build_portal_interface(graph, partition):
+def build_portal_interface(graph, partition, *, macro_mode="full", edge_costs=None):
+    if macro_mode not in {"full", "shortest_segments"}:
+        raise ValueError("Unknown portal macro construction")
+    costs = [1.] * len(graph.edges) if edge_costs is None else list(edge_costs)
+    if len(costs) != len(graph.edges) or any(not 0 < c < float("inf") for c in costs):
+        raise ValueError("Interface edge costs must be finite and strictly positive")
     started = perf_counter()
     groups = partition["regions"]
     flattened = [node for group in groups for node in group]
@@ -124,7 +129,7 @@ def build_portal_interface(graph, partition):
     port_ids = {node: i for i, node in enumerate(ports)}
     region_records, macro_records = [], []
     local_reach = np.eye(graph.n_states, dtype=bool)
-    distances = np.full((graph.n_states, graph.n_states), -1, dtype=np.int64)
+    distances = np.full((graph.n_states, graph.n_states), -1, dtype=np.float64 if edge_costs is not None else np.int64)
     np.fill_diagonal(distances, 0)
     bfs_queries = 0
     for region, nodes in enumerate(groups):
@@ -135,19 +140,27 @@ def build_portal_interface(graph, partition):
         region_records.append({"region": region, "nodes": nodes, "global_actions": actions,
                                "edges": local_edges, "port_nodes": boundary})
         for source in nodes:
-            routes = breadth_first_routes(graph.n_states, graph.edges, source, nodes)
+            routes = (breadth_first_routes(graph.n_states, graph.edges, source, nodes) if edge_costs is None
+                      else dijkstra_routes(graph.n_states, graph.edges, costs, source, nodes))
             bfs_queries += 1
             for target, path in routes.items():
-                local_reach[source, target], distances[source, target] = True, len(path)
+                path_cost = sum(costs[a] for a in path)
+                local_reach[source, target], distances[source, target] = True, path_cost
                 if source in port_ids and target in port_ids and source != target:
+                    # A removed shortest macro decomposes at intermediate portals
+                    # into shorter macros. Positive costs make this recursive
+                    # decomposition finite, preserving weighted graph distances.
+                    if macro_mode == "shortest_segments" and any(
+                            graph.edges[a][1] in port_ids for a in path[:-1]):
+                        continue
                     macro_records.append({"source": port_ids[source], "target": port_ids[target],
                         "source_node": source, "target_node": target, "region": region, "kind": "local",
-                        "cost": len(path), "witness_actions": path})
+                        "cost": path_cost, "witness_actions": path})
     for action in cross_actions:
         source, target = graph.edges[action]
         macro_records.append({"source": port_ids[source], "target": port_ids[target],
             "source_node": source, "target_node": target, "region": None, "kind": "bridge",
-            "cost": 1, "witness_actions": [action], "bridge_action": action})
+            "cost": costs[action], "witness_actions": [action], "bridge_action": action})
     macro_records.sort(key=lambda row: (row["source"], row["target"]))
     for action, row in enumerate(macro_records):
         row["action"] = action
@@ -155,9 +168,13 @@ def build_portal_interface(graph, partition):
     stats = {"regions": len(groups), "region_sizes": [len(g) for g in groups],
              "internal_actions": len(graph.edges)-len(cross_actions), "bridge_actions": len(cross_actions),
              "cut_fraction": len(cross_actions)/max(1, len(graph.edges)), "port_states": len(ports),
-             "macro_actions": len(high_edges), "local_bfs_queries": bfs_queries,
+             "macro_actions": len(high_edges), "local_bfs_queries": bfs_queries if edge_costs is None else 0,
+             "local_shortest_path_queries": bfs_queries,
+             "local_search_algorithm": "bfs" if edge_costs is None else "dijkstra",
              "construction_seconds": perf_counter()-started}
-    return {"schema": "cmnav.portal_interface.v1", "n_states": graph.n_states, "owner": owner,
+    return {"schema": "cmnav.portal_interface.v1", "macro_mode": macro_mode,
+            "input_edge_costs": costs,
+            "n_states": graph.n_states, "owner": owner,
             "regions": region_records, "port_nodes": ports, "edges": high_edges, "macros": macro_records,
             "local_distances": distances.tolist(), "stats": stats,
             "information": {"construction": "complete_observed_graph_directed_local_reachability_and_shortest_witness_costs",
@@ -192,7 +209,8 @@ def audit_portal_interface(graph, interface):
             if record["kind"] == "local" and (owner[node] != record["region"] or owner[graph.edges[action][1]] != record["region"]):
                 raise ValueError("Local macro witness leaves its region")
             node = graph.edges[action][1]
-        if node != record["target_node"] or len(record["witness_actions"]) != record["cost"]:
+        costs = interface.get("input_edge_costs", [1.] * len(graph.edges))
+        if node != record["target_node"] or not np.isclose(sum(costs[a] for a in record["witness_actions"]), record["cost"]):
             raise ValueError("Portal witness endpoint/cost mismatch")
     return {"checked_pairs_including_identity": graph.n_states**2,
             "portal_spurious_pairs": int(np.count_nonzero(lifted & ~truth)),

@@ -1,0 +1,130 @@
+{
+  "schema": "cmnav.partitioned_cml_protocol.v1",
+  "scope": "adaptive_CPU_layer_controls_reusing_exact_MP3D_model_banks_and_tasks",
+  "device": "cpu",
+  "gpu_memory_fraction": 0.15,
+  "algorithm_reference": "configs/gcml_reference.json",
+  "dimension": 1000,
+  "high_dimension": 256,
+  "epochs": 100,
+  "visits_per_edge": 20,
+  "high_visits_per_edge": 20,
+  "seeds": [
+    7,
+    17
+  ],
+  "task_seed": 34100,
+  "partition_seed": 34200,
+  "planning_seed": 34300,
+  "query_bins": [
+    [
+      1,
+      2
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      11,
+      20
+    ],
+    [
+      21,
+      128
+    ]
+  ],
+  "queries_per_bin": 4,
+  "execution_steps_per_state": 4,
+  "decisions_per_state": 128,
+  "graphs": [
+    {
+      "family": "frozen_observed",
+      "scene_id": "17DRP5sb8fy",
+      "graph_path": "/home/eai/Navigation/CMNav/outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/frozen_inputs/graph.json",
+      "graph_path_sha256": "e563748422b28563ab30f26a98fe8a6cd8a88b4b01629c87e89182ab1180ee9f",
+      "walks_path": "/home/eai/Navigation/CMNav/outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/frozen_inputs/training_walks.json",
+      "walks_path_sha256": "24697c0a7a198bdb2d1116cf104237a74399cf885531809e5a5544d3a2dc5473",
+      "tasks_path": "/home/eai/Navigation/CMNav/outputs/observed_inverse_geometry/20261115T143644Z_58d1db9c/tasks.json",
+      "tasks_path_sha256": "af785495d8022d9fc0872611bf4dc611e64c23ac5cba978388999f8edfd61682"
+    }
+  ],
+  "partitions": [
+    {
+      "name": "bfs32",
+      "method": "balanced_bfs",
+      "max_nodes": 32
+    },
+    {
+      "name": "spectral32",
+      "method": "spectral_connected",
+      "max_nodes": 32
+    },
+    {
+      "name": "spectral64",
+      "method": "spectral_connected",
+      "max_nodes": 64
+    },
+    {
+      "name": "spectral32_segments",
+      "method": "spectral_connected",
+      "max_nodes": 32,
+      "macro_mode": "shortest_segments"
+    }
+  ],
+  "conditions": [
+    {
+      "name": "trained_current",
+      "parameters": "raw",
+      "reference": "current"
+    },
+    {
+      "name": "low_WVG_high_trained",
+      "parameters": "raw",
+      "low_parameters": "WVG",
+      "high_parameters": "raw",
+      "reference": "current"
+    },
+    {
+      "name": "low_trained_high_WVG",
+      "parameters": "raw",
+      "low_parameters": "raw",
+      "high_parameters": "WVG",
+      "reference": "current"
+    },
+    {
+      "name": "WVG_current",
+      "parameters": "WVG",
+      "reference": "current"
+    }
+  ],
+  "flat_methods": [],
+  "high_methods": [
+    "dijkstra",
+    "cml",
+    "gcml_zero",
+    "gcml_sample"
+  ],
+  "planning": {
+    "gcml_candidates": 16,
+    "noise_scale": 0.2,
+    "association_radius": 0.1
+  },
+  "controls": {
+    "data": "Frozen MP3D scene 17DRP5sb8fy,331 observed states,495 directed edges. Reuse all 1273 saved graph replay trajectories (20 visits per edge) and the same 5 historical plus 48 previously explored stratified development queries. No new scene, held-out generalization, visual localization or physical execution.",
+    "partition": "Goal-independent observed undirected adjacency only; no coordinates or room labels. Connected BFS32 and spectral max32/max64. Spectral32_segments removes shortest local macros whose witness crosses an intermediate portal; weighted distances and reachability are audited.",
+    "local_learning": "Independent Q/V/W/G tensors per disjoint region. Initialize from matching global pre-training slices. Split the same replay at boundaries; each internal edge has identical visit quota and epochs. Cross-region actions remain explicit observed one-step bridges. All seeds reuse the exact frozen replay records; seeds affect initialization and per-epoch batch shuffling. Fresh matched global and local models, not reuse of the historical trained checkpoint. Lower dimension 1000; higher dimension 256.",
+    "interface": "Every boundary endpoint retained. Intra-region directed reachability and shortest witness costs computed from the complete observed graph. These are additional preprocessing and memory, not freely inferred by CML. Witness action sequences never drive local execution.",
+    "attachments": "One nearest reachable outgoing start portal and incoming goal portal, selected from precomputed within-region distances. No global goal distance or high shortest route used by CML/GCML for selecting these attachments.",
+    "low_control": "Actual state feedback and exact current legal internal action set, as in the original CML affordance assumption. Compare the original global model restricted to the same region against independently trained regional models.",
+    "high_control": "Dijkstra reads the explicit weighted portal graph. CML chooses one macro with observed current macro availability and actual completion feedback. GCML imagines a full macro route with learned future G/V, no true future edge repair. Zero-noise C1 and noise0.2 C16 separate deterministic imagination from sampling.",
+    "calibration": "WVG conditions recompute readouts from each model's own learned Q and known transitions; record additional solve cost separately. They are stronger controls, not raw local learning.",
+    "failures": "Terminate local/high cycles, invalid imagined actions and budget exhaustion; no fallback. Store every failure and candidate audit.",
+    "costs": "Count all model decisions and dense W/G multiply-accumulates, actual fine steps, symbolic expansions, elapsed evaluation, preprocessing, training updates and total/active parameters. Decision caps are safety bounds, not matched FLOPs. The regional total includes the high model and all local models.",
+    "statistics": "Two model initializations of one known graph and 53 reused development queries. Multiple inference conditions repeat the same queries; denominators are not independent environments. These layer controls were selected after observing the pilot. All four baselines rerun on CPU so layer effects are paired on the same device; no new training. The final layer-only run omits duplicate flat inference; regional/global-low and all four high-level planners remain paired for all four layer conditions."
+  }
+}

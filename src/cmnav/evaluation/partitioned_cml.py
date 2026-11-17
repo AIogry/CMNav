@@ -12,10 +12,43 @@ from time import perf_counter
 import torch
 
 from cmnav.evaluation.gcml_diagnostics import audit_graph_actions
-from cmnav.planning.graph_routes import dijkstra_route
+from cmnav.planning.graph_routes import breadth_first_routes, dijkstra_route
 
 
 HIGH_METHODS = ("dijkstra", "cml", "gcml_zero", "gcml_sample")
+
+
+def choose_portal_attachments(interface, start, goal, mode="nearest"):
+    """Select concrete handoff states, optionally checking binary macro reachability.
+
+    reachable_nearest adds explicit symbolic reachability preprocessing. It
+    exposes no high route or goal-distance scores to either neural planner.
+    """
+    owner, distance, ports = interface["owner"], interface["local_distances"], interface["port_nodes"]
+    starts = [p for p in ports if owner[p] == owner[start] and distance[start][p] >= 0]
+    goals = [p for p in ports if owner[p] == owner[goal] and distance[p][goal] >= 0]
+    if mode not in {"nearest", "reachable_nearest"}:
+        raise ValueError("Unknown directed attachment policy")
+    if not starts or not goals:
+        return None
+    if mode == "nearest":
+        return {"entry": min(starts, key=lambda p:(distance[start][p],p)),
+                "exit": min(goals, key=lambda p:(distance[p][goal],p)),
+                "selection": "within_region_observed_distance_then_id", "reachability_search_expansions": 0}
+    ids = {p:i for i,p in enumerate(ports)}
+    candidates, expansions = [], 0
+    for a in starts:
+        reachable = breadth_first_routes(len(ports), interface["edges"], ids[a])
+        expansions += len(reachable)
+        for b in goals:
+            if ids[b] in reachable:
+                candidates.append((distance[start][a]+distance[b][goal],distance[start][a],a,b))
+    if not candidates:
+        return None
+    _, _, entry, exit_port = min(candidates)
+    return {"entry": entry, "exit": exit_port,
+            "selection": "binary_macro_reachability_then_local_attachment_costs",
+            "reachability_search_expansions": expansions}
 
 
 class _Execution:
@@ -193,15 +226,12 @@ def evaluate_partitioned_task(graph, interface, global_model, regional_models, h
         if owner[start] == owner[goal] and distance[start][goal] >= 0:
             stage, status = "same_region", task.local(goal, controller, owner[start])
         else:
-            starts = [p for p in ports if owner[p] == owner[start] and distance[start][p] >= 0]
-            goals = [p for p in ports if owner[p] == owner[goal] and distance[p][goal] >= 0]
-            if not starts or not goals:
+            attachments = choose_portal_attachments(interface, start, goal, config.get("attachment_mode", "nearest"))
+            if attachments is None:
                 stage, status = "attachment", "no_directed_attachment"
             else:
-                entry = min(starts, key=lambda p: (distance[start][p], p))
-                exit_port = min(goals, key=lambda p: (distance[p][goal], p))
-                attachments = {"entry": entry, "exit": exit_port,
-                               "selection": "within_region_observed_distance_then_id"}
+                entry, exit_port = attachments["entry"], attachments["exit"]
+                task.counts["attachment_search_expansions"] += attachments["reachability_search_expansions"]
                 stage, status = "entry", task.local(entry, controller, owner[start])
                 if status == "arrived" and task.current != goal:
                     high_start, high_goal = task.port_ids[entry], task.port_ids[exit_port]

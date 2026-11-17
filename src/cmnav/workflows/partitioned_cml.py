@@ -14,9 +14,9 @@ import numpy as np
 import torch
 
 from cmnav.analysis.inverse_geometry import inverse_geometry
-from cmnav.data.graph_benchmarks import BenchmarkGraph, build_benchmark
+from cmnav.data.graph_benchmarks import BenchmarkGraph
+from cmnav.data.partitioned_inputs import graph_and_tasks, training_replay
 from cmnav.data.graph_partitions import partition_graph, build_portal_interface, audit_portal_interface, regional_replay
-from cmnav.data.graph_queries import stratified_queries
 from cmnav.data.graph_walks import balanced_edge_walks
 from cmnav.evaluation.goal_queries import shortest_step_distances
 from cmnav.evaluation.inverse_interventions import inverse_intervention_tensors
@@ -96,7 +96,9 @@ def main(argv=None):
     output.mkdir(parents=True, exist_ok=False)
     atomic_write_json(output / "protocol.json", protocol)
     archive_package_sources(output / "source")
+    input_hashes = {}
     manifest = {"status": "running", "scope": protocol["scope"], "graphs": [], "flat_blocks": [], "blocks": [],
+                "frozen_input_hashes": input_hashes,
                 "reference_path": str(reference_path.resolve()), "reference_sha256": sha256_file(reference_path),
                 "device": str(device), "torch": torch.__version__, "numpy": np.__version__,
                 "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
@@ -106,15 +108,10 @@ def main(argv=None):
     started = perf_counter()
     try:
         for graph_index, graph_spec in enumerate(protocol["graphs"]):
-            graph = build_benchmark(graph_spec)
+            graph, distances, tasks, selection = graph_and_tasks(graph_spec, protocol, graph_index, input_hashes)
             directory = output / f"graph_{graph_index:03d}"
             directory.mkdir()
             atomic_write_json(directory / "graph.json", graph.to_dict())
-            distances = shortest_step_distances(graph)
-            tasks, selection = stratified_queries(distances, protocol["query_bins"], protocol["queries_per_bin"], protocol["task_seed"] + graph_index)
-            if graph.family == "parallel_routes" and (0, 2) not in tasks:
-                tasks = [(0, 2), *tasks]
-                selection["additional_predeclared_counterexample"] = [0, 2]
             atomic_write_json(directory / "tasks.json", {"tasks": tasks, "selection": selection})
             partitions = []
             for spec in protocol["partitions"]:
@@ -122,7 +119,7 @@ def main(argv=None):
                     continue
                 size = graph_spec.get("partition_size", spec["max_nodes"])
                 partition = partition_graph(graph, spec["method"], size, protocol["partition_seed"] + graph_index)
-                interface = build_portal_interface(graph, partition)
+                interface = build_portal_interface(graph, partition, macro_mode=spec.get("macro_mode", "full"))
                 interface_audit = audit_portal_interface(graph, interface)
                 if interface_audit["portal_spurious_pairs"] or interface_audit["portal_lost_pairs"]:
                     raise RuntimeError("Portal representation failed reachability preservation")
@@ -139,7 +136,7 @@ def main(argv=None):
             for seed in protocol["seeds"]:
                 seed_dir = directory / f"seed_{seed}"
                 seed_dir.mkdir()
-                walks = balanced_edge_walks(graph.n_states, graph.edges, visits_per_edge=protocol["visits_per_edge"], seed=seed)
+                walks = training_replay(graph_spec, protocol, graph, seed, input_hashes)
                 atomic_write_json(seed_dir / "walks.json", walks)
                 global_model = GenerativeCognitiveMapLearner(graph.n_states, graph.edges, dimension=protocol["dimension"],
                     seed=seed, device=device, reference_metadata=reference)
@@ -243,6 +240,8 @@ def main(argv=None):
                         atomic_write_json(output / "manifest.json", manifest)
                         print(json.dumps({"graph": graph_index, "seed": seed, "partition": spec["name"],
                             "condition": condition["name"], "success": {m['controller']+'/'+m['high_method']:f"{m['counts']['successes']}/{m['counts']['tasks']}" for m in methods}}), flush=True)
+        if any(sha256_file(Path(p)) != digest for p, digest in input_hashes.items()):
+            raise RuntimeError("A frozen graph, replay or cohort changed")
         if sha256_file(reference_path) != manifest["reference_sha256"]:
             raise RuntimeError("Algorithm reference changed")
         manifest.update(status="completed", finished_at=datetime.now(timezone.utc).isoformat(), elapsed_seconds=perf_counter()-started,

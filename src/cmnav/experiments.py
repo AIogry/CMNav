@@ -24,6 +24,7 @@ OPERATIONS = {
     ("diagnose-cml", "flow-sampling"): ("cmnav.workflows.nonnegative_inverse", "sampling_main"),
     ("hierarchy", "mechanisms"): ("cmnav.workflows.hierarchy_mechanisms", "main"),
     ("hierarchy", "partitioned-cml"): ("cmnav.workflows.partitioned_cml", "main"),
+    ("hierarchy", "abstraction-audit"): ("cmnav.workflows.graph_abstraction", "main"),
     ("hierarchy", "build"): ("cmnav.workflows.landmark_hierarchy", "build_main"),
     ("hierarchy", "train"): ("cmnav.workflows.landmark_hierarchy", "train_main"),
     ("hierarchy", "evaluate"): ("cmnav.workflows.landmark_hierarchy", "evaluate_main"),

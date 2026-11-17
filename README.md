@@ -1,5 +1,17 @@
 # CMNav
 
+## MP3D 分区与状态抽象探索（2026-11-17）
+
+`configs/experiments/partitioned_cml_mp3d.json` 将独立区域 CML、高层 Dijkstra/CML/GCML
+迁移到冻结的 MP3D 观察图，复用带哈希的图、训练重放和开发任务集。
+支持保留最短路径分段的稀疏门户接口，以及显式的有向附件可达性筛选。
+`partitioned_cml_mp3d_layers.json` 复用检查点，分开检查上下层校准的作用。
+
+`hierarchy/abstraction-audit` 比较状态向量和重放上下文的合并提案，审计有向可达性，
+按明确的计算代理自动构造多层门户图，并通过底层 CML 逐条尝试形成经验宏接口。
+对应配置为 `configs/experiments/graph_abstraction_mp3d.json`；多层结构审计与
+完整多层神经控制执行分别报告。来源与结果见[MP3D探索记录](docs/11-17/MP3D分区CML与自动层次探索.md)。
+
 ## 分区底层 CML 与门户接口（2026-11-17）
 
 新增各区独立训练的 Q/V/W/G 模型，通过全局状态身份和有向边界状态交接。

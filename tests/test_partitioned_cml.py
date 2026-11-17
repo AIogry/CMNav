@@ -37,6 +37,92 @@ def test_directed_portals_remove_spurious_region_only_route():
         audit_portal_interface(graph, broken)
 
 
+def test_sparse_portal_segments_preserve_weighted_routes_through_intermediate_ports():
+    from cmnav.planning.graph_routes import dijkstra_route
+    graph = BenchmarkGraph(7, ((0, 1), (1, 2), (2, 3), (4, 0), (5, 1), (2, 6)), "directed_chain")
+    partition = {"regions": [[0, 1, 2, 3], [4], [5], [6]]}
+    full = build_portal_interface(graph, partition)
+    sparse = build_portal_interface(graph, partition, macro_mode="shortest_segments")
+    assert len(sparse["edges"]) < len(full["edges"])
+    assert audit_portal_interface(graph, sparse)["portal_lost_pairs"] == 0
+    for a in range(len(full["port_nodes"])):
+        for b in range(len(full["port_nodes"])):
+            routes = [dijkstra_route(len(i["port_nodes"]), i["edges"], [r["cost"] for r in i["macros"]], a, b)
+                      for i in (full, sparse)]
+            assert routes[0]["cost"] == routes[1]["cost"]
+
+
+def test_frozen_inputs_validate_identity_replay_and_development_cohort(tmp_path):
+    import json
+    from cmnav.data.partitioned_inputs import graph_and_tasks, training_replay
+    from cmnav.runtime.artifacts import sha256_file
+    spec = {"family": "frozen_observed", "scene_id": "fixture"}
+    payloads = {"graph_path": {"kind": "oracle_observed_graph", "positions": [[0,0,0],[1,0,0],[2,0,0]],
+                               "edges": [[0,1],[1,2]]},
+                "tasks_path": {"historical": [[0,2]], "new_stratified": [[1,2]]}}
+    for key, value in payloads.items():
+        path = tmp_path / (key+".json"); path.write_text(json.dumps(value))
+        spec[key], spec[key+"_sha256"] = str(path), sha256_file(path)
+    walks = {"source": {"graph_sha256": spec["graph_path_sha256"]},
+             "trajectories": [{"transitions": [[0,0,1],[1,1,2]]}]}
+    path = tmp_path/"walks.json"; path.write_text(json.dumps(walks))
+    spec["walks_path"], spec["walks_path_sha256"] = str(path), sha256_file(path)
+    hashes = {}; graph, distances, tasks, _ = graph_and_tasks(spec, {}, 0, hashes)
+    assert tasks == [(0,2),(1,2)] and distances[0,2] == 2
+    assert training_replay(spec, {"visits_per_edge": 1}, graph, 7, hashes) == walks
+    # A hash-consistent but semantically incorrect transition must also fail.
+    walks["trajectories"][0]["transitions"][1] = [0,1,2]
+    path.write_text(json.dumps(walks)); spec["walks_path_sha256"] = sha256_file(path)
+    with pytest.raises(ValueError, match="transition differs"):
+        training_replay(spec, {"visits_per_edge": 1}, graph, 7, {})
+    path.write_text("{}")
+    with pytest.raises(ValueError, match="fingerprint"):
+        training_replay(spec, {"visits_per_edge": 1}, graph, 7, {})
+
+
+def test_reachable_attachment_avoids_a_nearby_one_way_dead_end():
+    from cmnav.evaluation.partitioned_cml import choose_portal_attachments
+    graph = BenchmarkGraph(6, ((0,1),(0,2),(1,3),(2,4),(4,5)), "attachment_trap")
+    interface = build_portal_interface(graph, {"regions": [[0,1,2],[3],[4,5]]})
+    model = exact_model(6, graph.edges, 3)
+    local = [exact_model(len(r["nodes"]), r["edges"], 31+i) if r["edges"] else None
+             for i,r in enumerate(interface["regions"])]
+    assert choose_portal_attachments(interface,0,5)["entry"] == 1
+    assert choose_portal_attachments(interface,0,5,"reachable_nearest")["entry"] == 2
+    config = {"reference": "current", "max_graph_steps": 24, "max_model_decisions": 1024}
+    common = dict(graph=graph,interface=interface,global_model=model,regional_models=local,high_model=None,
+                  start=0,goal=5,controller="regional",high_method="dijkstra",seed=17)
+    assert not evaluate_partitioned_task(**common,config=config)["success"]
+    repaired = evaluate_partitioned_task(**common,config={**config,"attachment_mode":"reachable_nearest"})
+    assert repaired["success"] and repaired["nodes"] == [0,2,4,5]
+    assert repaired["counts"]["attachment_search_expansions"] > 0
+
+
+def test_recursive_weighted_portals_preserve_fine_distance_and_scc_merge_direction():
+    from cmnav.analysis.graph_abstraction import portal_distance_audit, quotient_audit, strongly_connected_groups
+    graph = BenchmarkGraph(6, ((0,1),(1,0),(1,2),(0,2),(3,0),(2,4),(4,5)), "weighted")
+    interface = build_portal_interface(graph,{"regions":[[0,1,2],[3],[4,5]]},
+        macro_mode="shortest_segments",edge_costs=[1,1,1,20,1,1,1])
+    audit = portal_distance_audit(graph,interface)
+    assert audit["all_attachments_shortest_distance_mismatches"] == 0
+    assert interface["local_distances"][0][2] == 2
+    assert audit_portal_interface(graph,interface)["portal_lost_pairs"] == 0
+    assert quotient_audit(graph,strongly_connected_groups(graph))["spurious_reachability_pairs"] == 0
+    assert quotient_audit(graph,[[0,1,2],[3],[4,5]])["spurious_reachability_pairs"] > 0
+
+
+def test_context_features_respect_resets_and_close_features_do_not_certify_merging():
+    from cmnav.analysis.graph_abstraction import replay_context_features, connected_feature_groups, quotient_audit
+    graph = BenchmarkGraph(4,((0,1),(1,2),(2,3)),"directed_chain")
+    walks = {"trajectories":[{"transitions":[[0,0,1]]},{"transitions":[[2,2,3]]}]}
+    features = replay_context_features(walks,4,4)
+    assert features[0,2] == features[1,2] == 0  # Independent restarts are not transitions.
+    merged = connected_feature_groups(graph,np.zeros((4,2)),2,max_nodes=2)
+    assert sorted(n for g in merged["regions"] for n in g) == list(range(4))
+    assert max(map(len,merged["regions"])) <= 2
+    assert quotient_audit(graph,merged["regions"])["spurious_reachability_pairs"] > 0
+
+
 @pytest.mark.parametrize("method", ["balanced_bfs", "spectral_connected", "room_reference"])
 def test_partition_cover_directional_reachability_and_replay_quotas(method):
     graph = build_benchmark({"family": "four_rooms_directed", "room_side": 3, "graph_seed": 401})
@@ -107,7 +193,7 @@ def test_region_only_boundary_ambiguity_can_exist_in_a_strongly_connected_graph(
 
 
 def test_regional_report_recomputes_scores_instead_of_trusting_a_valid_route():
-    from cmnav.reporting.partitioned_cml import _audit_record
+    from cmnav.reporting.partitioned_cml import audit_partitioned_record
     graph = build_benchmark({"family": "path", "n_states": 9})
     interface = build_portal_interface(graph, {"regions": [[0, 1, 2], [3, 4, 5], [6, 7, 8]]})
     global_model = exact_model(9, graph.edges, 1)
@@ -120,10 +206,10 @@ def test_regional_report_recomputes_scores_instead_of_trusting_a_valid_route():
     arrays = lambda m: {k: getattr(m, k).numpy() for k in ("Q", "V", "W", "G")}
     models = {"global": arrays(global_model), "local": list(map(arrays, local)), "high": arrays(high)}
     condition, protocol = {"reference": "initial"}, {"dimension": 9, "high_dimension": len(interface["port_nodes"])}
-    _audit_record(result, graph, interface, condition, protocol, models)
+    audit_partitioned_record(result, graph, interface, condition, protocol, models)
     result["queries"][0]["decision_log"][0]["scores"][0] += 1.
     with pytest.raises(ValueError, match="scores differ"):
-        _audit_record(result, graph, interface, condition, protocol, models)
+        audit_partitioned_record(result, graph, interface, condition, protocol, models)
 
 
 def test_exact_global_inverse_restriction_can_cycle_while_local_inverse_succeeds():

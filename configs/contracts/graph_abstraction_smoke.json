@@ -1,0 +1,38 @@
+{
+  "schema": "cmnav.graph_abstraction_protocol.v1",
+  "device": "cpu",
+  "target_regions": 4,
+  "max_merged_nodes": 4,
+  "context_window": 4,
+  "hierarchy_candidate_sizes": [
+    2,
+    4,
+    8
+  ],
+  "hierarchy_seed": 34400,
+  "max_levels": 4,
+  "minimum_state_reduction": 0.15,
+  "probe_partitions": [
+    "balanced_bfs",
+    "spectral_connected"
+  ],
+  "probe_seed": 34500,
+  "probe_conditions": [
+    {
+      "name": "trained_current",
+      "parameters": "raw",
+      "reference": "current"
+    },
+    {
+      "name": "local_inverse_current",
+      "parameters": "W",
+      "reference": "current"
+    },
+    {
+      "name": "local_inverse_initial",
+      "parameters": "W",
+      "reference": "initial"
+    }
+  ],
+  "scope": "Exploratory proposals; exact structural preservation, model-rollout interface validity and CPU fixed-model controls. One already explored MP3D graph; no unseen scene or recursive neural execution claim."
+}

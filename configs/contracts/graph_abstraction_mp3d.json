@@ -1,0 +1,46 @@
+{
+  "schema": "cmnav.graph_abstraction_protocol.v1",
+  "device": "cpu",
+  "target_regions": 16,
+  "max_merged_nodes": 32,
+  "context_window": 4,
+  "hierarchy_candidate_sizes": [
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "hierarchy_seed": 34400,
+  "max_levels": 4,
+  "minimum_state_reduction": 0.15,
+  "probe_partitions": [
+    "spectral32",
+    "spectral64"
+  ],
+  "probe_seed": 34500,
+  "probe_conditions": [
+    {
+      "name": "trained_current",
+      "parameters": "raw",
+      "reference": "current"
+    },
+    {
+      "name": "local_inverse_current",
+      "parameters": "W",
+      "reference": "current"
+    },
+    {
+      "name": "local_inverse_initial",
+      "parameters": "W",
+      "reference": "initial"
+    }
+  ],
+  "scope": "Exploratory proposals; exact structural preservation, model-rollout interface validity and CPU fixed-model controls. One already explored MP3D graph; no unseen scene or recursive neural execution claim. Four empirical-interface attribution controls added after the first macro-probe result; retain that earlier run separately.",
+  "interface_controls": [
+    "graph_interface",
+    "measured_costs_only",
+    "pruned_symbolic_costs",
+    "controller_verified_interface"
+  ]
+}

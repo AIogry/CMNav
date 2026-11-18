@@ -1,0 +1,8 @@
+{
+  "schema": "cmnav.macro_route_supervision.v1",
+  "device": "cuda:1",
+  "gpu_memory_fraction": 0.15,
+  "readout_run": "outputs/replay_goal_readout/20261118T121136Z_33e6efc8",
+  "shuffle_seed": 34609,
+  "scope": "Adaptive positive control, chosen after seeing primary and replay-label results. Fixed model, same optimizer/budget as readout training. With weighted shortest-path labels on known verified macro graph. Same previously examined endpoint cohorts."
+}

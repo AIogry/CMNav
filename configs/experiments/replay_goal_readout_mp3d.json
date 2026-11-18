@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "operation": "hierarchy",
+  "profile": "replay-goal-readout",
+  "working_directory": "../..",
+  "options": {
+    "protocol": "configs/contracts/replay_goal_readout_mp3d.json"
+  }
+}

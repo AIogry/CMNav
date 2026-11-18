@@ -1,0 +1,769 @@
+{
+  "attachment_probe_record_count": 144,
+  "attachment_probe_unique_count": 12,
+  "canonical_pairs_file": "configs/contracts/verified_macro_fresh_pairs.json",
+  "development_pair_count": 53,
+  "development_pairs_sha256": "8db893307b5cd3718b97b7b7ac03631cbab1ef4a089e8b31e6bcdb450b328c83",
+  "excluded_attachment_pairs": [
+    [
+      85,
+      8
+    ],
+    [
+      85,
+      9
+    ],
+    [
+      85,
+      10
+    ],
+    [
+      85,
+      11
+    ],
+    [
+      85,
+      12
+    ],
+    [
+      85,
+      13
+    ],
+    [
+      85,
+      14
+    ],
+    [
+      85,
+      22
+    ],
+    [
+      85,
+      23
+    ],
+    [
+      85,
+      24
+    ],
+    [
+      85,
+      25
+    ],
+    [
+      85,
+      26
+    ]
+  ],
+  "excluded_local_macro_pairs": [
+    [
+      14,
+      109
+    ],
+    [
+      15,
+      21
+    ],
+    [
+      15,
+      95
+    ],
+    [
+      21,
+      15
+    ],
+    [
+      21,
+      95
+    ],
+    [
+      22,
+      23
+    ],
+    [
+      22,
+      24
+    ],
+    [
+      23,
+      22
+    ],
+    [
+      23,
+      24
+    ],
+    [
+      24,
+      22
+    ],
+    [
+      24,
+      23
+    ],
+    [
+      25,
+      33
+    ],
+    [
+      25,
+      38
+    ],
+    [
+      25,
+      113
+    ],
+    [
+      25,
+      132
+    ],
+    [
+      25,
+      168
+    ],
+    [
+      33,
+      25
+    ],
+    [
+      33,
+      113
+    ],
+    [
+      33,
+      168
+    ],
+    [
+      34,
+      38
+    ],
+    [
+      34,
+      276
+    ],
+    [
+      38,
+      25
+    ],
+    [
+      38,
+      34
+    ],
+    [
+      38,
+      132
+    ],
+    [
+      38,
+      168
+    ],
+    [
+      38,
+      276
+    ],
+    [
+      39,
+      47
+    ],
+    [
+      39,
+      55
+    ],
+    [
+      39,
+      157
+    ],
+    [
+      39,
+      163
+    ],
+    [
+      39,
+      194
+    ],
+    [
+      39,
+      259
+    ],
+    [
+      47,
+      39
+    ],
+    [
+      47,
+      157
+    ],
+    [
+      47,
+      163
+    ],
+    [
+      48,
+      55
+    ],
+    [
+      48,
+      156
+    ],
+    [
+      48,
+      194
+    ],
+    [
+      48,
+      201
+    ],
+    [
+      48,
+      259
+    ],
+    [
+      55,
+      39
+    ],
+    [
+      55,
+      48
+    ],
+    [
+      55,
+      156
+    ],
+    [
+      55,
+      163
+    ],
+    [
+      55,
+      194
+    ],
+    [
+      55,
+      201
+    ],
+    [
+      55,
+      259
+    ],
+    [
+      72,
+      255
+    ],
+    [
+      95,
+      15
+    ],
+    [
+      95,
+      21
+    ],
+    [
+      109,
+      14
+    ],
+    [
+      113,
+      25
+    ],
+    [
+      113,
+      33
+    ],
+    [
+      113,
+      168
+    ],
+    [
+      114,
+      115
+    ],
+    [
+      115,
+      114
+    ],
+    [
+      121,
+      131
+    ],
+    [
+      121,
+      214
+    ],
+    [
+      121,
+      295
+    ],
+    [
+      131,
+      121
+    ],
+    [
+      131,
+      214
+    ],
+    [
+      131,
+      295
+    ],
+    [
+      132,
+      25
+    ],
+    [
+      132,
+      38
+    ],
+    [
+      132,
+      138
+    ],
+    [
+      132,
+      168
+    ],
+    [
+      132,
+      182
+    ],
+    [
+      138,
+      132
+    ],
+    [
+      138,
+      182
+    ],
+    [
+      156,
+      48
+    ],
+    [
+      156,
+      55
+    ],
+    [
+      156,
+      194
+    ],
+    [
+      156,
+      201
+    ],
+    [
+      156,
+      259
+    ],
+    [
+      157,
+      39
+    ],
+    [
+      157,
+      47
+    ],
+    [
+      157,
+      163
+    ],
+    [
+      164,
+      25
+    ],
+    [
+      164,
+      34
+    ],
+    [
+      164,
+      38
+    ],
+    [
+      164,
+      114
+    ],
+    [
+      164,
+      115
+    ],
+    [
+      164,
+      132
+    ],
+    [
+      164,
+      168
+    ],
+    [
+      164,
+      276
+    ],
+    [
+      168,
+      25
+    ],
+    [
+      168,
+      33
+    ],
+    [
+      168,
+      38
+    ],
+    [
+      168,
+      113
+    ],
+    [
+      168,
+      132
+    ],
+    [
+      183,
+      25
+    ],
+    [
+      183,
+      33
+    ],
+    [
+      183,
+      113
+    ],
+    [
+      183,
+      168
+    ],
+    [
+      194,
+      39
+    ],
+    [
+      194,
+      48
+    ],
+    [
+      194,
+      55
+    ],
+    [
+      194,
+      156
+    ],
+    [
+      194,
+      163
+    ],
+    [
+      194,
+      201
+    ],
+    [
+      194,
+      259
+    ],
+    [
+      201,
+      48
+    ],
+    [
+      201,
+      55
+    ],
+    [
+      201,
+      156
+    ],
+    [
+      201,
+      194
+    ],
+    [
+      201,
+      259
+    ],
+    [
+      202,
+      39
+    ],
+    [
+      202,
+      47
+    ],
+    [
+      202,
+      157
+    ],
+    [
+      202,
+      163
+    ],
+    [
+      214,
+      121
+    ],
+    [
+      214,
+      131
+    ],
+    [
+      214,
+      295
+    ],
+    [
+      215,
+      39
+    ],
+    [
+      215,
+      47
+    ],
+    [
+      215,
+      55
+    ],
+    [
+      215,
+      157
+    ],
+    [
+      215,
+      163
+    ],
+    [
+      215,
+      194
+    ],
+    [
+      215,
+      259
+    ],
+    [
+      255,
+      72
+    ],
+    [
+      259,
+      39
+    ],
+    [
+      259,
+      48
+    ],
+    [
+      259,
+      55
+    ],
+    [
+      259,
+      156
+    ],
+    [
+      259,
+      163
+    ],
+    [
+      259,
+      194
+    ],
+    [
+      259,
+      201
+    ],
+    [
+      276,
+      34
+    ],
+    [
+      276,
+      38
+    ],
+    [
+      277,
+      25
+    ],
+    [
+      277,
+      33
+    ],
+    [
+      277,
+      113
+    ],
+    [
+      277,
+      168
+    ],
+    [
+      296,
+      39
+    ],
+    [
+      296,
+      48
+    ],
+    [
+      296,
+      55
+    ],
+    [
+      296,
+      156
+    ],
+    [
+      296,
+      163
+    ],
+    [
+      296,
+      194
+    ],
+    [
+      296,
+      201
+    ],
+    [
+      296,
+      259
+    ]
+  ],
+  "excluded_pairs_sha256": "5162e90aaf52e9a8ce048ba0e22733415603ef0cabd655bec846efa12d718a50",
+  "excluded_unique_count": 206,
+  "frozen_at_utc": "2026-11-18T11:58:12.394425+00:00",
+  "full_graph_n_directed_edges": 495,
+  "full_graph_n_states": 331,
+  "generator": "cmnav.data.macro_training_queries.build_macro_training_cohorts",
+  "graph_reachable_distinct_pairs_before_exclusions": 63156,
+  "known_development_name": "previously explored same-scene queries",
+  "macro_probe_record_count": 1014,
+  "macro_probe_unique_count": 142,
+  "new_pairs_sha256": "878d0f69a49085011c46f47b5c74670629ed7a1b72defbb848e6943fe78b10e4",
+  "new_query_duplicates": 0,
+  "new_query_overlap_with_exclusions": 0,
+  "numpy_version": "1.26.4",
+  "ordered_pair_directions": true,
+  "scene": "17DRP5sb8fy",
+  "schema": "cmnav.macro_training_queries.v1",
+  "scope": "new_ordered_goal_queries_on_same_known_scene_and_transition_graph",
+  "selection": {
+    "bins": [
+      {
+        "before_exclusions": 2750,
+        "development_in_bin": 8,
+        "eligible": 2703,
+        "lower": 1,
+        "selected": 8,
+        "upper": 4
+      },
+      {
+        "before_exclusions": 4556,
+        "development_in_bin": 8,
+        "eligible": 4489,
+        "lower": 5,
+        "selected": 8,
+        "upper": 8
+      },
+      {
+        "before_exclusions": 13011,
+        "development_in_bin": 8,
+        "eligible": 12955,
+        "lower": 9,
+        "selected": 8,
+        "upper": 16
+      },
+      {
+        "before_exclusions": 25261,
+        "development_in_bin": 10,
+        "eligible": 25244,
+        "lower": 17,
+        "selected": 8,
+        "upper": 32
+      },
+      {
+        "before_exclusions": 17454,
+        "development_in_bin": 11,
+        "eligible": 17443,
+        "lower": 33,
+        "selected": 8,
+        "upper": 64
+      },
+      {
+        "before_exclusions": 124,
+        "development_in_bin": 8,
+        "eligible": 116,
+        "lower": 65,
+        "selected": 8,
+        "upper": 330
+      }
+    ],
+    "distance_labels_used_only_for_cohort_selection_and_audit": true,
+    "per_bin": 8,
+    "reachable_distinct_pairs": 62950,
+    "seed": 34601,
+    "selected_pairs": 48
+  },
+  "selection_note": "Fixed seed with directed hop distance matching, before any high-level retraining outcomes. The old paired cohort and explicit endpoint probe pairs are excluded. Both evaluation methods/planners see identical ordered tasks. All fine graph transitions, states and recurring subgoals are shared with training.",
+  "source_attachment_probes": {
+    "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/summary.json",
+    "sha256": "fb1cc8a2100cbfc3b0025de497d869841165cf2ef7fb031eabe856f9c5d64363"
+  },
+  "source_development_tasks": {
+    "path": "outputs/partitioned_cml/20261117T030703Z_c0f9452d/graph_000/tasks.json",
+    "sha256": "cafcd3351370ae7cb3bb3498bccd28cda2838366ae7b1b08f4b38648ce3f8c79"
+  },
+  "source_distance_bins": {
+    "path": "outputs/observed_inverse_geometry/20261115T143644Z_58d1db9c/tasks.json",
+    "sha256": "af785495d8022d9fc0872611bf4dc611e64c23ac5cba978388999f8edfd61682"
+  },
+  "source_graph": {
+    "path": "outputs/partitioned_cml/20261117T030703Z_c0f9452d/graph_000/graph.json",
+    "sha256": "b774bbd88134dbd102fb1a35936084ccd6e8518b7036c69da029987b5077ff6c"
+  },
+  "source_local_macro_probes": [
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral32_17_local_inverse_current_macro_probes.jsonl.gz",
+      "sha256": "926244edda7ba5bf28fceb3f30f0141448e4b93ea4af8e05c2a18f016a70c6db"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral32_17_local_inverse_initial_macro_probes.jsonl.gz",
+      "sha256": "deaa87cecc435d49023a7fee9a2f244090f329588a4d4d07873f1702188fee6e"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral32_17_trained_current_macro_probes.jsonl.gz",
+      "sha256": "1ea8862c18dd7614d7dba5036828e0b6c3c4b08539dc83b6a13e93a6239492f8"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral32_7_local_inverse_current_macro_probes.jsonl.gz",
+      "sha256": "a7cc49488f265bc43c9fc4aba1b79aecbd0ecc2761ebe40a73cfbd67042ad6be"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral32_7_local_inverse_initial_macro_probes.jsonl.gz",
+      "sha256": "da2be967ce7c94e4dfb6f7c80c3a9de3e81ce9118536bca1abc0b59da610c1e1"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral32_7_trained_current_macro_probes.jsonl.gz",
+      "sha256": "96936fb80b63a1dfc656322febdd93b271ad7fb1d1c890f03d238f486ff6f88e"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral64_17_local_inverse_current_macro_probes.jsonl.gz",
+      "sha256": "86ce02d0ca557b29bbac4dc1c2b6af85d171bded4db82c683d0928a217f93452"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral64_17_local_inverse_initial_macro_probes.jsonl.gz",
+      "sha256": "61d71a2c75fd7503fb88cedc5c21fc24239e126938038aeb7700b5e141308ca8"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral64_17_trained_current_macro_probes.jsonl.gz",
+      "sha256": "48bac59a6b68475bd37c3b76d26b33b7e4cc75d71dc98e8274a6e412e88aca96"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral64_7_local_inverse_current_macro_probes.jsonl.gz",
+      "sha256": "2cdbf4e36a6f7bc121315c2f5cfd03693c0c11e3e7acaa6051baea8201c35cae"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral64_7_local_inverse_initial_macro_probes.jsonl.gz",
+      "sha256": "86a29a6f971aee9de3a1290df69198d2825e9f2331db9dea42321ed5f831baca"
+    },
+    {
+      "path": "outputs/graph_abstraction/20261117T033549Z_83df7642/spectral64_7_trained_current_macro_probes.jsonl.gz",
+      "sha256": "a4a5996c8a89b2b01577be6bb9b3a9d19aae0f463ba2bfeb541811f18fb6e86a"
+    }
+  ]
+}

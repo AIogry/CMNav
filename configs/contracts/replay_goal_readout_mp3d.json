@@ -1,0 +1,20 @@
+{
+  "schema": "cmnav.replay_goal_readout.v1",
+  "device": "cuda:1",
+  "gpu_memory_fraction": 0.15,
+  "parent_run": "outputs/verified_macro_training/20261118T120255Z_2fb4f2b7",
+  "base_epoch": 300,
+  "horizon": 8,
+  "split_seed": 34603,
+  "optimization_seed": 34605,
+  "steps": 400,
+  "batch_size": 256,
+  "learning_rate": 0.003,
+  "methods": [
+    "cml",
+    "gcml_zero",
+    "gcml_sample"
+  ],
+  "primary": "future_goal versus one_step on new same-scene endpoint CML at fixed equal update count; with unchanged_300 as a zero-extra-update control",
+  "data": "Within-segment achieved goals only, paired source/action/minibatch indices, maximum span eight; hold out approximately 20% of portal pairs by hash from readout supervision; fine navigation cohort never used for supervision."
+}

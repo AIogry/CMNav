@@ -1,0 +1,40 @@
+{
+  "schema": "cmnav.verified_macro_training.v1",
+  "scope": "pilot_retrain_high_on_controller_verified_MP3D_macro_actions",
+  "source_run": "outputs/partitioned_cml/20261117T030703Z_c0f9452d",
+  "empirical_run": "outputs/graph_abstraction/20261117T033549Z_83df7642",
+  "source_manifest_sha256": "9bf5fd6cfbabd7db5eb3f1ecd61d6ee89c04bcca13aad81790cbf3c16d72c773",
+  "empirical_manifest_sha256": "0aa7b62b953c7702333a4bf58dcf6c3fd26aaa5a38a115c6e2cbba8479275c00",
+  "partition": "spectral32",
+  "seeds": [
+    7,
+    17
+  ],
+  "checkpoints": [
+    0,
+    20,
+    100,
+    300
+  ],
+  "primary_epoch": 300,
+  "device": "cuda:1",
+  "gpu_memory_fraction": 0.15,
+  "high_dimension": 256,
+  "planning_seed": 34300,
+  "task_methods": [
+    "dijkstra",
+    "cml",
+    "gcml_zero",
+    "gcml_sample"
+  ],
+  "early_task_methods": [
+    "dijkstra",
+    "cml"
+  ],
+  "full_methods_from_epoch": 100,
+  "fresh_tasks_path": "configs/contracts/verified_macro_fresh_pairs.json",
+  "primary_comparison": "pruned_retrained versus full_projected, CML on 48 new same-scene endpoint pairs at epoch 300; original 53 and GCML secondary",
+  "fresh_tasks_sha256": "878d0f69a49085011c46f47b5c74670629ed7a1b72defbb848e6943fe78b10e4",
+  "fresh_tasks_provenance": "configs/contracts/verified_macro_fresh_pairs.manifest.json",
+  "fresh_tasks_provenance_sha256": "998c1c7e62faab02297be354348349ba0e00898024b63d84480ef08bd8d99c6a"
+}

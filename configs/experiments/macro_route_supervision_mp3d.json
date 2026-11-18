@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "operation": "hierarchy",
+  "profile": "macro-route-supervision",
+  "working_directory": "../..",
+  "options": {
+    "protocol": "configs/contracts/macro_route_supervision_mp3d.json"
+  }
+}

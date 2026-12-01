@@ -1,0 +1,18 @@
+# Initial budgets, not tuned/validated performance settings. Output must be new.
+schema_version: 1
+operation: spatial-gcml
+profile: plan
+working_directory: ../..
+options:
+  problem: configs/contracts/spatial_gcml_example_problem.json
+  checkpoint: outputs/spatial_gcml/calibration_initial/model.pt
+  output: outputs/spatial_gcml/planning_initial
+  device: cuda:0
+  candidate-count: 16
+  max-steps: 2000
+  step-size: 0.05
+  goal-tolerance: 0.1
+  noise-std: 30.0
+  seed: 0
+  stall-steps: 40
+  shorten-factors: [0.5, 0.25, 0.1]

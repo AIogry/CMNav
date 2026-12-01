@@ -33,6 +33,10 @@ def archive_package_sources(destination: Path, *, entrypoints: tuple[Path, ...] 
         root = None
     if root is not None:
         files.append((root / "pyproject.toml", "pyproject.toml"))
+        # Source adaptations must retain their upstream notices in recoverable runs.
+        for path in sorted((root / "licenses").glob("*.txt")):
+            if path.is_file():
+                files.append((path, str(path.relative_to(root))))
         for group in ("contracts", "experiments"):
             for path in sorted((root / "configs" / group).rglob("*")):
                 if (path.is_file() and path.suffix in (".json", ".yaml", ".yml")

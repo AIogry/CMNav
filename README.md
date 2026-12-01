@@ -63,6 +63,20 @@ GPU 配置默认使用 `cuda:1`，复用运行的路径必须对应本机已保�
 支持CML、固定与随机顺序对照。其完备性需要正确完整的离散模型和足够预算；
 不将搜索增强的成功称为原始CML/GCML单次查询的保证。
 
+## 连续空间低层 GCML 实现（2026-10-28）
+
+新增官方网格细胞空间导航机制的 PyTorch 适配：解析位置编码、有限差分 W 校准、
+连续坐标路径规划和独立几何评测。当前输入为已知二维坐标与矩形障碍，支持显式 CPU/CUDA
+设备；没有接入高层 landmark 协调。官方空间示例不使用离散版本的 Q/V/G 训练，
+这里也不把校准过程称为轨迹训练。
+
+入口为 `cmnav experiment --operation spatial-gcml --profile calibrate|plan`，
+示例配置在 `configs/experiments/{calibrate,plan}_spatial_gcml.yaml`。
+模型、地图、规划与流程分别位于职责分包，未增加一次实验一个脚本。
+本次只实现代码并静态审阅，尚未运行校准、导航实验或测试；没有新的成功率结果。
+详细机制、来源、输入输出及后续接入点见
+[连续低层 GCML 实现说明](docs/10-28/连续低层GCML实现说明.md)。
+
 ## 离散双层 GCML 阶段检查点（2026-10-28）
 
 本阶段在 `proto/pipeline` 保存离散经验图上的 CML/GCML、landmark 双层规划、

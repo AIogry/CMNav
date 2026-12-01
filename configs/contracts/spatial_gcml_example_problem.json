@@ -1,0 +1,16 @@
+{
+  "schema": "cmnav.spatial_problem.v1",
+  "map": {
+    "schema": "cmnav.rectangle_spatial_map.v1",
+    "bounds": [0.0, 0.0, 4.0, 4.0],
+    "obstacles": [[1.95, 0.0, 2.05, 1.5], [1.95, 2.5, 2.05, 4.0]],
+    "clearance": 0.02
+  },
+  "tasks": [
+    {"task_id": "local_left", "start": [0.5, 0.5], "goal": [1.5, 1.0]},
+    {"task_id": "through_door", "start": [0.5, 2.0], "goal": [3.5, 2.0]},
+    {"task_id": "lower_detour", "start": [0.5, 0.5], "goal": [3.5, 0.5]},
+    {"task_id": "upper_reverse", "start": [3.5, 3.5], "goal": [0.5, 3.5]},
+    {"task_id": "diagonal", "start": [0.5, 0.5], "goal": [3.5, 3.5]}
+  ]
+}

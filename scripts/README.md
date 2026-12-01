@@ -1,6 +1,6 @@
 # Stable tools and compatibility entrypoints
 
-Updated: 2026-10-27. Business implementations live in `src/cmnav/`; a new
+Updated: 2026-10-28. Business implementations live in `src/cmnav/`; a new
 dimension, seed, checkpoint, noise level or output run does not need a new script.
 
 ## Preferred experiment entry
@@ -145,3 +145,25 @@ methods can reuse a source only when their relevant noise settings match.
 The first condition is the paired baseline. See the completed
 [noise comparison](../docs/10-27/层次GCML噪声分档对照.md) for configuration and
 artifact references.
+
+## Continuous spatial GCML capabilities
+
+`spatial-gcml/calibrate` builds the finite-difference readout of the official
+grid-cell spatial demonstration; it does not train on navigation trajectories.
+`spatial-gcml/plan` loads that checkpoint and generates bounded continuous paths
+in an explicit known rectangle map. Neither capability runs Habitat or the
+high-level landmark planner. New code is split across `methods`, `memory`,
+`planning`, `data`, `evaluation` and `workflows`; no standalone script is needed.
+
+```bash
+.env-gpu/bin/python -m cmnav experiment --config configs/experiments/calibrate_spatial_gcml.yaml --describe
+.env-gpu/bin/python -m cmnav experiment --config configs/experiments/plan_spatial_gcml.yaml --describe
+```
+
+These are unexecuted example configurations using `cuda:0` and a hand-specified
+2-D geometry/task protocol in `configs/contracts/spatial_gcml_example_problem.json`.
+Actual execution requires removing `--describe`, running calibration before
+planning, and choosing fresh output directories. To use GPU 1, change `device`
+to `cuda:1`. Every candidate retains its path and termination diagnostics;
+per-step scores/noise/geometry decisions are retained unless `--no-trace` is set.
+Source snapshots include the upstream MIT notice under `licenses/`.

@@ -29,6 +29,8 @@ OPERATIONS = {
     ("hierarchy", "replay-goal-readout"): ("cmnav.workflows.replay_goal_readout", "main"),
     ("hierarchy", "macro-route-supervision"): ("cmnav.workflows.macro_route_supervision", "main"),
     ("report", "verified-macro-training"): ("cmnav.reporting.verified_macro_training", "main"),
+    ("spatial-gcml", "calibrate"): ("cmnav.workflows.spatial_gcml", "calibrate_main"),
+    ("spatial-gcml", "plan"): ("cmnav.workflows.spatial_gcml", "plan_main"),
     ("hierarchy", "build"): ("cmnav.workflows.landmark_hierarchy", "build_main"),
     ("hierarchy", "train"): ("cmnav.workflows.landmark_hierarchy", "train_main"),
     ("hierarchy", "evaluate"): ("cmnav.workflows.landmark_hierarchy", "evaluate_main"),

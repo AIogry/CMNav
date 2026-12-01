@@ -1,0 +1,33 @@
+{
+  "schema": "cmnav.gcml_spatial_reference.v1",
+  "repository": "https://github.com/LH-cbicr/GCML",
+  "commit": "ff76859b71a2bc2056b50f5e052475351c007f76",
+  "source_file": "gcml_grid_cell.ipynb",
+  "source_sha256": "444bbb946b8f113be1df91f1abd953d7417af140822c3f55633a2b4d20995163",
+  "license": "MIT",
+  "license_file": "licenses/GCML-MIT.txt",
+  "implementation": "PyTorch adaptation of the grid-cell spatial navigation demonstration",
+  "reference_mechanisms": [
+    "Analytic three-grating grid-cell features with random scales, phases and orientations",
+    "Largest 10 percent of a 1000-cell pool retained for navigation by default",
+    "W columns ordered up, down, left, right; calibrated by spatially averaged finite differences",
+    "Absolute additive Gaussian score noise; directional differences form continuous unit velocity",
+    "Coordinate integration followed by exact grid-cell re-encoding",
+    "Explicit geometry checks with axis sliding and shortened-step fallbacks"
+  ],
+  "cmnav_changes": [
+    "Private PyTorch initialization RNG, batched device-aware computations and safe checkpoint identity",
+    "Explicit rectangular domain and coordinate units, strict geometry and problem formats",
+    "Conservative closed-obstacle whole-segment collision checks instead of strict-ccw intersections",
+    "Zero-displacement slide proposals are skipped",
+    "Independent deterministic noise streams per candidate and complete-path selection",
+    "Finite budgets and recorded candidate, step and failure diagnostics",
+    "Goal acceptance requires both tolerance and a free endpoint-to-goal segment; endpoint is not snapped"
+  ],
+  "not_implemented_in_this_adaptation": [
+    "Optional hand-designed wall repulsion from the obstacle notebook example",
+    "Place-cell raster illustration, which does not feed navigation in the notebook",
+    "Learned Q, V or G; experience-trained W; latent state transition learning",
+    "Visual localization, obstacle discovery, robot control or high-level landmark coordination"
+  ]
+}

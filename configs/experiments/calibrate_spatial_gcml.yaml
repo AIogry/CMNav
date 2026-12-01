@@ -1,0 +1,18 @@
+# Hand-specified 2-D diagnostic protocol; not MP3D training data.
+schema_version: 1
+operation: spatial-gcml
+profile: calibrate
+working_directory: ../..
+options:
+  problem: configs/contracts/spatial_gcml_example_problem.json
+  output: outputs/spatial_gcml/calibration_initial
+  device: cuda:0
+  n-grid-cells: 1000
+  retained-fraction: 0.1
+  scale-min: 0.02
+  scale-max: 8.0
+  phase-bounds: [0.0, 0.0, 4.0, 4.0]
+  seed: 0
+  dtype: float64
+  resolution: 50
+  batch-size: 1024

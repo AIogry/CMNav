@@ -252,6 +252,212 @@ def audit_visual_associations(run):
             "scope": "independent pose loading, threshold decisions, actual temporal edges and selected identity hypotheses;no_new_physical_execution"}
 
 
+def audit_training_confirmation(run):
+    import torch
+    run = Path(run).resolve()
+    protocol = json.loads((run / "training_continuation/protocol.json").read_text())
+    arm_names = {"balanced_bfs", "spectral_connected", "learned_partition_from_initial", "adaptive_proposal", "flat_d1000", "flat_d2000"}
+    graphs, distances, cohorts = {}, {}, {}
+    for graph_index in range(len(protocol["graphs"])):
+        graph_name = f"graph_{graph_index:03d}"
+        graphs[graph_index] = json.loads((run / "adaptive_main" / graph_name / "graph.json").read_text())
+        graph = graphs[graph_index]
+        distances[graph_index] = independent_distances(graph["n_states"], graph["edges"])
+        registered = json.loads((run / "training_continuation" / graph_name / "queries.json").read_text())
+        test = {tuple(pair) for pair in registered["splits"]["test"]}
+        if test & {tuple(pair) for pair in registered["excluded_pairs"]}:
+            raise AssertionError("Continuation query cohort overlaps its registered exclusions")
+        development = json.loads((run / "adaptive_main" / graph_name / "queries.json").read_text())["splits"]["development"]
+        cohorts[graph_index] = {"development": {tuple(pair) for pair in development}, "test": test}
+    census, blocks_checked = [], 0
+    for stage in ("training_continuation", "paired_training"):
+        summary = json.loads((run / stage / "summary.json").read_text())
+        if summary["status"] != "completed":
+            raise ValueError("Training confirmation has not finished")
+        coverage = set()
+        for block in summary["blocks"]:
+            graph_index = int(next(part for part in Path(block["bank"]).parts if part.startswith("graph_")).split('_')[-1])
+            seed = int(next(part for part in Path(block["bank"]).parts if part.startswith("seed_")).split('_')[-1])
+            bank_path = Path(block["bank"])
+            case = (graph_index, seed, bank_path.parent.name, bank_path.name, block["method"], block["condition"], block["split"])
+            if case in coverage:
+                raise AssertionError("Duplicate confirmation evaluation block")
+            coverage.add(case)
+            path = Path(block["file"])
+            if sha256_file(path) != block["sha256"]:
+                raise AssertionError("Confirmation execution artifact changed")
+            successes, found, statuses = 0, set(), Counter()
+            with gzip.open(path, "rt", encoding="utf-8") as stream:
+                for line in stream:
+                    row = execution_prefix(line)
+                    route_check(row, graphs[graph_index]["edges"], distances[graph_index])
+                    found.add((row["start"], row["goal"]))
+                    successes += row["success"]
+                    statuses[row["status"]] += 1
+                    census.append({"stage": stage, "graph": graph_index, "bank": block["bank"], "split": block["split"],
+                        "method": block["method"], "condition": block["condition"], "start": row["start"], "goal": row["goal"],
+                        "success": row["success"], "status": row["status"], "graph_steps": row["graph_steps"],
+                        "shortest_steps": row["shortest_steps_audit_only"]})
+            expected = cohorts[graph_index]["development" if block["split"] == "development" else "test"]
+            if found != expected or sum(statuses.values()) != block["tasks"] or successes != block["successes"]:
+                raise AssertionError("Confirmation cohort or result summary is inconsistent")
+            blocks_checked += 1
+        expected_coverage = set()
+        for graph_index in graphs:
+            for seed in protocol["seeds"]:
+                for arm in arm_names:
+                    if stage == "paired_training":
+                        expected_coverage.update((graph_index, seed, arm, phase, "cml", condition, "paired_budget_test")
+                            for phase in ("before", "after") for condition in ("raw", "calibrated"))
+                    else:
+                        expected_coverage.update((graph_index, seed, arm, f"extra_{epoch:04d}", "cml", "raw", "development")
+                            for epoch in protocol["continuation_epochs"])
+                        final_phase = f"extra_{protocol['continuation_epochs'][-1]:04d}"
+                        expected_coverage.update((graph_index, seed, arm, final_phase, "cml", condition, "budget_test")
+                            for condition in ("raw", "calibrated"))
+                        if not arm.startswith("flat_"):
+                            expected_coverage.update((graph_index, seed, arm, final_phase, method, "raw", "budget_test")
+                                for method in ("dijkstra", "gcml_zero"))
+        if coverage != expected_coverage:
+            raise AssertionError("Not every registered graph/seed/arm/checkpoint/method was evaluated")
+    budgets = []
+    structures_checked = 0
+    arm_coverage = set()
+    for source_path in sorted((run / "training_continuation").glob("graph_*/seed_*/*/source.json")):
+        arm = source_path.parent
+        arm_coverage.add(str(arm.relative_to(run / "training_continuation")))
+        source = json.loads(source_path.read_text())
+        for name, digest in source["weights"].items():
+            if sha256_file(Path(source["path"]) / name) != digest:
+                raise AssertionError("Original training checkpoint was modified")
+        consumed = Counter()
+        actions = {}
+        last_epoch = 0
+        expected_epoch_increments = {}
+        for epoch in protocol["continuation_epochs"]:
+            expected_epoch_increments[f"extra_{epoch:04d}"] = epoch - last_epoch
+            last_epoch = epoch
+        source_directory = Path(source["path"])
+        source_partition = json.loads((source_directory / "partition.json").read_text()) if (source_directory / "partition.json").exists() else None
+        source_interface = json.loads((source_directory / "interface.json").read_text()) if (source_directory / "interface.json").exists() else None
+        for phase in expected_epoch_increments:
+            partition = json.loads((arm / phase / "partition.json").read_text())
+            interface = json.loads((arm / phase / "interface.json").read_text())
+            if source_partition is not None:
+                if partition != source_partition or interface != source_interface:
+                    raise AssertionError("Continuation changed a frozen partition or portal interface")
+            elif (partition["regions"] != [list(range(interface["n_states"]))] or interface["edges"] or interface["port_nodes"]):
+                raise AssertionError("Flat continuation unexpectedly created a hierarchy")
+            structures_checked += 1
+        seen_reports = set()
+        for report_path in sorted(arm.glob("extra_*/*_training.json")):
+            report = json.loads(report_path.read_text())
+            label = report_path.name.removesuffix("_training.json")
+            if report["epochs"] != expected_epoch_increments[report_path.parent.name]:
+                raise AssertionError("Continuation checkpoint received a different epoch increment")
+            seen_reports.add((report_path.parent.name, label))
+            state = torch.load(report_path.with_name(label + ".pt"), map_location="cpu", weights_only=True)
+            interface = json.loads((report_path.parent / "interface.json").read_text())
+            if label == "high":
+                expected_edges, expected_states = interface["edges"], len(interface["port_nodes"])
+            else:
+                region = interface["regions"][0 if label == "global" else int(label.split('_')[-1])]
+                expected_edges, expected_states = region["edges"], len(region["nodes"])
+            if state["edges"] != expected_edges or state["n_states"] != expected_states:
+                raise AssertionError("A checkpoint changed its state/action vocabulary")
+            edge_count, dimension = len(state["edges"]), state["dimension"]
+            if report["transitions_per_epoch"] != 4 * edge_count:
+                raise AssertionError("Continuation changed the per-edge replay quota")
+            if report["updates_added"] != report["epochs"] * report["transitions_per_epoch"]:
+                raise AssertionError("Training transition count disagrees with epoch records")
+            consumed[label] += report["updates_added"]
+            actions[label] = edge_count
+            budgets.append({"arm": str(arm), "phase": report_path.parent.name, "model": label,
+                "states": state["n_states"], "actions": edge_count, "dimension": dimension,
+                "epochs": report["epochs"], "transitions": report["updates_added"],
+                "trajectory_batches": report["trajectory_updates_added"], "fit_seconds": report["elapsed_seconds"],
+                "dense_readout_training_MACs": 4 * dimension * edge_count * report["updates_added"]})
+        if not consumed or any(consumed[label] != source["additional_visits_per_edge"] * edge_count for label, edge_count in actions.items()):
+            raise AssertionError("A model did not receive the registered additional training budget")
+        final_interface = json.loads((arm / f"extra_{protocol['continuation_epochs'][-1]:04d}/interface.json").read_text())
+        expected_models = ({"global"} if arm.name.startswith("flat_") else
+            {f"region_{index:03d}" for index, region in enumerate(final_interface["regions"]) if region["edges"]} | {"high"})
+        if seen_reports != {(phase, model) for phase in expected_epoch_increments for model in expected_models}:
+            raise AssertionError("A regional or high model checkpoint is missing from the budget record")
+    expected_arms = {f"graph_{index:03d}/seed_{seed}/{arm}" for index in graphs for seed in protocol["seeds"] for arm in arm_names}
+    if arm_coverage != expected_arms:
+        raise AssertionError("Some registered training arms have no recoverable records")
+    return {"status": "passed", "schema": "cmnav.training_confirmation_audit.v1", "blocks_checked": blocks_checked,
+            "execution_records_checked": len(census), "training_reports_checked": len(budgets),
+            "frozen_structures_checked": structures_checked,
+            "query_counts": {str(index): len(row["test"]) for index, row in cohorts.items()},
+            "budget_scope": "equal_additional_visits_per_edge;updates_and_dense_readout_MACs_reported_not_claimed_equal",
+            "before_after_device": "CPU"}, census, budgets
+
+
+def audit_flow_confirmation(run):
+    run = Path(run)
+    summary = json.loads((run / "flow_confirmation/summary.json").read_text())
+    if summary["status"] != "completed":
+        raise ValueError("Flow confirmation is incomplete")
+    rows = []
+    for block in summary["rows"]:
+        graph_name = f"graph_{block['graph']:03d}"
+        graph = json.loads((run / "adaptive_main" / graph_name / "graph.json").read_text())
+        directory = run / "flow_confirmation" / graph_name / f"seed_{block['seed']}"
+        results = json.loads((directory / "results.json").read_text())
+        flows = np.load(directory / "flows.npz")["flows"]
+        expected = {tuple(pair) for pair in json.loads((run / "training_continuation" / graph_name / "queries.json").read_text())["splits"]["test"]}
+        if {(row["start"], row["goal"]) for row in results["tasks"]} != expected:
+            raise AssertionError("Flow comparison changed the confirmation cohort")
+        if not np.isfinite(flows).all() or np.min(flows) < 0:
+            raise AssertionError("Stored flows are not finite and nonnegative")
+        edges, states = graph["edges"], graph["n_states"]
+        for index, task in enumerate(results["tasks"]):
+            nodes, actions = task["nodes"], task["actions"]
+            if nodes[0] != task["start"] or len(nodes) != len(actions) + 1 or (nodes[-1] == task["goal"]) != task["success"]:
+                raise AssertionError("Flow execution endpoints are inconsistent")
+            for step, action in enumerate(actions):
+                if edges[action] != [nodes[step], nodes[step + 1]] or flows[index, action] <= 1e-6:
+                    raise AssertionError("Flow execution left its declared directed positive support")
+            outgoing, indegree, divergence = [[] for _ in range(states)], np.zeros(states, dtype=int), np.zeros(states)
+            for action, (source, target) in enumerate(edges):
+                divergence[source] -= flows[index, action]
+                divergence[target] += flows[index, action]
+                if flows[index, action] > 1e-6:
+                    outgoing[source].append(target)
+                    indegree[target] += 1
+            demand = np.zeros(states)
+            demand[task["start"]], demand[task["goal"]] = -1., 1.
+            error = float(np.max(np.abs(divergence - demand)))
+            queue, removed = deque(np.flatnonzero(indegree == 0).tolist()), 0
+            while queue:
+                source = queue.popleft()
+                removed += 1
+                for target in outgoing[source]:
+                    indegree[target] -= 1
+                    if indegree[target] == 0:
+                        queue.append(target)
+            seen, queue = {task["start"]}, deque([task["start"]])
+            while queue:
+                source = queue.popleft()
+                for target in outgoing[source]:
+                    if target not in seen:
+                        seen.add(target)
+                        queue.append(target)
+            other_terminals = [node for node in seen if node != task["goal"] and not outgoing[node]]
+            if task["success"] and (error > 1e-5 or removed != states or other_terminals):
+                raise AssertionError("A claimed successful flow lacks the registered numerical support certificate")
+            rows.append({"graph": block["graph"], "seed": block["seed"], "start": task["start"], "goal": task["goal"],
+                         "success": task["success"], "conservation_error": error,
+                         "acyclic_support": removed == states, "non_goal_terminals": len(other_terminals)})
+    if len(rows) != 192 or sum(row["success"] for row in rows) != sum(block["successes"] for block in summary["rows"]):
+        raise AssertionError("Flow cohort counts differ from the registered two-graph two-seed comparison")
+    return {"status": "passed", "queries_checked": len(rows), "unique_graph_endpoint_queries": len({(row["graph"], row["start"], row["goal"]) for row in rows}),
+            "successes": sum(row["success"] for row in rows), "maximum_conservation_error": max(row["conservation_error"] for row in rows),
+            "scope": "saved_numerical_flows_and_actual_directed_routes;not_a_formal_finite_precision_theorem", "rows": rows}
+
+
 def main(argv=None):
     import argparse
     import csv
@@ -261,10 +467,17 @@ def main(argv=None):
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--visual-only", action="store_true")
+    parser.add_argument("--training-confirmation", action="store_true")
+    parser.add_argument("--flow-only", action="store_true")
     args = parser.parse_args(argv)
     args.output.mkdir(parents=True, exist_ok=False)
     archive_package_sources(args.output / "source")
-    if args.visual_only:
+    budgets = []
+    if args.flow_only:
+        audit, census = audit_flow_confirmation(args.run), []
+    elif args.training_confirmation:
+        audit, census, budgets = audit_training_confirmation(args.run)
+    elif args.visual_only:
         audit, census = audit_visual_associations(args.run), []
     else:
         audit, census = audit_two_track(args.run)
@@ -275,5 +488,10 @@ def main(argv=None):
             writer = csv.DictWriter(stream, fieldnames=list(census[0]))
             writer.writeheader()
             writer.writerows(census)
+    if budgets:
+        with (args.output / "training_budget.csv").open("w", newline="", encoding="utf-8") as stream:
+            writer = csv.DictWriter(stream, fieldnames=list(budgets[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(budgets)
     print(json.dumps(audit, ensure_ascii=False), flush=True)
     return 0

@@ -573,3 +573,100 @@ def continuation_main(argv=None):
     finally:
         study.persist()
     return 0
+
+
+def paired_training_main(argv=None):
+    parser = argparse.ArgumentParser(description="Before/after frozen-weight evaluation on one device and identical continuation queries")
+    parser.add_argument("--continuation", type=Path, required=True)
+    parser.add_argument("--source-run", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    continued = json.loads((args.continuation / "summary.json").read_text())
+    if continued["status"] != "completed":
+        raise ValueError("Paired comparison requires the registered continuation to finish")
+    protocol = json.loads((args.continuation / "protocol.json").read_text())
+    protocol["device"] = "cpu"
+    args.output.mkdir(parents=True, exist_ok=False)
+    atomic_write_json(args.output / "protocol.json", protocol)
+    archive_package_sources(args.output / "source")
+    torch.set_num_threads(1)
+    study = HierarchyStudy(protocol, args.output)
+    study.summary["scope"] = "same_device_CPU_before_after;identical_fixed_queries;zero_additional_training"
+    try:
+        for graph_index, spec in enumerate(protocol["graphs"]):
+            graph, _ = load_study_graph(spec["path"], spec["scene_id"])
+            graph_name = f"graph_{graph_index:03d}"
+            queries = json.loads((args.continuation / graph_name / "queries.json").read_text())["splits"]["test"]
+            from cmnav.evaluation.goal_queries import shortest_step_distances
+            distances = shortest_step_distances(graph)
+            for seed in protocol["seeds"]:
+                seed_name = f"seed_{seed}"
+                _, reference_global = study.restore_bank(args.source_run / graph_name / seed_name / "flat_initial", graph)
+                for arm in sorted((args.continuation / graph_name / seed_name).iterdir()):
+                    if not arm.is_dir() or not (arm / "source.json").exists():
+                        continue
+                    original = Path(json.loads((arm / "source.json").read_text())["path"])
+                    for phase, source in (("before", original), ("after", arm / f"extra_{protocol['continuation_epochs'][-1]:04d}")):
+                        bank, flat = study.restore_bank(source, graph)
+                        destination = args.output / graph_name / seed_name / arm.name / phase
+                        destination.mkdir(parents=True)
+                        bank["directory"] = destination
+                        atomic_write_json(destination / "source.json", {"path": str(source.resolve()), "phase": phase,
+                            "weights": {path.name: sha256_file(path) for path in source.glob("*.pt")}})
+                        for condition in ("raw", "calibrated"):
+                            study.evaluate(graph, bank, flat or reference_global, queries, distances,
+                                           split="paired_budget_test", method="cml", condition=condition)
+        study.summary["status"] = "completed"
+    except BaseException as error:
+        study.summary.update(status="failed", error=repr(error), traceback=traceback.format_exc())
+        raise
+    finally:
+        study.persist()
+    return 0
+
+
+def flow_confirmation_main(argv=None):
+    parser = argparse.ArgumentParser(description="Full-cohort calibrated nonnegative-flow reference after continued training")
+    parser.add_argument("--continuation", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    if json.loads((args.continuation / "summary.json").read_text())["status"] != "completed":
+        raise ValueError("Flow confirmation requires completed continuation")
+    protocol = json.loads((args.continuation / "protocol.json").read_text())
+    protocol["device"] = "cpu"
+    args.output.mkdir(parents=True, exist_ok=False)
+    atomic_write_json(args.output / "protocol.json", protocol)
+    archive_package_sources(args.output / "source")
+    torch.set_num_threads(1)
+    study = HierarchyStudy(protocol, args.output)
+    rows = []
+    for graph_index, spec in enumerate(protocol["graphs"]):
+        graph, _ = load_study_graph(spec["path"], spec["scene_id"])
+        queries = json.loads((args.continuation / f"graph_{graph_index:03d}/queries.json").read_text())["splits"]["test"]
+        for seed in protocol["seeds"]:
+            source = args.continuation / f"graph_{graph_index:03d}/seed_{seed}/flat_d1000/extra_{protocol['continuation_epochs'][-1]:04d}/global.pt"
+            model = GenerativeCognitiveMapLearner.from_state_dict(load_checkpoint(source))
+            if model.edges != graph.edges:
+                raise ValueError("Flow checkpoint vocabulary differs from its graph")
+            destination = args.output / f"graph_{graph_index:03d}/seed_{seed}"
+            study.flow_reference(graph, model, queries, destination)
+            result = json.loads((destination / "results.json").read_text())
+            flows = np.load(destination / "flows.npz")["flows"]
+            maximum_error = 0.
+            incidence = graph.incidence()
+            for index, task in enumerate(result["tasks"]):
+                demand = np.zeros(graph.n_states)
+                demand[task["start"]], demand[task["goal"]] = -1., 1.
+                error = float(np.max(np.abs(incidence @ flows[index] - demand)))
+                maximum_error = max(maximum_error, error)
+                if task["success"]:
+                    if any(graph.edges[action] != (task["nodes"][step], task["nodes"][step + 1])
+                           or flows[index, action] <= 1e-6 for step, action in enumerate(task["actions"])):
+                        raise AssertionError("Flow route does not follow its certified positive support")
+            rows.append({"graph": graph_index, "seed": seed, "tasks": len(queries), "successes": result["successes"],
+                         "source": str(source.resolve()), "source_sha256": sha256_file(source),
+                         "setup_seconds": result["setup_seconds"], "solve_seconds": sum(task["solver"]["seconds"] for task in result["tasks"]),
+                         "maximum_graph_conservation_error": maximum_error})
+    atomic_write_json(args.output / "summary.json", {"status": "completed", "rows": rows, "training_added": 0,
+        "scope": "all_continuation_queries;calibrated_Q-derived_forward;extra_global_optimization;observed_current_actions;not_native_GCML"})
+    return 0

@@ -111,6 +111,27 @@ recorded. Independent data preparation tools may remain in this directory.
 Full local rules: `docs/代码结构与命名规范.md` section 11,
 `docs/Agent执行规则说明.md`, and `docs/实验与结果记录规范.md`.
 
+## Adaptive hierarchy and visual memory studies
+
+The same dispatcher supports these development-study profiles:
+
+| Operation | Profiles | Purpose |
+| --- | --- | --- |
+| `hierarchy` | `adaptive-regions`, `structure-controls`, `training-continuation`, `paired-training` | Learned split proposals, fixed-structure controls, replay continuation, and same-device before/after evaluation |
+| `hierarchy` | `interface-feedback` | Query-local feedback after an actually failed macro execution |
+| `visual-memory` | `features`, `association`, `duplicate-stress`, `prediction-ablation` | Frozen RGB features and controlled trajectory-association probes |
+| `diagnose-cml` | `identity-closure`, `identity-closure-exhaustive`, `identity-position-goals`, `flow-confirmation` | Privileged graph and goal-semantics diagnostics, including an extra global optimizer |
+| `analyze` | `two-track`, `model-conditioning` | Saved-trace audits and frozen-checkpoint numerical diagnostics |
+| `report` | `two-track` | Descriptive tables and scientific figures from saved study outputs |
+
+Use the operation/profile help and a fresh output directory. The recorded
+configurations, protocols, results and limitations are indexed in
+`research/results/2026-12-02/`. They are pilot studies, not complete reproductions
+of SPTM/SGM/POCML or new Habitat navigation evaluations. The lightweight export
+does not contain MP3D assets or full checkpoints; its manifest identifies the
+local sources. With `CUDA_VISIBLE_DEVICES=1`, a GPU configuration's `cuda:0`
+selects physical GPU 1. CPU audits do not require CUDA.
+
 ## Landmark hierarchy capabilities
 
 The existing experiment dispatcher provides `hierarchy` with `build`, `train`,

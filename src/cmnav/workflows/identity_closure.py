@@ -266,3 +266,94 @@ def exhaustive_main(argv=None):
         "policy": "goal_conditioned_current_reference_exact_inverse_greedy;goal_is_absorbing",
         "numerics": "float64_SVD_and_separate_9_decimal_rounding_sensitivity;not_symbolic_proof"})
     return 0
+
+
+def position_goal_main(argv=None):
+    parser = argparse.ArgumentParser(description="Separate exact-view failures from position-only arrival failures")
+    parser.add_argument("--source-run", type=Path, required=True)
+    parser.add_argument("--goal-audit", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args(argv)
+    args.output.mkdir(parents=True, exist_ok=False)
+    archive_package_sources(args.output / "source")
+    protocol = json.loads((args.source_run / "protocol.json").read_text())
+    raw = json.loads(Path(protocol["graph"]).read_text())
+    positions = np.asarray([node["position"] for node in raw["nodes"]])
+    pair_distance = np.linalg.norm(positions[:, None] - positions[None, :], axis=2)
+    eligible = np.load(args.goal_audit / "fraction_0_reachability.npz")["eligible"]
+    distant = eligible & (pair_distance > 1.)
+    records = []
+    for path in sorted(args.source_run.glob("fraction_*.json")):
+        source = json.loads(path.read_text())
+        states, edges = source["states"], source["edges"]
+        incidence = np.zeros((states, len(edges)))
+        for action, (start, target) in enumerate(edges):
+            incidence[start, action], incidence[target, action] = -1., 1.
+        solver = NonnegativeDisplacementInverse(incidence)
+        inverse = (solver.operator.T / solver.singular) @ solver.basis.T
+        row = {"fraction": source["fraction"], "all_eligible": int(eligible.sum()), "initial_distance_over_1m": int(distant.sum())}
+        for name, tolerance in (("exact_position", 1e-5), ("position_radius_0p2", .2)):
+            successful, _, _ = policy_reachability(inverse, states, edges, goal_sets=pair_distance <= tolerance)
+            row[name] = {"successes": int(np.count_nonzero(eligible & successful)),
+                         "distant_start_successes": int(np.count_nonzero(distant & successful))}
+        records.append(row)
+        print(json.dumps(row), flush=True)
+    quotient = np.load(args.goal_audit / "exact_pose_quotient.npz")
+    mapping, edges, inverse = quotient["raw_to_merged"], quotient["edges"].tolist(), quotient["inverse"]
+    representatives = [int(np.flatnonzero(mapping == index)[0]) for index in range(inverse.shape[1])]
+    quotient_distance = pair_distance[np.ix_(representatives, representatives)]
+    quotient_result = {}
+    final_successful = final_policy = final_margins = None
+    for name, tolerance in (("exact_position", 1e-5), ("position_radius_0p2", .2)):
+        successful, policy, margins = policy_reachability(inverse, len(representatives), edges, goal_sets=quotient_distance <= tolerance)
+        lifted = successful[np.ix_(mapping, mapping)]
+        quotient_result[name] = {"successes": int(np.count_nonzero(eligible & lifted)),
+                                 "distant_start_successes": int(np.count_nonzero(distant & lifted))}
+        final_successful, final_policy, final_margins = successful, policy, margins
+    failures = np.argwhere(distant & ~final_successful[np.ix_(mapping, mapping)])
+    examples = []
+    for raw_start, raw_goal in failures:
+        start, goal = int(mapping[raw_start]), int(mapping[raw_goal])
+        current, visited, trace = start, {}, []
+        while current >= 0 and current not in visited:
+            visited[current] = len(trace)
+            trace.append(current)
+            current = int(final_policy[current, goal])
+        cycle = trace[visited[current]:] if current in visited else []
+        margin = min((float(final_margins[node, goal]) for node in cycle), default=0.)
+        examples.append({"raw_start": int(raw_start), "raw_goal": int(raw_goal), "start": start, "goal": goal,
+            "cycle": cycle, "minimum_margin": margin if np.isfinite(margin) else None,
+            "minimum_visited_goal_distance_m": float(quotient_distance[trace, goal].min())})
+    far_examples = sorted((row for row in examples if row["minimum_visited_goal_distance_m"] > 1.),
+                          key=lambda row: row["minimum_margin"] or 0., reverse=True)
+    closest = np.asarray([row["minimum_visited_goal_distance_m"] for row in examples])
+    atomic_write_json(args.output / "failure_distance_audit.json", {
+        "failed_raw_pairs": len(examples), "never_within_1m": len(far_examples),
+        "minimum_distance_quantiles_m": np.quantile(closest, [0, .25, .5, .75, 1]).tolist() if len(closest) else [],
+        "selected_far_examples": far_examples[:5],
+        "selection": "all_failed_pairs_with_initial_distance_over_1m;rank_never_within_1m_cases_by_cycle_margin"})
+    if far_examples:
+        from cmnav.planning.graph_routes import breadth_first_routes
+        example, primitive = far_examples[0], {}
+        for record in raw["edges"]:
+            if record["kind"] == "actual_action":
+                pair = (int(mapping[record["from"]]), int(mapping[record["to"]]))
+                primitive.setdefault(pair, set()).add(record["action"])
+        choices = []
+        for source in example["cycle"]:
+            scores = inverse[:, example["goal"]] - inverse[:, source]
+            legal = [index for index, edge in enumerate(edges) if edge[0] == source]
+            selected = max(legal, key=lambda index: scores[index])
+            for action in legal:
+                target = edges[action][1]
+                routes = breadth_first_routes(len(representatives), edges, target)
+                choices.append({"source": source, "target": target, "selected": action == selected,
+                    "score": float(scores[action]), "primitive": sorted(primitive[(source, target)]),
+                    "remaining_shortest_steps": len(routes[example["goal"]]) if example["goal"] in routes else None})
+        atomic_write_json(args.output / "far_cycle_choices.json", {"example": example, "choices": choices,
+            "scope": "full_graph_scores;goal_more_than_1m_away_throughout_actual_greedy_path"})
+    atomic_write_json(args.output / "summary.json", {"schema": "cmnav.identity_position_goal_audit.v1", "status": "completed",
+        "rows": records, "exact_pose_quotient": quotient_result,
+        "scope": "same_ideal_policy;change_absorbing_goal_set_for_audit_only;orientation_free_XYZ_arrival",
+        "not_PointNav_success": "No geodesic radius check, STOP action or simulator execution; Euclidean tolerance is an audit proxy"})
+    return 0

@@ -23,17 +23,23 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--full", action="store_true")
     args = parser.parse_args(argv)
     run, output = args.run.resolve(), args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     archive_package_sources(output / "source")
     names = ["adaptive_main", "structure_controls", "visual_features", "visual_association", "visual_duplicate_stress",
              "visual_prediction_ablation", "interface_feedback", "identity_closure", "identity_closure_goal_audit"]
+    if args.full:
+        names += ["training_continuation", "paired_training", "identity_position_audit_v2", "flow_confirmation", "model_conditioning"]
     summaries = {name: json.loads((run / name / "summary.json").read_text()) for name in names}
     if any(data["status"] != "completed" for data in summaries.values()):
         raise ValueError("Report requires completed source runs")
-    audits = {name: json.loads((run / name / "audit.json").read_text())
-              for name in ("independent_audit_v2", "independent_visual_audit")}
+    audit_names = ["independent_audit_v2", "independent_visual_audit"]
+    confirmation_audit = "training_confirmation_audit_v2" if (run / "training_confirmation_audit_v2/audit.json").exists() else "training_confirmation_audit"
+    if args.full:
+        audit_names.append(confirmation_audit)
+    audits = {name: json.loads((run / name / "audit.json").read_text()) for name in audit_names}
     if any(data["status"] != "passed" for data in audits.values()):
         raise ValueError("Report requires passed independent execution and visual audits")
     primary, controls = [], []
@@ -103,6 +109,42 @@ def main(argv=None):
                                         "rounded_query_successes", "physical_goal_set_successes")}
                for row in sorted(summaries["identity_closure_goal_audit"]["rows"], key=lambda row: row["fraction"])]
     write_table(output / "identity_closure_exhaustive.csv", closure)
+    paired = []
+    if args.full:
+        for row in summaries["paired_training"]["blocks"]:
+            path = Path(row["bank"])
+            paired.append({"graph": int(next(part for part in path.parts if part.startswith("graph_")).split('_')[-1]),
+                "seed": int(next(part for part in path.parts if part.startswith("seed_")).split('_')[-1]),
+                "arm": path.parent.name, "phase": path.name, "condition": row["condition"],
+                "successes": row["successes"], "tasks": row["tasks"], "parameters": row["parameters"]})
+        write_table(output / "training_before_after.csv", paired)
+        write_table(output / "flow_confirmation.csv", summaries["flow_confirmation"]["rows"])
+        position_rows = [{"fraction": row["fraction"], "all_eligible": row["all_eligible"],
+                          "initial_distance_over_1m": row["initial_distance_over_1m"],
+                          "exact_position_successes": row["exact_position"]["successes"],
+                          "position_radius_successes": row["position_radius_0p2"]["successes"],
+                          "position_radius_distant_successes": row["position_radius_0p2"]["distant_start_successes"]}
+                         for row in sorted(summaries["identity_position_audit_v2"]["rows"], key=lambda item: item["fraction"])]
+        write_table(output / "identity_position_goals.csv", position_rows)
+        comparisons = {}
+        with (run / confirmation_audit / "task_census.csv").open() as stream:
+            for row in csv.DictReader(stream):
+                if row["stage"] != "paired_training" or row["condition"] != "raw":
+                    continue
+                path = Path(row["bank"])
+                key = (row["graph"], next(part for part in path.parts if part.startswith("seed_")), path.parent.name)
+                comparisons.setdefault(key, {}).setdefault(path.name, {})[(row["start"], row["goal"])] = row["success"] == "True"
+        paired_changes = []
+        for (graph, seed, arm), phases in comparisons.items():
+            before, after = phases["before"], phases["after"]
+            if before.keys() != after.keys():
+                raise ValueError("Paired before/after task identities differ")
+            paired_changes.append({"graph": graph, "seed": seed, "arm": arm, "tasks": len(before),
+                "wins": sum(after[key] and not before[key] for key in before),
+                "losses": sum(before[key] and not after[key] for key in before),
+                "both_succeed": sum(before[key] and after[key] for key in before),
+                "both_fail": sum(not before[key] and not after[key] for key in before)})
+        write_table(output / "training_paired_changes.csv", paired_changes)
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -133,6 +175,29 @@ def main(argv=None):
                  "hierarchy_primary.png", "Primary hierarchy and capacity comparison")
     success_plot(controls, ["Topology only", "Static representation", "Adaptive proposal", "Learned partition / scratch", "Fixed BFS", "Flat 1000"],
                  "hierarchy_controls.png", "Post-hoc controls on fresh disjoint endpoint pairs")
+    if paired:
+        labels = {"flat_d1000": "Flat 1000", "flat_d2000": "Flat 2000", "balanced_bfs": "Fixed BFS",
+                  "spectral_connected": "Fixed spectral", "adaptive_proposal": "Adaptive proposal",
+                  "learned_partition_from_initial": "Learned partition / scratch"}
+        figure, axes = plt.subplots(1, 2, figsize=(13, 4.5), sharey=True)
+        for graph, axis in enumerate(axes):
+            for offset, phase, color in ((-.19, "before", "#64748b"), (.19, "after", "#2563eb")):
+                values = []
+                for arm in labels:
+                    group = [row for row in paired if row["graph"] == graph and row["arm"] == arm
+                             and row["phase"] == phase and row["condition"] == "raw"]
+                    values.append(100 * sum(row["successes"] for row in group) / sum(row["tasks"] for row in group))
+                axis.bar(np.arange(len(labels)) + offset, values, .36, color=color, label=phase)
+            axis.set_xticks(range(len(labels)), list(labels.values()), rotation=35, ha="right")
+            axis.set_title("331-state position graph" if graph == 0 else "961-state observation graph")
+            axis.set_ylim(0, 102)
+            axis.grid(axis="y", alpha=.2)
+        axes[0].set_ylabel("Successful graph executions (%)")
+        axes[1].legend(loc="upper left")
+        figure.suptitle("Frozen structures, +2,000 replay visits per edge\nBefore/after evaluated on identical queries and one CPU device", fontsize=12)
+        figure.tight_layout()
+        figure.savefig(output / "training_confirmation.png")
+        plt.close(figure)
     figure, axes = plt.subplots(1, 2, figsize=(11, 5.2))
     for role, marker, label in (("heldout_session", "o", "New session / same scene"), ("transfer_scene", "s", "Different scene")):
         for method, color in (("visual", "#2563eb"), ("history", "#d97706"), ("prediction_7", "#059669"), ("untrained_7", "#7c3aed")):
@@ -174,15 +239,22 @@ def main(argv=None):
     quotient = summaries["identity_closure_goal_audit"]["exact_pose_quotient"]
     axes[0].scatter([100], [100 * quotient["successes_on_same_raw_query_pairs"] / quotient["baseline_raw_query_pairs"]],
                     marker="D", s=65, color="#059669", label="All aliases merged")
+    if args.full:
+        position_rows = sorted(summaries["identity_position_audit_v2"]["rows"], key=lambda item: item["fraction"])
+        axes[0].plot(fractions, [100 * row["position_radius_0p2"]["successes"] / row["all_eligible"] for row in position_rows],
+                     marker="s", color="#7c3aed", label="Position within 0.2m (audit)")
+        position_quotient = summaries["identity_position_audit_v2"]["exact_pose_quotient"]
+        axes[0].scatter([100], [100 * position_quotient["position_radius_0p2"]["successes"] / quotient["baseline_raw_query_pairs"]],
+                        marker="^", s=65, color="#111827", label="Merged, position-only goal")
     axes[0].set_title("Exhaustive current-reference linear CML\n171,550 baseline-reachable observation pairs")
     axes[0].set_ylabel("Successful queries (%)")
     axes[0].set_xlabel("Additional exact-pose identity pairs revealed (%)")
-    axes[0].legend(fontsize=7)
+    axes[0].legend(fontsize=7, loc="lower left")
     sample_rows = sorted(summaries["identity_closure"]["rows"], key=lambda row: row["fraction"])
     for method, color in (("linear_current", "#2563eb"), ("linear_initial", "#d97706"), ("nonnegative_initial", "#059669")):
         axes[1].plot(fractions, [100 * row["successes"][method] / summaries["identity_closure"]["queries"] for row in sample_rows],
                      marker="o", label=method, color=color)
-    axes[1].set_title("Matched 48-query mechanism probe\nIdeal encoding, calibrated inverse / constrained flow")
+    axes[1].set_title("48 fixed exact-observation queries\nIdeal encoding, calibrated inverse / constrained flow")
     axes[1].set_xlabel("Additional exact-pose identity pairs revealed (%)")
     axes[1].set_ylabel("Successful queries (%)")
     axes[1].legend(fontsize=7)

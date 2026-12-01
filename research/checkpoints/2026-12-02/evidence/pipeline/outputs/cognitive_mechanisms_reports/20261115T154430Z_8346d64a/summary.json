@@ -1,0 +1,830 @@
+{
+  "census": {
+    "actions": 495,
+    "conditions": [
+      {
+        "condition": {
+          "name": "raw"
+        },
+        "counts": {
+          "exact_gate_states": 316,
+          "gate_false_negative": 1,
+          "gate_false_positive": 1862,
+          "observed_actions_checked": 495,
+          "runtime_correct_targets": 495
+        },
+        "matches": false,
+        "max_prediction_error": 0.00012882102802959594,
+        "min_state_separation": 6.290673490546168
+      },
+      {
+        "condition": {
+          "G": true,
+          "name": "G"
+        },
+        "counts": {
+          "exact_gate_states": 331,
+          "gate_false_negative": 0,
+          "gate_false_positive": 0,
+          "observed_actions_checked": 495,
+          "runtime_correct_targets": 495
+        },
+        "matches": true,
+        "max_prediction_error": 0.00012882102802959594,
+        "min_state_separation": 6.290673490546168
+      },
+      {
+        "condition": {
+          "G": true,
+          "V": true,
+          "name": "VG"
+        },
+        "counts": {
+          "exact_gate_states": 331,
+          "gate_false_negative": 0,
+          "gate_false_positive": 0,
+          "observed_actions_checked": 495,
+          "runtime_correct_targets": 495
+        },
+        "matches": true,
+        "max_prediction_error": 1.193359488863774e-06,
+        "min_state_separation": 6.290673490546168
+      },
+      {
+        "condition": {
+          "G": true,
+          "V": true,
+          "W": true,
+          "name": "WVG"
+        },
+        "counts": {
+          "exact_gate_states": 331,
+          "gate_false_negative": 0,
+          "gate_false_positive": 0,
+          "observed_actions_checked": 495,
+          "runtime_correct_targets": 495
+        },
+        "matches": true,
+        "max_prediction_error": 1.193359488863774e-06,
+        "min_state_separation": 6.290673490546168
+      }
+    ],
+    "directory": "/home/eai/Navigation/CMNav/outputs/model_census/20261115T150909Z_c0a1c004",
+    "states": 331
+  },
+  "checked_tasks": {
+    "gate_counterfactual": 583,
+    "ideal": 148920,
+    "native_gcml": 1120,
+    "trained_closed_loop": 3584
+  },
+  "closed_by_topology": {
+    "bidirected": {
+      "minimum_norm_current": [
+        388,
+        480
+      ],
+      "minimum_norm_initial": [
+        480,
+        480
+      ],
+      "raw_current": [
+        181,
+        480
+      ],
+      "raw_initial": [
+        230,
+        480
+      ]
+    },
+    "directed": {
+      "minimum_norm_current": [
+        246,
+        416
+      ],
+      "minimum_norm_initial": [
+        286,
+        416
+      ],
+      "raw_current": [
+        142,
+        416
+      ],
+      "raw_initial": [
+        197,
+        416
+      ]
+    }
+  },
+  "closed_loop": {
+    "minimum_norm_current": [
+      634,
+      896
+    ],
+    "minimum_norm_initial": [
+      766,
+      896
+    ],
+    "raw_current": [
+      323,
+      896
+    ],
+    "raw_initial": [
+      427,
+      896
+    ]
+  },
+  "gate_counterfactual": {
+    "actions": 495,
+    "bidirected": false,
+    "checked_records": 583,
+    "closed_loop": {
+      "minimum_norm_current": {
+        "distance_labels_used_by_planner": false,
+        "evaluation_seconds": 0.22172168223187327,
+        "excluded_identity_pairs": 331,
+        "excluded_unreachable_pairs": 46074,
+        "max_success_stretch": 1.3333333333333333,
+        "mean_success_steps": 23.025641025641026,
+        "mean_success_stretch": 1.0268047926860482,
+        "pair_selection": "provided_reachable_subset",
+        "reachable_nonidentity_pairs": 53,
+        "score_queries": 1211,
+        "status_counts": {
+          "cycle": 14,
+          "goal_reached": 39
+        },
+        "success_rate": 0.7358490566037735,
+        "successes": 39
+      },
+      "minimum_norm_initial": {
+        "distance_labels_used_by_planner": false,
+        "evaluation_seconds": 0.01430129911750555,
+        "excluded_identity_pairs": 331,
+        "excluded_unreachable_pairs": 46074,
+        "max_success_stretch": 3.2857142857142856,
+        "mean_success_steps": 28.930232558139537,
+        "mean_success_stretch": 1.125319999328913,
+        "pair_selection": "provided_reachable_subset",
+        "reachable_nonidentity_pairs": 53,
+        "score_queries": 53,
+        "status_counts": {
+          "cycle": 9,
+          "goal_reached": 43,
+          "no_outgoing_actions": 1
+        },
+        "success_rate": 0.8113207547169812,
+        "successes": 43
+      },
+      "oracle_distance_guard": {
+        "distance_labels_used_by_planner": true,
+        "evaluation_seconds": 0.26994269574061036,
+        "excluded_identity_pairs": 331,
+        "excluded_unreachable_pairs": 46074,
+        "max_success_stretch": 1.0,
+        "mean_success_steps": 27.264150943396228,
+        "mean_success_stretch": 1.0,
+        "pair_selection": "provided_reachable_subset",
+        "reachable_nonidentity_pairs": 53,
+        "score_queries": 1445,
+        "status_counts": {
+          "goal_reached": 53
+        },
+        "success_rate": 1.0,
+        "successes": 53
+      },
+      "raw_current": {
+        "distance_labels_used_by_planner": false,
+        "evaluation_seconds": 0.13533513201400638,
+        "excluded_identity_pairs": 331,
+        "excluded_unreachable_pairs": 46074,
+        "max_success_stretch": 2.5,
+        "mean_success_steps": 13.0,
+        "mean_success_stretch": 1.1124070911256265,
+        "pair_selection": "provided_reachable_subset",
+        "reachable_nonidentity_pairs": 53,
+        "score_queries": 720,
+        "status_counts": {
+          "cycle": 28,
+          "goal_reached": 23,
+          "no_outgoing_actions": 2
+        },
+        "success_rate": 0.4339622641509434,
+        "successes": 23
+      },
+      "raw_initial": {
+        "distance_labels_used_by_planner": false,
+        "evaluation_seconds": 0.014032888226211071,
+        "excluded_identity_pairs": 331,
+        "excluded_unreachable_pairs": 46074,
+        "max_success_stretch": 3.2857142857142856,
+        "mean_success_steps": 22.428571428571427,
+        "mean_success_stretch": 1.1635362576322386,
+        "pair_selection": "provided_reachable_subset",
+        "reachable_nonidentity_pairs": 53,
+        "score_queries": 53,
+        "status_counts": {
+          "cycle": 11,
+          "goal_reached": 35,
+          "no_outgoing_actions": 7
+        },
+        "success_rate": 0.660377358490566,
+        "successes": 35
+      }
+    },
+    "cohort_sizes": {
+      "historical": 5,
+      "new": 48
+    },
+    "dijkstra_reference": [
+      {
+        "expansions": 191,
+        "goal": 50,
+        "start": 0,
+        "steps": 49
+      },
+      {
+        "expansions": 273,
+        "goal": 226,
+        "start": 0,
+        "steps": 66
+      },
+      {
+        "expansions": 277,
+        "goal": 264,
+        "start": 1,
+        "steps": 68
+      },
+      {
+        "expansions": 242,
+        "goal": 324,
+        "start": 1,
+        "steps": 56
+      },
+      {
+        "expansions": 21,
+        "goal": 207,
+        "start": 3,
+        "steps": 11
+      },
+      {
+        "expansions": 46,
+        "goal": 326,
+        "start": 3,
+        "steps": 16
+      },
+      {
+        "expansions": 30,
+        "goal": 279,
+        "start": 19,
+        "steps": 7
+      },
+      {
+        "expansions": 172,
+        "goal": 213,
+        "start": 21,
+        "steps": 25
+      },
+      {
+        "expansions": 39,
+        "goal": 15,
+        "start": 23,
+        "steps": 8
+      },
+      {
+        "expansions": 26,
+        "goal": 111,
+        "start": 26,
+        "steps": 6
+      },
+      {
+        "expansions": 27,
+        "goal": 75,
+        "start": 28,
+        "steps": 6
+      },
+      {
+        "expansions": 110,
+        "goal": 186,
+        "start": 29,
+        "steps": 15
+      },
+      {
+        "expansions": 81,
+        "goal": 175,
+        "start": 30,
+        "steps": 12
+      },
+      {
+        "expansions": 19,
+        "goal": 25,
+        "start": 32,
+        "steps": 5
+      },
+      {
+        "expansions": 224,
+        "goal": 296,
+        "start": 45,
+        "steps": 28
+      },
+      {
+        "expansions": 34,
+        "goal": 154,
+        "start": 71,
+        "steps": 7
+      },
+      {
+        "expansions": 219,
+        "goal": 287,
+        "start": 71,
+        "steps": 37
+      },
+      {
+        "expansions": 9,
+        "goal": 78,
+        "start": 74,
+        "steps": 4
+      },
+      {
+        "expansions": 106,
+        "goal": 82,
+        "start": 110,
+        "steps": 15
+      },
+      {
+        "expansions": 38,
+        "goal": 276,
+        "start": 110,
+        "steps": 7
+      },
+      {
+        "expansions": 74,
+        "goal": 282,
+        "start": 111,
+        "steps": 11
+      },
+      {
+        "expansions": 2,
+        "goal": 117,
+        "start": 116,
+        "steps": 1
+      },
+      {
+        "expansions": 5,
+        "goal": 121,
+        "start": 119,
+        "steps": 2
+      },
+      {
+        "expansions": 140,
+        "goal": 30,
+        "start": 122,
+        "steps": 19
+      },
+      {
+        "expansions": 262,
+        "goal": 207,
+        "start": 131,
+        "steps": 37
+      },
+      {
+        "expansions": 228,
+        "goal": 250,
+        "start": 135,
+        "steps": 28
+      },
+      {
+        "expansions": 135,
+        "goal": 256,
+        "start": 159,
+        "steps": 19
+      },
+      {
+        "expansions": 14,
+        "goal": 137,
+        "start": 166,
+        "steps": 4
+      },
+      {
+        "expansions": 239,
+        "goal": 311,
+        "start": 168,
+        "steps": 30
+      },
+      {
+        "expansions": 2,
+        "goal": 168,
+        "start": 183,
+        "steps": 1
+      },
+      {
+        "expansions": 2,
+        "goal": 194,
+        "start": 195,
+        "steps": 1
+      },
+      {
+        "expansions": 42,
+        "goal": 46,
+        "start": 197,
+        "steps": 7
+      },
+      {
+        "expansions": 35,
+        "goal": 161,
+        "start": 211,
+        "steps": 16
+      },
+      {
+        "expansions": 147,
+        "goal": 123,
+        "start": 216,
+        "steps": 20
+      },
+      {
+        "expansions": 275,
+        "goal": 210,
+        "start": 242,
+        "steps": 67
+      },
+      {
+        "expansions": 181,
+        "goal": 185,
+        "start": 243,
+        "steps": 47
+      },
+      {
+        "expansions": 277,
+        "goal": 314,
+        "start": 244,
+        "steps": 68
+      },
+      {
+        "expansions": 277,
+        "goal": 315,
+        "start": 245,
+        "steps": 68
+      },
+      {
+        "expansions": 231,
+        "goal": 96,
+        "start": 246,
+        "steps": 52
+      },
+      {
+        "expansions": 173,
+        "goal": 20,
+        "start": 250,
+        "steps": 40
+      },
+      {
+        "expansions": 178,
+        "goal": 19,
+        "start": 252,
+        "steps": 39
+      },
+      {
+        "expansions": 220,
+        "goal": 296,
+        "start": 252,
+        "steps": 44
+      },
+      {
+        "expansions": 106,
+        "goal": 42,
+        "start": 271,
+        "steps": 25
+      },
+      {
+        "expansions": 267,
+        "goal": 106,
+        "start": 273,
+        "steps": 52
+      },
+      {
+        "expansions": 144,
+        "goal": 165,
+        "start": 275,
+        "steps": 20
+      },
+      {
+        "expansions": 3,
+        "goal": 277,
+        "start": 276,
+        "steps": 1
+      },
+      {
+        "expansions": 73,
+        "goal": 299,
+        "start": 295,
+        "steps": 12
+      },
+      {
+        "expansions": 3,
+        "goal": 41,
+        "start": 299,
+        "steps": 2
+      },
+      {
+        "expansions": 274,
+        "goal": 266,
+        "start": 300,
+        "steps": 69
+      },
+      {
+        "expansions": 273,
+        "goal": 330,
+        "start": 301,
+        "steps": 67
+      },
+      {
+        "expansions": 82,
+        "goal": 79,
+        "start": 302,
+        "steps": 25
+      },
+      {
+        "expansions": 273,
+        "goal": 330,
+        "start": 302,
+        "steps": 66
+      },
+      {
+        "expansions": 198,
+        "goal": 295,
+        "start": 326,
+        "steps": 37
+      }
+    ],
+    "directory": "/home/eai/Navigation/CMNav/outputs/observed_inverse_geometry/20261115T152041Z_50110e4d",
+    "rows": {
+      "full_minimum_change": {
+        "condition": {
+          "gate_repair": "full",
+          "name": "full_minimum_change"
+        },
+        "expanded_states": 2616,
+        "gate_repair": {
+          "after": {
+            "false_negative": 0,
+            "false_positive": 0,
+            "predicted_actions_across_states": 495
+          },
+          "before": {
+            "false_negative": 1,
+            "false_positive": 1862,
+            "predicted_actions_across_states": 2356
+          },
+          "label_scope": "observed graph availability; no evaluation goals or paths",
+          "max_unrequested_runtime_score_change": 0.0,
+          "repair": "full",
+          "requested_score_entries": 163845,
+          "solve": "minimum_norm_update_(desired-GQ)Qplus_float64_then_original_dtype",
+          "weight_update_norm": 8.919059753417969
+        },
+        "group": "learned_model_search",
+        "historical_success": 5,
+        "historical_tasks": 5,
+        "model_transitions": 4939,
+        "new_success": 48,
+        "new_tasks": 48,
+        "successes": 53,
+        "successful_route_steps": 1598,
+        "tasks": 53
+      },
+      "precision_only": {
+        "condition": {
+          "gate_repair": "false_positives",
+          "name": "precision_only"
+        },
+        "expanded_states": 2768,
+        "gate_repair": {
+          "after": {
+            "false_negative": 1,
+            "false_positive": 0,
+            "predicted_actions_across_states": 494
+          },
+          "before": {
+            "false_negative": 1,
+            "false_positive": 1862,
+            "predicted_actions_across_states": 2356
+          },
+          "label_scope": "observed graph availability; no evaluation goals or paths",
+          "max_unrequested_runtime_score_change": 3.0040740966796875e-05,
+          "repair": "false_positives",
+          "requested_score_entries": 1862,
+          "solve": "minimum_norm_update_(desired-GQ)Qplus_float64_then_original_dtype",
+          "weight_update_norm": 5.569981098175049
+        },
+        "group": "learned_model_search",
+        "historical_success": 5,
+        "historical_tasks": 5,
+        "model_transitions": 5158,
+        "new_success": 48,
+        "new_tasks": 48,
+        "successes": 53,
+        "successful_route_steps": 1611,
+        "tasks": 53
+      },
+      "raw_budget2356": {
+        "condition": {
+          "name": "raw_budget2356",
+          "transition_budget": 2356
+        },
+        "expanded_states": 2768,
+        "gate_repair": null,
+        "group": "learned_model_search",
+        "historical_success": 5,
+        "historical_tasks": 5,
+        "model_transitions": 14128,
+        "new_success": 48,
+        "new_tasks": 48,
+        "successes": 53,
+        "successful_route_steps": 1611,
+        "tasks": 53
+      },
+      "raw_budget495": {
+        "condition": {
+          "name": "raw_budget495"
+        },
+        "expanded_states": 2167,
+        "gate_repair": null,
+        "group": "learned_model_search",
+        "historical_success": 5,
+        "historical_tasks": 5,
+        "model_transitions": 9328,
+        "new_success": 38,
+        "new_tasks": 48,
+        "successes": 43,
+        "successful_route_steps": 1261,
+        "tasks": 53
+      },
+      "recall_only": {
+        "condition": {
+          "gate_repair": "false_negatives",
+          "name": "recall_only"
+        },
+        "expanded_states": 2077,
+        "gate_repair": {
+          "after": {
+            "false_negative": 0,
+            "false_positive": 1862,
+            "predicted_actions_across_states": 2357
+          },
+          "before": {
+            "false_negative": 1,
+            "false_positive": 1862,
+            "predicted_actions_across_states": 2356
+          },
+          "label_scope": "observed graph availability; no evaluation goals or paths",
+          "max_unrequested_runtime_score_change": 1.3709068298339844e-05,
+          "repair": "false_negatives",
+          "requested_score_entries": 1,
+          "solve": "minimum_norm_update_(desired-GQ)Qplus_float64_then_original_dtype",
+          "weight_update_norm": 0.1700836718082428
+        },
+        "group": "learned_model_search",
+        "historical_success": 5,
+        "historical_tasks": 5,
+        "model_transitions": 8511,
+        "new_success": 39,
+        "new_tasks": 48,
+        "successes": 44,
+        "successful_route_steps": 1266,
+        "tasks": 53
+      },
+      "sink_labels_only": {
+        "condition": {
+          "gate_repair": "sinks",
+          "name": "sink_labels_only"
+        },
+        "expanded_states": 2768,
+        "gate_repair": {
+          "after": {
+            "false_negative": 1,
+            "false_positive": 4,
+            "predicted_actions_across_states": 498
+          },
+          "before": {
+            "false_negative": 1,
+            "false_positive": 1862,
+            "predicted_actions_across_states": 2356
+          },
+          "label_scope": "observed graph availability; no evaluation goals or paths",
+          "max_unrequested_runtime_score_change": 3.814697265625e-05,
+          "repair": "sinks",
+          "requested_score_entries": 6435,
+          "solve": "minimum_norm_update_(desired-GQ)Qplus_float64_then_original_dtype",
+          "weight_update_norm": 7.966914176940918
+        },
+        "group": "learned_model_search",
+        "historical_success": 5,
+        "historical_tasks": 5,
+        "model_transitions": 5204,
+        "new_success": 48,
+        "new_tasks": 48,
+        "successes": 53,
+        "successful_route_steps": 1611,
+        "tasks": 53
+      }
+    },
+    "states": 331
+  },
+  "hierarchy": {},
+  "hierarchy_rows": [],
+  "ideal": {
+    "gaussian_full/current": [
+      22266,
+      24580
+    ],
+    "gaussian_full/initial": [
+      24580,
+      24580
+    ],
+    "gaussian_reduced/current": [
+      2131,
+      24580
+    ],
+    "gaussian_reduced/initial": [
+      3034,
+      24580
+    ],
+    "identity/current": [
+      22270,
+      24580
+    ],
+    "identity/initial": [
+      24580,
+      24580
+    ]
+  },
+  "native_by_topology": {
+    "bidirected": {
+      "G_current": [
+        50,
+        120
+      ],
+      "G_initial": [
+        62,
+        120
+      ],
+      "WVG_current": [
+        96,
+        120
+      ],
+      "WVG_initial": [
+        120,
+        120
+      ],
+      "raw_current": [
+        7,
+        120
+      ]
+    },
+    "directed": {
+      "G_current": [
+        38,
+        104
+      ],
+      "G_initial": [
+        54,
+        104
+      ],
+      "WVG_current": [
+        64,
+        104
+      ],
+      "WVG_initial": [
+        70,
+        104
+      ],
+      "raw_current": [
+        14,
+        104
+      ]
+    }
+  },
+  "native_gcml": {
+    "G_current": [
+      88,
+      224
+    ],
+    "G_initial": [
+      116,
+      224
+    ],
+    "WVG_current": [
+      160,
+      224
+    ],
+    "WVG_initial": [
+      190,
+      224
+    ],
+    "raw_current": [
+      21,
+      224
+    ]
+  },
+  "paired_hierarchy_changes": {}
+}

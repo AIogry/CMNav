@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "hierarchy": 8910,
+    "ideal": 148920,
+    "native_gcml": 1800,
+    "trained_closed_loop": 22512
+  },
+  "condition_counts_checked": true,
+  "input_hashes_rechecked": true,
+  "limitation": "Checks saved execution and counts; does not independently reproduce training or certify novelty.",
+  "raw_routes_reaudited": true,
+  "status": "passed"
+}

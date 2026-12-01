@@ -1,0 +1,50 @@
+CMNav 研究检查点：2026-12-02
+
+用途
+保存本轮新研究之前的代码和已有实验结果，并提供用户可主动启动的 GOAL.txt。
+本次只做保全、验证和版本推送；没有启动新的训练、视觉关联或层次形成实验，也没有自动创建／启动 goal。
+
+代码
+proto/pipeline 算法代码检查点：52ae85d2fb2e5381142d8ac0253d591dcad01a50
+proto/data 数据采集代码检查点：08fb078a64212728f2f4625efdcd91f168d6e4bf
+原先领先远程的四个研究提交一并保留；本次另保存此前未提交的连续空间 GCML 适配及 MIT 来源许可。
+两个分支各保留原有历史，不切换、合并或改写其他工作区。
+本文和结果快照由之后的研究检查点提交保存，最终远程身份记录在本地备份目录的 remote-verification.json。
+
+已执行验证
+- 当前 proto/pipeline 全部 283 项既有测试通过（3.75 秒，CPU；见 validation/pytest.log）。
+- 六个连续空间新增模块能够导入；五个示例任务可解析。
+- 校准、规划两份配置通过 --describe；源码快照保留上游 MIT 许可。
+- 没有执行连续空间校准／导航实验，既有测试通过不能证明该新增方法的实验效果。
+- git diff --check 通过；原有算法实现未在本次归档中重写。
+
+完整产物保存
+目录：/home/eai/Navigation/.research_backups/CMNav/2026-12-02_f844e734
+归档：workspace-and-results.tar.zst
+字节数：30926505914
+SHA-256：14730740fd0a5bce6c91132d0cee03710288743cd0d3b97240702bb4b40a7718
+校验：tar --compare 对归档中的全部成员与原文件比较通过。
+包含：CMNav 工作区及嵌套数据工作区的源码、原始数据、RGB-D、实验输出、模型、地方文档，以及 /home/eai/Discussions/11-19/CMNav 离线讨论包。
+排除：Git 元数据、Python／Conda 环境目录、缓存和编译缓存。Git 完整历史将另存为 repository.bundle；环境声明及本次 pip freeze 保留。
+本地归档是同一物理磁盘上的额外副本，不是异地灾备。GitHub 保存代码和本目录的轻量结果；完整原始数据与权重没有上传 GitHub。
+原始产物全部留在原位置，未移动、覆盖或删除。
+
+审阅入口
+- GOAL.txt：两方向的执行范围、资源上限、实验对照、验收和交付要求。
+- evidence_manifest.json：所有导出证据的原路径、大小和 SHA-256。
+- evidence/pipeline/docs/11-17/层次认知地图三项机制的实现与阶段研究说明.md：阶段机制与结果。
+- evidence/pipeline/docs/11-18/经验宏动作接口上的高层训练.md：高层训练、监督和限制。
+- evidence/data-worktree/DATA_DELIVERY.md、DATA_SCALE_REPORT.md、DATA_BUDGET_REPORT.md、DATA_QUALITY_REPORT.md：数据版本与权限。
+证据文件原样复制，原文中绝对路径及未复制图像链接可能只能在本机使用；这是一份可审阅结果快照，不声称整个 Git 仓库已成为独立实验复现包。
+本目录的 Git 属性为原始证据关闭换行归一化和空白检查，保留历史 CSV 的 CRLF 与原始 SHA-256；源码和新说明仍使用通常检查。局部忽略规则仅允许本检查点内的文档快照入库，原 docs/ 忽略规则保持不变。
+
+研究边界
+flow 配合校准曾在单场景 53 个既有开发查询上达到 53/53；它包含额外全局求解，不是原生单步 CML 的泛化保证。
+现有多区域模型总参数在一轮实验中约为 flat 的 0.992–1.009 倍；仍需更高维 flat 和计算预算对照。
+状态合并、自动结构审计与完整层次控制是不同完成度；尚无本次讨论的新视觉关联／学习驱动层次结果。
+旧报告的 heldout 队列已被后续分析使用；新研究不得继续把它当作从未接触的最终评测集。
+
+恢复提示
+将 tar.zst 解包到空目录，可恢复 Navigation/CMNav 与 Discussions/11-19/CMNav 的归档内容；绝不直接覆盖当前工作区。
+用 git bundle verify 检查 repository.bundle，再从该 bundle 克隆需要的分支。原环境目录没有复制，需要依据环境声明与包版本重新建立。
+本轮新增的研究检查点目录和 GOAL.txt 由 Git 提交、GitHub 与 repository.bundle 保留；它们创建在原始文件归档之后。

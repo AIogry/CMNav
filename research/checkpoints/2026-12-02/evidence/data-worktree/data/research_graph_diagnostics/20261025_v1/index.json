@@ -1,0 +1,118 @@
+{
+  "entries": [
+    {
+      "counts": {
+        "actual_action_edges": 960,
+        "directed_identity_edges": 10,
+        "identity_certificates": 5,
+        "nodes": 966,
+        "queries": 48,
+        "reachable_queries": 40,
+        "terminal_observations": 6
+      },
+      "manifest": "/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_graph_diagnostics/20261025_v1/pRbA3pwrgk9_104759/manifest.json",
+      "scene_id": "pRbA3pwrgk9",
+      "seal_sha256": "c90ca2f1e4d2296f3d2429ad5e587f6f1bd15b4fec5e04a66b70204bd2ec6366",
+      "seed": 104759
+    },
+    {
+      "counts": {
+        "actual_action_edges": 960,
+        "directed_identity_edges": 10,
+        "identity_certificates": 5,
+        "nodes": 966,
+        "queries": 48,
+        "reachable_queries": 40,
+        "terminal_observations": 6
+      },
+      "manifest": "/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_graph_diagnostics/20261025_v1/pRbA3pwrgk9_104761/manifest.json",
+      "scene_id": "pRbA3pwrgk9",
+      "seal_sha256": "8e324e2dd9b4db2f852c05b106ef84c2a418264c53af3b2d09c8178f8545b933",
+      "seed": 104761
+    },
+    {
+      "counts": {
+        "actual_action_edges": 960,
+        "directed_identity_edges": 10,
+        "identity_certificates": 5,
+        "nodes": 966,
+        "queries": 48,
+        "reachable_queries": 40,
+        "terminal_observations": 6
+      },
+      "manifest": "/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_graph_diagnostics/20261025_v1/pRbA3pwrgk9_104773/manifest.json",
+      "scene_id": "pRbA3pwrgk9",
+      "seal_sha256": "10b0519faf800b4de21e76d8b0866ed586046474566117f1ce08bc938e533b8f",
+      "seed": 104773
+    },
+    {
+      "counts": {
+        "actual_action_edges": 960,
+        "directed_identity_edges": 10,
+        "identity_certificates": 5,
+        "nodes": 966,
+        "queries": 48,
+        "reachable_queries": 40,
+        "terminal_observations": 6
+      },
+      "manifest": "/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_graph_diagnostics/20261025_v1/D7N2EKCX4Sj_104759/manifest.json",
+      "scene_id": "D7N2EKCX4Sj",
+      "seal_sha256": "15680163723cf31ddc6940796148532724144cd074da363a1caad2d459e275ca",
+      "seed": 104759
+    },
+    {
+      "counts": {
+        "actual_action_edges": 960,
+        "directed_identity_edges": 10,
+        "identity_certificates": 5,
+        "nodes": 966,
+        "queries": 48,
+        "reachable_queries": 40,
+        "terminal_observations": 6
+      },
+      "manifest": "/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_graph_diagnostics/20261025_v1/D7N2EKCX4Sj_104761/manifest.json",
+      "scene_id": "D7N2EKCX4Sj",
+      "seal_sha256": "e7f48398801222cd6dc040ac48e48544a33b2b175301d35fd486081c11caf490",
+      "seed": 104761
+    },
+    {
+      "counts": {
+        "actual_action_edges": 960,
+        "directed_identity_edges": 10,
+        "identity_certificates": 5,
+        "nodes": 966,
+        "queries": 48,
+        "reachable_queries": 40,
+        "terminal_observations": 6
+      },
+      "manifest": "/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_graph_diagnostics/20261025_v1/D7N2EKCX4Sj_104773/manifest.json",
+      "scene_id": "D7N2EKCX4Sj",
+      "seal_sha256": "a6c5ed5138b152614215d8980c7f9d9529b67bc3c8784a397fba4f8d23adf7f7",
+      "seed": 104773
+    }
+  ],
+  "permissions": {
+    "default_learning_input": false,
+    "edges": "Recorded directed actions and certified same-pose reset identities only.",
+    "excluded_edges": "No proximity/image matching, reverse actions, or NavMesh completion.",
+    "goal": "Exact observation node including orientation; not a PointNav goal region.",
+    "graph": "Dense raw observation graph; not a learned or compressed GCML graph.",
+    "physical_replay": "Not performed for these queries; graph verification only.",
+    "privileged_fields": [
+      "raw_node_identity",
+      "true_pose",
+      "identity_certificates",
+      "reachability",
+      "shortest_action_distance",
+      "reference_path"
+    ],
+    "role": "privileged_development_diagnostics_only",
+    "stop": "No STOP is appended or executed; distance counts recorded actions only.",
+    "training_supervision_authorized": false,
+    "unreachable": "Unreachable in this memory graph, not physically unreachable in scene."
+  },
+  "schema_version": 1,
+  "status": "complete_graph_verified_not_physically_replayed",
+  "workplan": "/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_plans/20261025_independent_workplan_v1.json",
+  "workplan_sha256": "9c8b021cb8f440750620871aa67693585afa6462a27b36e934d62cea1314ba19"
+}

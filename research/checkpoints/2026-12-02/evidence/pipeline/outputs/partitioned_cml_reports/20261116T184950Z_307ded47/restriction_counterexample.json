@@ -1,0 +1,695 @@
+{
+  "fixed_scores": {
+    "local_refit": [
+      0.5,
+      -0.4999999999999996,
+      0.4999999999999999,
+      -0.5,
+      0.5,
+      -0.49999999999999983,
+      0.4999999999999999,
+      -0.4999999999999999
+    ],
+    "masked_global": [
+      0.23529411764705888,
+      -0.23529411764705885,
+      -0.029411764705882547,
+      0.029411764705882255,
+      -0.029411764705882304,
+      0.029411764705882304,
+      0.23529411764705882,
+      -0.23529411764705882
+    ]
+  },
+  "global_action_ids": [
+    0,
+    4,
+    5,
+    9,
+    10,
+    11,
+    12,
+    16
+  ],
+  "graph": {
+    "edge_cost_unit": "one_observed_directed_transition",
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        9
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        6,
+        4
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        3
+      ],
+      [
+        9,
+        0
+      ],
+      [
+        9,
+        3
+      ],
+      [
+        10,
+        0
+      ],
+      [
+        10,
+        3
+      ]
+    ],
+    "family": "regional_shortcut_trap",
+    "metadata": {
+      "branches": 3,
+      "diagnostic_query": [
+        0,
+        4
+      ],
+      "region_nodes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "n_states": 11,
+    "schema": "cmnav.benchmark_graph.v1"
+  },
+  "query": [
+    0,
+    4
+  ],
+  "region_nodes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "restricted_edges": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      3
+    ]
+  ],
+  "scope": "exact_identity_encoding_and_inverse;structural_region_restriction_control;not_learned_model_performance",
+  "tasks": {
+    "local_refit_current": {
+      "actions": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "execution": "closed_loop_discrete_graph",
+      "goal": 4,
+      "information": "true_current_outgoing_and_actual_successor_observation",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "oracle_goal_distance_used": false,
+      "reference": "current",
+      "score_queries": 4,
+      "start": 0,
+      "status": "goal_reached",
+      "steps": 4,
+      "success": true,
+      "trace": [
+        {
+          "action": 0,
+          "outgoing_scores": [
+            [
+              0,
+              0.5
+            ]
+          ],
+          "reference_state": 0,
+          "state": 0
+        },
+        {
+          "action": 2,
+          "outgoing_scores": [
+            [
+              1,
+              2.636779683484747e-16
+            ],
+            [
+              2,
+              0.49999999999999983
+            ]
+          ],
+          "reference_state": 1,
+          "state": 1
+        },
+        {
+          "action": 4,
+          "outgoing_scores": [
+            [
+              3,
+              8.326672684688674e-17
+            ],
+            [
+              4,
+              0.4999999999999999
+            ]
+          ],
+          "reference_state": 2,
+          "state": 2
+        },
+        {
+          "action": 6,
+          "outgoing_scores": [
+            [
+              5,
+              2.7755575615628914e-16
+            ],
+            [
+              6,
+              0.4999999999999999
+            ]
+          ],
+          "reference_state": 3,
+          "state": 3
+        }
+      ]
+    },
+    "local_refit_initial": {
+      "actions": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "execution": "closed_loop_discrete_graph",
+      "goal": 4,
+      "information": "true_current_outgoing_and_actual_successor_observation",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "oracle_goal_distance_used": false,
+      "reference": "initial",
+      "score_queries": 1,
+      "start": 0,
+      "status": "goal_reached",
+      "steps": 4,
+      "success": true,
+      "trace": [
+        {
+          "action": 0,
+          "outgoing_scores": [
+            [
+              0,
+              0.5
+            ]
+          ],
+          "reference_state": 0,
+          "state": 0
+        },
+        {
+          "action": 2,
+          "outgoing_scores": [
+            [
+              1,
+              -0.4999999999999996
+            ],
+            [
+              2,
+              0.4999999999999999
+            ]
+          ],
+          "reference_state": 0,
+          "state": 1
+        },
+        {
+          "action": 4,
+          "outgoing_scores": [
+            [
+              3,
+              -0.5
+            ],
+            [
+              4,
+              0.5
+            ]
+          ],
+          "reference_state": 0,
+          "state": 2
+        },
+        {
+          "action": 6,
+          "outgoing_scores": [
+            [
+              5,
+              -0.49999999999999983
+            ],
+            [
+              6,
+              0.4999999999999999
+            ]
+          ],
+          "reference_state": 0,
+          "state": 3
+        }
+      ]
+    },
+    "masked_global_current": {
+      "actions": [
+        0,
+        1
+      ],
+      "execution": "closed_loop_discrete_graph",
+      "goal": 4,
+      "information": "true_current_outgoing_and_actual_successor_observation",
+      "nodes": [
+        0,
+        1,
+        0
+      ],
+      "oracle_goal_distance_used": false,
+      "reference": "current",
+      "score_queries": 2,
+      "start": 0,
+      "status": "cycle",
+      "steps": 2,
+      "success": false,
+      "trace": [
+        {
+          "action": 0,
+          "outgoing_scores": [
+            [
+              0,
+              0.23529411764705888
+            ]
+          ],
+          "reference_state": 0,
+          "state": 0
+        },
+        {
+          "action": 1,
+          "outgoing_scores": [
+            [
+              1,
+              0.07058823529411759
+            ],
+            [
+              2,
+              0.05882352941176447
+            ]
+          ],
+          "reference_state": 1,
+          "state": 1
+        }
+      ]
+    },
+    "masked_global_initial": {
+      "actions": [
+        0,
+        2,
+        3
+      ],
+      "execution": "closed_loop_discrete_graph",
+      "goal": 4,
+      "information": "true_current_outgoing_and_actual_successor_observation",
+      "nodes": [
+        0,
+        1,
+        2,
+        1
+      ],
+      "oracle_goal_distance_used": false,
+      "reference": "initial",
+      "score_queries": 1,
+      "start": 0,
+      "status": "cycle",
+      "steps": 3,
+      "success": false,
+      "trace": [
+        {
+          "action": 0,
+          "outgoing_scores": [
+            [
+              0,
+              0.23529411764705888
+            ]
+          ],
+          "reference_state": 0,
+          "state": 0
+        },
+        {
+          "action": 2,
+          "outgoing_scores": [
+            [
+              1,
+              -0.23529411764705885
+            ],
+            [
+              2,
+              -0.029411764705882547
+            ]
+          ],
+          "reference_state": 0,
+          "state": 1
+        },
+        {
+          "action": 3,
+          "outgoing_scores": [
+            [
+              3,
+              0.029411764705882255
+            ],
+            [
+              4,
+              -0.029411764705882304
+            ]
+          ],
+          "reference_state": 0,
+          "state": 2
+        }
+      ]
+    }
+  },
+  "unrestricted_global": {
+    "current": {
+      "actions": [
+        0,
+        8,
+        25
+      ],
+      "execution": "closed_loop_discrete_graph",
+      "goal": 4,
+      "information": "true_current_outgoing_and_actual_successor_observation",
+      "nodes": [
+        0,
+        1,
+        7,
+        4
+      ],
+      "oracle_goal_distance_used": false,
+      "reference": "current",
+      "score_queries": 3,
+      "start": 0,
+      "status": "goal_reached",
+      "steps": 3,
+      "success": true,
+      "trace": [
+        {
+          "action": 0,
+          "outgoing_scores": [
+            [
+              0,
+              0.23529411764705888
+            ],
+            [
+              1,
+              0.08823529411764734
+            ],
+            [
+              2,
+              0.08823529411764687
+            ],
+            [
+              3,
+              0.08823529411764697
+            ]
+          ],
+          "reference_state": 0,
+          "state": 0
+        },
+        {
+          "action": 8,
+          "outgoing_scores": [
+            [
+              4,
+              0.07058823529411759
+            ],
+            [
+              5,
+              0.05882352941176447
+            ],
+            [
+              6,
+              0.12352941176470575
+            ],
+            [
+              7,
+              0.1235294117647058
+            ],
+            [
+              8,
+              0.12352941176470593
+            ]
+          ],
+          "reference_state": 1,
+          "state": 1
+        },
+        {
+          "action": 25,
+          "outgoing_scores": [
+            [
+              24,
+              0.18823529411764695
+            ],
+            [
+              25,
+              0.3117647058823529
+            ]
+          ],
+          "reference_state": 7,
+          "state": 7
+        }
+      ]
+    },
+    "initial": {
+      "actions": [
+        0,
+        8,
+        25
+      ],
+      "execution": "closed_loop_discrete_graph",
+      "goal": 4,
+      "information": "true_current_outgoing_and_actual_successor_observation",
+      "nodes": [
+        0,
+        1,
+        7,
+        4
+      ],
+      "oracle_goal_distance_used": false,
+      "reference": "initial",
+      "score_queries": 1,
+      "start": 0,
+      "status": "goal_reached",
+      "steps": 3,
+      "success": true,
+      "trace": [
+        {
+          "action": 0,
+          "outgoing_scores": [
+            [
+              0,
+              0.23529411764705888
+            ],
+            [
+              1,
+              0.08823529411764734
+            ],
+            [
+              2,
+              0.08823529411764687
+            ],
+            [
+              3,
+              0.08823529411764697
+            ]
+          ],
+          "reference_state": 0,
+          "state": 0
+        },
+        {
+          "action": 8,
+          "outgoing_scores": [
+            [
+              4,
+              -0.23529411764705885
+            ],
+            [
+              5,
+              -0.029411764705882547
+            ],
+            [
+              6,
+              0.08823529411764694
+            ],
+            [
+              7,
+              0.08823529411764705
+            ],
+            [
+              8,
+              0.0882352941176472
+            ]
+          ],
+          "reference_state": 0,
+          "state": 1
+        },
+        {
+          "action": 25,
+          "outgoing_scores": [
+            [
+              24,
+              -0.08823529411764706
+            ],
+            [
+              25,
+              0.088235294117647
+            ]
+          ],
+          "reference_state": 0,
+          "state": 7
+        }
+      ]
+    }
+  }
+}

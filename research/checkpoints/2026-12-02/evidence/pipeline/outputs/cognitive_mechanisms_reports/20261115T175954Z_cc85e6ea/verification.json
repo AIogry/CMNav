@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "gate_counterfactual": 583,
+    "hierarchy": 12096,
+    "ideal": 148920,
+    "native_gcml": 1120,
+    "trained_closed_loop": 3584
+  },
+  "condition_counts_checked": true,
+  "input_hashes_rechecked": true,
+  "limitation": "Checks saved execution and counts; does not independently reproduce training or certify novelty.",
+  "raw_routes_reaudited": true,
+  "status": "passed"
+}

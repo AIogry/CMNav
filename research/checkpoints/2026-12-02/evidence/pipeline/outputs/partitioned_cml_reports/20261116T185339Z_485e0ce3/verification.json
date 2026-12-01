@@ -1,0 +1,13 @@
+{
+  "arriving_candidates": 10774,
+  "candidates": 24786,
+  "cml_scores_recomputed_from_saved_weights": true,
+  "counts_routes_cohorts_and_argmax_checked": true,
+  "directed_interface_and_witnesses_checked": true,
+  "exact_restriction_counterexample_routes": 6,
+  "false_predicted_arrivals": 0,
+  "scope": "saved pilot execution and model identity;not unseen-environment generalization",
+  "status": "passed",
+  "tasks": 7314,
+  "valid_candidates": 24580
+}

@@ -1,0 +1,127 @@
+{
+  "aggregate_landmarks": {
+    "landmark16": {
+      "accepted_mechanism_tasks": 300,
+      "forward_actions": 5650,
+      "forward_collisions": 8,
+      "mean_heading_coverage": 0.2804324028461959,
+      "mean_point_coverage": 0.6376026272577997,
+      "mechanism_candidates": 1656,
+      "raw_bytes": 3811878596,
+      "scan_actions": 2961,
+      "stalled_forward": 0,
+      "waypoint_failures": {
+        "segment_budget": 11
+      }
+    },
+    "landmark32": {
+      "accepted_mechanism_tasks": 370,
+      "forward_actions": 4699,
+      "forward_collisions": 10,
+      "mean_heading_coverage": 0.34963054187192116,
+      "mean_point_coverage": 0.7277504105090312,
+      "mechanism_candidates": 1656,
+      "raw_bytes": 3803570878,
+      "scan_actions": 3736,
+      "stalled_forward": 0,
+      "waypoint_failures": {
+        "segment_budget": 4
+      }
+    }
+  },
+  "consumer_verification": "/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_batches/20261117_landmark32_v1/consumer_compatibility.json",
+  "created_at": "2026-11-16T19:08:48.895358+00:00",
+  "fixed_task_retention": {
+    "baseline_24": {
+      "not_supported_goal_region_unobserved": 5,
+      "not_supported_no_certified_exact_start": 226,
+      "not_supported_witness_exceeds_500": 12,
+      "retained_with_new_physical_replay": 37,
+      "retired_ordered_raw_experience_exists": 20
+    },
+    "baseline_6": {
+      "not_supported_no_certified_exact_start": 17,
+      "not_supported_witness_exceeds_500": 4,
+      "retained_with_new_physical_replay": 11,
+      "retired_ordered_raw_experience_exists": 1
+    }
+  },
+  "limitations": [
+    "Three development seeds in one scene; no cross-scene or training-success claim.",
+    "Landmark definitions change, so landmark-pair counts are descriptive, not a fixed topological denominator.",
+    "Missing exact old starts is unsupported in the registered graph, not physical unreachability.",
+    "Old mechanism tasks were conditioned on old memory; retention is compatibility evidence, not an unbiased quality score.",
+    "Fixed old queries from 6/24 baselines may duplicate; replays are deduplicated by exact task definition.",
+    "192/288 diagnostic caps both exceed the unchanged full-trajectory budget of 160; they are not distinct effective segment limits in that collector.",
+    "GPU timing occurred with other workloads; action budgets are the controlled comparison."
+  ],
+  "per_seed_point_set_changes": {
+    "104759": {
+      "gained_point_headings": 3796,
+      "gained_points": 260,
+      "lost_old_point_headings": 2139,
+      "lost_old_points": 84,
+      "retained_old_point_headings": 4661,
+      "retained_old_points": 1206
+    },
+    "104761": {
+      "gained_point_headings": 3513,
+      "gained_points": 293,
+      "lost_old_point_headings": 1805,
+      "lost_old_points": 79,
+      "retained_old_point_headings": 4962,
+      "retained_old_points": 1182
+    },
+    "104773": {
+      "gained_point_headings": 3267,
+      "gained_points": 287,
+      "lost_old_point_headings": 1575,
+      "lost_old_points": 128,
+      "retained_old_point_headings": 5352,
+      "retained_old_points": 1204
+    }
+  },
+  "physical_costs": {
+    "fixed_task_replay_actions": 12299,
+    "fixed_task_replay_resets": 37,
+    "new_collection_actions": 11520,
+    "new_collection_resets": 72,
+    "new_suite_replay_actions": 104004,
+    "new_suite_replay_resets": 370,
+    "segment_diagnostic_actions": 6873,
+    "segment_diagnostic_resets": 57,
+    "total_new_resets": 536,
+    "total_new_simulator_actions": 134696
+  },
+  "schema_version": 1,
+  "segment_caps": {
+    "192": {
+      "action_calls_attempted": 2504,
+      "arrived_within_original_remaining_budget": 11,
+      "reset_calls_attempted": 19,
+      "statuses": {
+        "arrived": 17,
+        "segment_budget": 2
+      }
+    },
+    "288": {
+      "action_calls_attempted": 2545,
+      "arrived_within_original_remaining_budget": 11,
+      "reset_calls_attempted": 19,
+      "statuses": {
+        "arrived": 19
+      }
+    },
+    "96": {
+      "action_calls_attempted": 1824,
+      "arrived_within_original_remaining_budget": 0,
+      "reset_calls_attempted": 19,
+      "statuses": {
+        "segment_budget": 19
+      }
+    }
+  },
+  "segment_verification": "/home/eai/Navigation/CMNav/.worktrees/proto-data/data/research_batches/20261117_segment_caps_v1_verification/verification.json",
+  "source_depth_layout_note": "All source pixels agree exactly after the existing writer HxWx1-to-HxW representation rule; original false raw-layout flags remain preserved.",
+  "status": "complete"
+}

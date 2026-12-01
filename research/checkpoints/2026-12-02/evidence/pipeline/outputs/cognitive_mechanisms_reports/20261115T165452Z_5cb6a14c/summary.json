@@ -1,0 +1,683 @@
+{
+  "checked_tasks": {
+    "hierarchy": 100,
+    "ideal": 148920,
+    "native_gcml": 1800,
+    "trained_closed_loop": 22512
+  },
+  "closed_by_topology": {
+    "bidirected": {
+      "minimum_norm_current": [
+        5310,
+        5628
+      ],
+      "minimum_norm_initial": [
+        5628,
+        5628
+      ],
+      "raw_current": [
+        4906,
+        5628
+      ],
+      "raw_initial": [
+        5452,
+        5628
+      ]
+    }
+  },
+  "closed_loop": {
+    "minimum_norm_current": [
+      5310,
+      5628
+    ],
+    "minimum_norm_initial": [
+      5628,
+      5628
+    ],
+    "raw_current": [
+      4906,
+      5628
+    ],
+    "raw_initial": [
+      5452,
+      5628
+    ]
+  },
+  "hierarchy": {
+    "G_accept/4/flat_model_search": [
+      50,
+      50
+    ],
+    "G_accept/4/hierarchical_model_search": [
+      50,
+      50
+    ]
+  },
+  "hierarchy_primary_baseline": "flat_model_search",
+  "hierarchy_rows": [
+    {
+      "condition": "G_accept",
+      "graph": 0,
+      "mean_success_stretch": 1.0,
+      "method": "flat_model_search",
+      "model_transitions": 90,
+      "seed": 7,
+      "span": 4,
+      "structure": {
+        "additional_high_parameter_count": 34000,
+        "additional_high_training_transitions": 10000,
+        "high_bidirected": false,
+        "high_training_added_this_run": 0,
+        "landmarks": 4,
+        "low_parameter_count": 87000,
+        "low_training_transitions": 26000,
+        "macro_edges": 10,
+        "reused_high_directory": "/home/eai/Navigation/CMNav/outputs/hierarchy_mechanisms/20261115T142620Z_c2f2db81/graph_000_d1000_seed7_span4",
+        "structure_counters": {
+          "candidate_macro_segments": 85,
+          "empty_source_trajectories": 0,
+          "entry_pairs": 22,
+          "entry_supported_nodes": 9,
+          "exit_pairs": 21,
+          "exit_supported_nodes": 9,
+          "formation_budget_exhausted": true,
+          "formation_budget_requested": 260,
+          "formation_last_position": {
+            "state_step": 1,
+            "trajectory_index": 65
+          },
+          "formation_transitions_used": 260,
+          "high_trajectories": 55,
+          "landmark_occurrences": 149,
+          "landmarks": 4,
+          "low_edges": 26,
+          "low_states": 9,
+          "low_transition_categories": {
+            "no_landmark": 2,
+            "prefix_before_first_landmark": 74,
+            "retained_macro": 136,
+            "tail_after_last_landmark": 48
+          },
+          "macro_edges": 10,
+          "retained_macro_segments": 85,
+          "skipped_segment_counts": {
+            "no_landmark": 2,
+            "prefix_before_first_landmark": 35,
+            "tail_after_last_landmark": 35
+          },
+          "source_trajectories": 66,
+          "source_transitions": 260
+        }
+      },
+      "successes": 13,
+      "tasks": 13
+    },
+    {
+      "condition": "G_accept",
+      "graph": 0,
+      "mean_success_stretch": 1.0,
+      "method": "hierarchical_model_search",
+      "model_transitions": 90,
+      "seed": 7,
+      "span": 4,
+      "structure": {
+        "additional_high_parameter_count": 34000,
+        "additional_high_training_transitions": 10000,
+        "high_bidirected": false,
+        "high_training_added_this_run": 0,
+        "landmarks": 4,
+        "low_parameter_count": 87000,
+        "low_training_transitions": 26000,
+        "macro_edges": 10,
+        "reused_high_directory": "/home/eai/Navigation/CMNav/outputs/hierarchy_mechanisms/20261115T142620Z_c2f2db81/graph_000_d1000_seed7_span4",
+        "structure_counters": {
+          "candidate_macro_segments": 85,
+          "empty_source_trajectories": 0,
+          "entry_pairs": 22,
+          "entry_supported_nodes": 9,
+          "exit_pairs": 21,
+          "exit_supported_nodes": 9,
+          "formation_budget_exhausted": true,
+          "formation_budget_requested": 260,
+          "formation_last_position": {
+            "state_step": 1,
+            "trajectory_index": 65
+          },
+          "formation_transitions_used": 260,
+          "high_trajectories": 55,
+          "landmark_occurrences": 149,
+          "landmarks": 4,
+          "low_edges": 26,
+          "low_states": 9,
+          "low_transition_categories": {
+            "no_landmark": 2,
+            "prefix_before_first_landmark": 74,
+            "retained_macro": 136,
+            "tail_after_last_landmark": 48
+          },
+          "macro_edges": 10,
+          "retained_macro_segments": 85,
+          "skipped_segment_counts": {
+            "no_landmark": 2,
+            "prefix_before_first_landmark": 35,
+            "tail_after_last_landmark": 35
+          },
+          "source_trajectories": 66,
+          "source_transitions": 260
+        }
+      },
+      "successes": 13,
+      "tasks": 13
+    },
+    {
+      "condition": "G_accept",
+      "graph": 1,
+      "mean_success_stretch": 1.0,
+      "method": "flat_model_search",
+      "model_transitions": 94,
+      "seed": 7,
+      "span": 4,
+      "structure": {
+        "additional_high_parameter_count": 73000,
+        "additional_high_training_transitions": 22000,
+        "high_bidirected": true,
+        "high_training_added_this_run": 0,
+        "landmarks": 7,
+        "low_parameter_count": 89000,
+        "low_training_transitions": 26000,
+        "macro_edges": 22,
+        "reused_high_directory": "/home/eai/Navigation/CMNav/outputs/hierarchy_mechanisms/20261115T142620Z_c2f2db81/graph_001_d1000_seed7_span4",
+        "structure_counters": {
+          "candidate_macro_segments": 144,
+          "empty_source_trajectories": 0,
+          "entry_pairs": 22,
+          "entry_supported_nodes": 11,
+          "exit_pairs": 20,
+          "exit_supported_nodes": 11,
+          "formation_budget_exhausted": true,
+          "formation_budget_requested": 260,
+          "formation_last_position": {
+            "state_step": 1,
+            "trajectory_index": 45
+          },
+          "formation_transitions_used": 260,
+          "high_trajectories": 41,
+          "landmark_occurrences": 188,
+          "landmarks": 7,
+          "low_edges": 26,
+          "low_states": 11,
+          "low_transition_categories": {
+            "no_landmark": 2,
+            "prefix_before_first_landmark": 34,
+            "retained_macro": 200,
+            "tail_after_last_landmark": 24
+          },
+          "macro_edges": 22,
+          "retained_macro_segments": 144,
+          "skipped_segment_counts": {
+            "no_landmark": 2,
+            "prefix_before_first_landmark": 16,
+            "tail_after_last_landmark": 16
+          },
+          "source_trajectories": 46,
+          "source_transitions": 260
+        }
+      },
+      "successes": 13,
+      "tasks": 13
+    },
+    {
+      "condition": "G_accept",
+      "graph": 1,
+      "mean_success_stretch": 1.0,
+      "method": "hierarchical_model_search",
+      "model_transitions": 94,
+      "seed": 7,
+      "span": 4,
+      "structure": {
+        "additional_high_parameter_count": 73000,
+        "additional_high_training_transitions": 22000,
+        "high_bidirected": true,
+        "high_training_added_this_run": 0,
+        "landmarks": 7,
+        "low_parameter_count": 89000,
+        "low_training_transitions": 26000,
+        "macro_edges": 22,
+        "reused_high_directory": "/home/eai/Navigation/CMNav/outputs/hierarchy_mechanisms/20261115T142620Z_c2f2db81/graph_001_d1000_seed7_span4",
+        "structure_counters": {
+          "candidate_macro_segments": 144,
+          "empty_source_trajectories": 0,
+          "entry_pairs": 22,
+          "entry_supported_nodes": 11,
+          "exit_pairs": 20,
+          "exit_supported_nodes": 11,
+          "formation_budget_exhausted": true,
+          "formation_budget_requested": 260,
+          "formation_last_position": {
+            "state_step": 1,
+            "trajectory_index": 45
+          },
+          "formation_transitions_used": 260,
+          "high_trajectories": 41,
+          "landmark_occurrences": 188,
+          "landmarks": 7,
+          "low_edges": 26,
+          "low_states": 11,
+          "low_transition_categories": {
+            "no_landmark": 2,
+            "prefix_before_first_landmark": 34,
+            "retained_macro": 200,
+            "tail_after_last_landmark": 24
+          },
+          "macro_edges": 22,
+          "retained_macro_segments": 144,
+          "skipped_segment_counts": {
+            "no_landmark": 2,
+            "prefix_before_first_landmark": 16,
+            "tail_after_last_landmark": 16
+          },
+          "source_trajectories": 46,
+          "source_transitions": 260
+        }
+      },
+      "successes": 13,
+      "tasks": 13
+    },
+    {
+      "condition": "G_accept",
+      "graph": 2,
+      "mean_success_stretch": 1.0,
+      "method": "flat_model_search",
+      "model_transitions": 311,
+      "seed": 7,
+      "span": 4,
+      "structure": {
+        "additional_high_parameter_count": 131000,
+        "additional_high_training_transitions": 40000,
+        "high_bidirected": false,
+        "high_training_added_this_run": 0,
+        "landmarks": 11,
+        "low_parameter_count": 261000,
+        "low_training_transitions": 78000,
+        "macro_edges": 40,
+        "reused_high_directory": "/home/eai/Navigation/CMNav/outputs/hierarchy_mechanisms/20261115T142620Z_c2f2db81/graph_002_d1000_seed7_span4",
+        "structure_counters": {
+          "candidate_macro_segments": 271,
+          "empty_source_trajectories": 0,
+          "entry_pairs": 59,
+          "entry_supported_nodes": 27,
+          "exit_pairs": 58,
+          "exit_supported_nodes": 27,
+          "formation_budget_exhausted": true,
+          "formation_budget_requested": 780,
+          "formation_last_position": {
+            "state_step": 1,
+            "trajectory_index": 97
+          },
+          "formation_transitions_used": 780,
+          "high_trajectories": 66,
+          "landmark_occurrences": 359,
+          "landmarks": 11,
+          "low_edges": 78,
+          "low_states": 27,
+          "low_transition_categories": {
+            "no_landmark": 16,
+            "prefix_before_first_landmark": 75,
+            "retained_macro": 605,
+            "tail_after_last_landmark": 84
+          },
+          "macro_edges": 40,
+          "retained_macro_segments": 271,
+          "skipped_segment_counts": {
+            "no_landmark": 10,
+            "prefix_before_first_landmark": 49,
+            "tail_after_last_landmark": 49
+          },
+          "source_trajectories": 98,
+          "source_transitions": 780
+        }
+      },
+      "successes": 12,
+      "tasks": 12
+    },
+    {
+      "condition": "G_accept",
+      "graph": 2,
+      "mean_success_stretch": 1.0,
+      "method": "hierarchical_model_search",
+      "model_transitions": 311,
+      "seed": 7,
+      "span": 4,
+      "structure": {
+        "additional_high_parameter_count": 131000,
+        "additional_high_training_transitions": 40000,
+        "high_bidirected": false,
+        "high_training_added_this_run": 0,
+        "landmarks": 11,
+        "low_parameter_count": 261000,
+        "low_training_transitions": 78000,
+        "macro_edges": 40,
+        "reused_high_directory": "/home/eai/Navigation/CMNav/outputs/hierarchy_mechanisms/20261115T142620Z_c2f2db81/graph_002_d1000_seed7_span4",
+        "structure_counters": {
+          "candidate_macro_segments": 271,
+          "empty_source_trajectories": 0,
+          "entry_pairs": 59,
+          "entry_supported_nodes": 27,
+          "exit_pairs": 58,
+          "exit_supported_nodes": 27,
+          "formation_budget_exhausted": true,
+          "formation_budget_requested": 780,
+          "formation_last_position": {
+            "state_step": 1,
+            "trajectory_index": 97
+          },
+          "formation_transitions_used": 780,
+          "high_trajectories": 66,
+          "landmark_occurrences": 359,
+          "landmarks": 11,
+          "low_edges": 78,
+          "low_states": 27,
+          "low_transition_categories": {
+            "no_landmark": 16,
+            "prefix_before_first_landmark": 75,
+            "retained_macro": 605,
+            "tail_after_last_landmark": 84
+          },
+          "macro_edges": 40,
+          "retained_macro_segments": 271,
+          "skipped_segment_counts": {
+            "no_landmark": 10,
+            "prefix_before_first_landmark": 49,
+            "tail_after_last_landmark": 49
+          },
+          "source_trajectories": 98,
+          "source_transitions": 780
+        }
+      },
+      "successes": 12,
+      "tasks": 12
+    },
+    {
+      "condition": "G_accept",
+      "graph": 3,
+      "mean_success_stretch": 1.0,
+      "method": "flat_model_search",
+      "model_transitions": 464,
+      "seed": 7,
+      "span": 4,
+      "structure": {
+        "additional_high_parameter_count": 448000,
+        "additional_high_training_transitions": 143000,
+        "high_bidirected": false,
+        "high_training_added_this_run": 0,
+        "landmarks": 19,
+        "low_parameter_count": 416000,
+        "low_training_transitions": 128000,
+        "macro_edges": 143,
+        "reused_high_directory": "/home/eai/Navigation/CMNav/outputs/hierarchy_mechanisms/20261115T142620Z_c2f2db81/graph_003_d1000_seed7_span4",
+        "structure_counters": {
+          "candidate_macro_segments": 763,
+          "empty_source_trajectories": 0,
+          "entry_pairs": 93,
+          "entry_supported_nodes": 32,
+          "exit_pairs": 94,
+          "exit_supported_nodes": 32,
+          "formation_budget_exhausted": true,
+          "formation_budget_requested": 1280,
+          "formation_last_position": {
+            "state_step": 1,
+            "trajectory_index": 130
+          },
+          "formation_transitions_used": 1280,
+          "high_trajectories": 117,
+          "landmark_occurrences": 893,
+          "landmarks": 19,
+          "low_edges": 128,
+          "low_states": 32,
+          "low_transition_categories": {
+            "no_landmark": 1,
+            "prefix_before_first_landmark": 67,
+            "retained_macro": 1140,
+            "tail_after_last_landmark": 72
+          },
+          "macro_edges": 143,
+          "retained_macro_segments": 763,
+          "skipped_segment_counts": {
+            "no_landmark": 1,
+            "prefix_before_first_landmark": 47,
+            "tail_after_last_landmark": 47
+          },
+          "source_trajectories": 131,
+          "source_transitions": 1280
+        }
+      },
+      "successes": 12,
+      "tasks": 12
+    },
+    {
+      "condition": "G_accept",
+      "graph": 3,
+      "mean_success_stretch": 1.0,
+      "method": "hierarchical_model_search",
+      "model_transitions": 464,
+      "seed": 7,
+      "span": 4,
+      "structure": {
+        "additional_high_parameter_count": 448000,
+        "additional_high_training_transitions": 143000,
+        "high_bidirected": false,
+        "high_training_added_this_run": 0,
+        "landmarks": 19,
+        "low_parameter_count": 416000,
+        "low_training_transitions": 128000,
+        "macro_edges": 143,
+        "reused_high_directory": "/home/eai/Navigation/CMNav/outputs/hierarchy_mechanisms/20261115T142620Z_c2f2db81/graph_003_d1000_seed7_span4",
+        "structure_counters": {
+          "candidate_macro_segments": 763,
+          "empty_source_trajectories": 0,
+          "entry_pairs": 93,
+          "entry_supported_nodes": 32,
+          "exit_pairs": 94,
+          "exit_supported_nodes": 32,
+          "formation_budget_exhausted": true,
+          "formation_budget_requested": 1280,
+          "formation_last_position": {
+            "state_step": 1,
+            "trajectory_index": 130
+          },
+          "formation_transitions_used": 1280,
+          "high_trajectories": 117,
+          "landmark_occurrences": 893,
+          "landmarks": 19,
+          "low_edges": 128,
+          "low_states": 32,
+          "low_transition_categories": {
+            "no_landmark": 1,
+            "prefix_before_first_landmark": 67,
+            "retained_macro": 1140,
+            "tail_after_last_landmark": 72
+          },
+          "macro_edges": 143,
+          "retained_macro_segments": 763,
+          "skipped_segment_counts": {
+            "no_landmark": 1,
+            "prefix_before_first_landmark": 47,
+            "tail_after_last_landmark": 47
+          },
+          "source_trajectories": 131,
+          "source_transitions": 1280
+        }
+      },
+      "successes": 12,
+      "tasks": 12
+    }
+  ],
+  "ideal": {
+    "gaussian_full/current": [
+      22266,
+      24580
+    ],
+    "gaussian_full/initial": [
+      24580,
+      24580
+    ],
+    "gaussian_reduced/current": [
+      2131,
+      24580
+    ],
+    "gaussian_reduced/initial": [
+      3034,
+      24580
+    ],
+    "identity/current": [
+      22270,
+      24580
+    ],
+    "identity/initial": [
+      24580,
+      24580
+    ]
+  },
+  "native_by_topology": {
+    "bidirected": {
+      "G_current": [
+        138,
+        150
+      ],
+      "VG_current": [
+        138,
+        150
+      ],
+      "V_current": [
+        105,
+        150
+      ],
+      "WG_current": [
+        141,
+        150
+      ],
+      "WVG_current": [
+        141,
+        150
+      ],
+      "WVG_initial": [
+        150,
+        150
+      ],
+      "WV_current": [
+        107,
+        150
+      ],
+      "W_current": [
+        107,
+        150
+      ],
+      "raw_current": [
+        105,
+        150
+      ],
+      "raw_current_noise": [
+        113,
+        150
+      ],
+      "raw_initial": [
+        115,
+        150
+      ],
+      "raw_initial_noise": [
+        114,
+        150
+      ]
+    }
+  },
+  "native_gcml": {
+    "G_current": [
+      138,
+      150
+    ],
+    "VG_current": [
+      138,
+      150
+    ],
+    "V_current": [
+      105,
+      150
+    ],
+    "WG_current": [
+      141,
+      150
+    ],
+    "WVG_current": [
+      141,
+      150
+    ],
+    "WVG_initial": [
+      150,
+      150
+    ],
+    "WV_current": [
+      107,
+      150
+    ],
+    "W_current": [
+      107,
+      150
+    ],
+    "raw_current": [
+      105,
+      150
+    ],
+    "raw_current_noise": [
+      113,
+      150
+    ],
+    "raw_initial": [
+      115,
+      150
+    ],
+    "raw_initial_noise": [
+      114,
+      150
+    ]
+  },
+  "paired_hierarchy_changes": {
+    "G_accept/4/flat_model_search": {
+      "losses": 0,
+      "wins": 0
+    },
+    "G_accept/4/hierarchical_model_search": {
+      "losses": 0,
+      "wins": 0
+    }
+  },
+  "phase_model_transitions": {
+    "G_accept/4/flat_model_search": {
+      "full_goal": 959
+    },
+    "G_accept/4/hierarchical_model_search": {
+      "direct_candidate": 959
+    }
+  },
+  "strong_search_comparisons": {
+    "G_accept/4/flat_model_search": {
+      "baseline_path_steps": 128,
+      "baseline_transitions": 959,
+      "joint_successes": 50,
+      "losses": 0,
+      "model_transitions": 959,
+      "path_steps": 128,
+      "tasks": 50,
+      "wins": 0
+    },
+    "G_accept/4/hierarchical_model_search": {
+      "baseline_path_steps": 128,
+      "baseline_transitions": 959,
+      "joint_successes": 50,
+      "losses": 0,
+      "model_transitions": 959,
+      "path_steps": 128,
+      "tasks": 50,
+      "wins": 0
+    }
+  }
+}

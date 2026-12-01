@@ -1,0 +1,104 @@
+{
+  "checked_tasks": {
+    "ideal": 148920,
+    "native_gcml": 1800,
+    "trained_closed_loop": 22512
+  },
+  "closed_loop": {
+    "minimum_norm_current": [
+      5310,
+      5628
+    ],
+    "minimum_norm_initial": [
+      5628,
+      5628
+    ],
+    "raw_current": [
+      3053,
+      5628
+    ],
+    "raw_initial": [
+      3179,
+      5628
+    ]
+  },
+  "hierarchy": {},
+  "hierarchy_rows": [],
+  "ideal": {
+    "gaussian_full/current": [
+      22266,
+      24580
+    ],
+    "gaussian_full/initial": [
+      24580,
+      24580
+    ],
+    "gaussian_reduced/current": [
+      2131,
+      24580
+    ],
+    "gaussian_reduced/initial": [
+      3034,
+      24580
+    ],
+    "identity/current": [
+      22270,
+      24580
+    ],
+    "identity/initial": [
+      24580,
+      24580
+    ]
+  },
+  "native_gcml": {
+    "G_current": [
+      103,
+      150
+    ],
+    "VG_current": [
+      103,
+      150
+    ],
+    "V_current": [
+      29,
+      150
+    ],
+    "WG_current": [
+      141,
+      150
+    ],
+    "WVG_current": [
+      141,
+      150
+    ],
+    "WVG_initial": [
+      150,
+      150
+    ],
+    "WV_current": [
+      33,
+      150
+    ],
+    "W_current": [
+      33,
+      150
+    ],
+    "raw_current": [
+      29,
+      150
+    ],
+    "raw_current_noise": [
+      34,
+      150
+    ],
+    "raw_initial": [
+      29,
+      150
+    ],
+    "raw_initial_noise": [
+      34,
+      150
+    ]
+  },
+  "paired_hierarchy_changes": {}
+}

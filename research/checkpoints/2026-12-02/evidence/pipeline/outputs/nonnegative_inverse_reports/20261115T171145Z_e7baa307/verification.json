@@ -1,0 +1,7 @@
+{
+  "certificate_tolerance": 1e-06,
+  "routes": 1813,
+  "scope": "numerical primal/KKT residuals and saved route/cohort audit; not an exact-arithmetic or novelty proof",
+  "solves": 1107,
+  "status": "passed"
+}

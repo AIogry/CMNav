@@ -1,0 +1,1434 @@
+{
+  "audited_routes": 1813,
+  "audited_solves": 1107,
+  "ideal_totals": {
+    "linear_current": [
+      384,
+      440
+    ],
+    "linear_initial": [
+      413,
+      440
+    ],
+    "nonnegative_current": [
+      426,
+      440
+    ],
+    "nonnegative_initial": [
+      440,
+      440
+    ]
+  },
+  "maximum_certificate_errors": {
+    "graph_conservation_error": 6.302151819602494e-09,
+    "relative_gap": 9.95462601238728e-10,
+    "relative_primal": 2.2497326725644836e-09,
+    "relative_stationarity": 5.886904548869363e-14
+  },
+  "observed": {
+    "count": 53,
+    "max_iterations": 658,
+    "mean_shortest_steps": 27.264150943396228,
+    "mean_success_steps": 27.71698113207547,
+    "median_iterations": 186.0,
+    "model_transitions": 1469,
+    "solver_seconds": 0.655539941508323,
+    "successes": 53,
+    "tasks": [
+      {
+        "goal": 79,
+        "iterations": 110,
+        "model_transitions": 25,
+        "relative_primal_error": 6.883781918915055e-10,
+        "shortest_steps": 25,
+        "solver_converged": true,
+        "solver_seconds": 0.00815956387668848,
+        "start": 302,
+        "status": "goal_reached",
+        "steps": 25,
+        "success": true
+      },
+      {
+        "goal": 42,
+        "iterations": 200,
+        "model_transitions": 25,
+        "relative_primal_error": 2.989509018140196e-10,
+        "shortest_steps": 25,
+        "solver_converged": true,
+        "solver_seconds": 0.012170126661658287,
+        "start": 271,
+        "status": "goal_reached",
+        "steps": 25,
+        "success": true
+      },
+      {
+        "goal": 106,
+        "iterations": 137,
+        "model_transitions": 53,
+        "relative_primal_error": 5.888234832252758e-10,
+        "shortest_steps": 52,
+        "solver_converged": true,
+        "solver_seconds": 0.008866577874869108,
+        "start": 273,
+        "status": "goal_reached",
+        "steps": 53,
+        "success": true
+      },
+      {
+        "goal": 96,
+        "iterations": 204,
+        "model_transitions": 55,
+        "relative_primal_error": 7.859332246127779e-10,
+        "shortest_steps": 52,
+        "solver_converged": true,
+        "solver_seconds": 0.012509342283010483,
+        "start": 246,
+        "status": "goal_reached",
+        "steps": 55,
+        "success": true
+      },
+      {
+        "goal": 296,
+        "iterations": 620,
+        "model_transitions": 45,
+        "relative_primal_error": 3.0793024955364235e-10,
+        "shortest_steps": 44,
+        "solver_converged": true,
+        "solver_seconds": 0.03483220562338829,
+        "start": 252,
+        "status": "goal_reached",
+        "steps": 45,
+        "success": true
+      },
+      {
+        "goal": 194,
+        "iterations": 160,
+        "model_transitions": 1,
+        "relative_primal_error": 2.078296697642394e-09,
+        "shortest_steps": 1,
+        "solver_converged": true,
+        "solver_seconds": 0.010114866308867931,
+        "start": 195,
+        "status": "goal_reached",
+        "steps": 1,
+        "success": true
+      },
+      {
+        "goal": 137,
+        "iterations": 415,
+        "model_transitions": 4,
+        "relative_primal_error": 4.035147580622602e-10,
+        "shortest_steps": 4,
+        "solver_converged": true,
+        "solver_seconds": 0.02307026507332921,
+        "start": 166,
+        "status": "goal_reached",
+        "steps": 4,
+        "success": true
+      },
+      {
+        "goal": 277,
+        "iterations": 163,
+        "model_transitions": 1,
+        "relative_primal_error": 1.090282172817803e-09,
+        "shortest_steps": 1,
+        "solver_converged": true,
+        "solver_seconds": 0.010174258146435022,
+        "start": 276,
+        "status": "goal_reached",
+        "steps": 1,
+        "success": true
+      },
+      {
+        "goal": 168,
+        "iterations": 62,
+        "model_transitions": 1,
+        "relative_primal_error": 6.649262636349493e-10,
+        "shortest_steps": 1,
+        "solver_converged": true,
+        "solver_seconds": 0.004823456052690744,
+        "start": 183,
+        "status": "goal_reached",
+        "steps": 1,
+        "success": true
+      },
+      {
+        "goal": 78,
+        "iterations": 1,
+        "model_transitions": 4,
+        "relative_primal_error": 3.1804675046285008e-15,
+        "shortest_steps": 4,
+        "solver_converged": true,
+        "solver_seconds": 0.001428044866770506,
+        "start": 74,
+        "status": "goal_reached",
+        "steps": 4,
+        "success": true
+      },
+      {
+        "goal": 117,
+        "iterations": 1,
+        "model_transitions": 1,
+        "relative_primal_error": 1.96875878049956e-15,
+        "shortest_steps": 1,
+        "solver_converged": true,
+        "solver_seconds": 0.0014353892765939236,
+        "start": 116,
+        "status": "goal_reached",
+        "steps": 1,
+        "success": true
+      },
+      {
+        "goal": 41,
+        "iterations": 173,
+        "model_transitions": 2,
+        "relative_primal_error": 1.8505748620900232e-10,
+        "shortest_steps": 2,
+        "solver_converged": true,
+        "solver_seconds": 0.010929903015494347,
+        "start": 299,
+        "status": "goal_reached",
+        "steps": 2,
+        "success": true
+      },
+      {
+        "goal": 121,
+        "iterations": 44,
+        "model_transitions": 2,
+        "relative_primal_error": 2.418723837443028e-10,
+        "shortest_steps": 2,
+        "solver_converged": true,
+        "solver_seconds": 0.003762217238545418,
+        "start": 119,
+        "status": "goal_reached",
+        "steps": 2,
+        "success": true
+      },
+      {
+        "goal": 25,
+        "iterations": 142,
+        "model_transitions": 5,
+        "relative_primal_error": 2.9922789176338923e-10,
+        "shortest_steps": 5,
+        "solver_converged": true,
+        "solver_seconds": 0.009022321086376905,
+        "start": 32,
+        "status": "goal_reached",
+        "steps": 5,
+        "success": true
+      },
+      {
+        "goal": 111,
+        "iterations": 153,
+        "model_transitions": 6,
+        "relative_primal_error": 4.011809240391194e-10,
+        "shortest_steps": 6,
+        "solver_converged": true,
+        "solver_seconds": 0.009739343076944351,
+        "start": 26,
+        "status": "goal_reached",
+        "steps": 6,
+        "success": true
+      },
+      {
+        "goal": 46,
+        "iterations": 213,
+        "model_transitions": 8,
+        "relative_primal_error": 3.983521929329714e-10,
+        "shortest_steps": 7,
+        "solver_converged": true,
+        "solver_seconds": 0.012672949116677046,
+        "start": 197,
+        "status": "goal_reached",
+        "steps": 8,
+        "success": true
+      },
+      {
+        "goal": 15,
+        "iterations": 126,
+        "model_transitions": 8,
+        "relative_primal_error": 4.898184958092761e-10,
+        "shortest_steps": 8,
+        "solver_converged": true,
+        "solver_seconds": 0.00825125491246581,
+        "start": 23,
+        "status": "goal_reached",
+        "steps": 8,
+        "success": true
+      },
+      {
+        "goal": 276,
+        "iterations": 186,
+        "model_transitions": 7,
+        "relative_primal_error": 7.255143367153158e-10,
+        "shortest_steps": 7,
+        "solver_converged": true,
+        "solver_seconds": 0.011467610951513052,
+        "start": 110,
+        "status": "goal_reached",
+        "steps": 7,
+        "success": true
+      },
+      {
+        "goal": 75,
+        "iterations": 149,
+        "model_transitions": 6,
+        "relative_primal_error": 1.2131832885763495e-09,
+        "shortest_steps": 6,
+        "solver_converged": true,
+        "solver_seconds": 0.009377095382660627,
+        "start": 28,
+        "status": "goal_reached",
+        "steps": 6,
+        "success": true
+      },
+      {
+        "goal": 279,
+        "iterations": 72,
+        "model_transitions": 7,
+        "relative_primal_error": 8.081098189407284e-10,
+        "shortest_steps": 7,
+        "solver_converged": true,
+        "solver_seconds": 0.00537881487980485,
+        "start": 19,
+        "status": "goal_reached",
+        "steps": 7,
+        "success": true
+      },
+      {
+        "goal": 154,
+        "iterations": 621,
+        "model_transitions": 7,
+        "relative_primal_error": 1.1414159016437019e-09,
+        "shortest_steps": 7,
+        "solver_converged": true,
+        "solver_seconds": 0.03467458114027977,
+        "start": 71,
+        "status": "goal_reached",
+        "steps": 7,
+        "success": true
+      },
+      {
+        "goal": 282,
+        "iterations": 144,
+        "model_transitions": 11,
+        "relative_primal_error": 3.997204861355878e-10,
+        "shortest_steps": 11,
+        "solver_converged": true,
+        "solver_seconds": 0.009160468820482492,
+        "start": 111,
+        "status": "goal_reached",
+        "steps": 11,
+        "success": true
+      },
+      {
+        "goal": 326,
+        "iterations": 123,
+        "model_transitions": 16,
+        "relative_primal_error": 5.429174366268998e-10,
+        "shortest_steps": 16,
+        "solver_converged": true,
+        "solver_seconds": 0.00816686823964119,
+        "start": 3,
+        "status": "goal_reached",
+        "steps": 16,
+        "success": true
+      },
+      {
+        "goal": 175,
+        "iterations": 187,
+        "model_transitions": 12,
+        "relative_primal_error": 9.309706187058394e-10,
+        "shortest_steps": 12,
+        "solver_converged": true,
+        "solver_seconds": 0.011470125056803226,
+        "start": 30,
+        "status": "goal_reached",
+        "steps": 12,
+        "success": true
+      },
+      {
+        "goal": 186,
+        "iterations": 187,
+        "model_transitions": 15,
+        "relative_primal_error": 8.200282440979295e-10,
+        "shortest_steps": 15,
+        "solver_converged": true,
+        "solver_seconds": 0.011488560121506453,
+        "start": 29,
+        "status": "goal_reached",
+        "steps": 15,
+        "success": true
+      },
+      {
+        "goal": 82,
+        "iterations": 153,
+        "model_transitions": 15,
+        "relative_primal_error": 1.3043839251115521e-09,
+        "shortest_steps": 15,
+        "solver_converged": true,
+        "solver_seconds": 0.009510604664683342,
+        "start": 110,
+        "status": "goal_reached",
+        "steps": 15,
+        "success": true
+      },
+      {
+        "goal": 207,
+        "iterations": 56,
+        "model_transitions": 11,
+        "relative_primal_error": 7.452078879368113e-10,
+        "shortest_steps": 11,
+        "solver_converged": true,
+        "solver_seconds": 0.004492535255849361,
+        "start": 3,
+        "status": "goal_reached",
+        "steps": 11,
+        "success": true
+      },
+      {
+        "goal": 299,
+        "iterations": 275,
+        "model_transitions": 13,
+        "relative_primal_error": 9.81232815783749e-10,
+        "shortest_steps": 12,
+        "solver_converged": true,
+        "solver_seconds": 0.01618347503244877,
+        "start": 295,
+        "status": "goal_reached",
+        "steps": 13,
+        "success": true
+      },
+      {
+        "goal": 161,
+        "iterations": 142,
+        "model_transitions": 16,
+        "relative_primal_error": 5.29115684311587e-10,
+        "shortest_steps": 16,
+        "solver_converged": true,
+        "solver_seconds": 0.008968449663370848,
+        "start": 211,
+        "status": "goal_reached",
+        "steps": 16,
+        "success": true
+      },
+      {
+        "goal": 213,
+        "iterations": 271,
+        "model_transitions": 26,
+        "relative_primal_error": 5.436586102495352e-10,
+        "shortest_steps": 25,
+        "solver_converged": true,
+        "solver_seconds": 0.015900534112006426,
+        "start": 21,
+        "status": "goal_reached",
+        "steps": 26,
+        "success": true
+      },
+      {
+        "goal": 296,
+        "iterations": 658,
+        "model_transitions": 28,
+        "relative_primal_error": 3.666817286803898e-10,
+        "shortest_steps": 28,
+        "solver_converged": true,
+        "solver_seconds": 0.0370369260199368,
+        "start": 45,
+        "status": "goal_reached",
+        "steps": 28,
+        "success": true
+      },
+      {
+        "goal": 250,
+        "iterations": 205,
+        "model_transitions": 28,
+        "relative_primal_error": 4.352499925503732e-10,
+        "shortest_steps": 28,
+        "solver_converged": true,
+        "solver_seconds": 0.0126684601418674,
+        "start": 135,
+        "status": "goal_reached",
+        "steps": 28,
+        "success": true
+      },
+      {
+        "goal": 165,
+        "iterations": 279,
+        "model_transitions": 20,
+        "relative_primal_error": 4.559190174058284e-10,
+        "shortest_steps": 20,
+        "solver_converged": true,
+        "solver_seconds": 0.016657912638038397,
+        "start": 275,
+        "status": "goal_reached",
+        "steps": 20,
+        "success": true
+      },
+      {
+        "goal": 256,
+        "iterations": 215,
+        "model_transitions": 19,
+        "relative_primal_error": 1.1473898111026063e-10,
+        "shortest_steps": 19,
+        "solver_converged": true,
+        "solver_seconds": 0.01291169598698616,
+        "start": 159,
+        "status": "goal_reached",
+        "steps": 19,
+        "success": true
+      },
+      {
+        "goal": 311,
+        "iterations": 140,
+        "model_transitions": 30,
+        "relative_primal_error": 1.3172515405364792e-09,
+        "shortest_steps": 30,
+        "solver_converged": true,
+        "solver_seconds": 0.00893413508310914,
+        "start": 168,
+        "status": "goal_reached",
+        "steps": 30,
+        "success": true
+      },
+      {
+        "goal": 123,
+        "iterations": 283,
+        "model_transitions": 20,
+        "relative_primal_error": 7.169415388902449e-10,
+        "shortest_steps": 20,
+        "solver_converged": true,
+        "solver_seconds": 0.01654793694615364,
+        "start": 216,
+        "status": "goal_reached",
+        "steps": 20,
+        "success": true
+      },
+      {
+        "goal": 30,
+        "iterations": 137,
+        "model_transitions": 19,
+        "relative_primal_error": 7.332851127767868e-10,
+        "shortest_steps": 19,
+        "solver_converged": true,
+        "solver_seconds": 0.008729903027415276,
+        "start": 122,
+        "status": "goal_reached",
+        "steps": 19,
+        "success": true
+      },
+      {
+        "goal": 50,
+        "iterations": 190,
+        "model_transitions": 49,
+        "relative_primal_error": 7.034025908013515e-10,
+        "shortest_steps": 49,
+        "solver_converged": true,
+        "solver_seconds": 0.011546717956662178,
+        "start": 0,
+        "status": "goal_reached",
+        "steps": 49,
+        "success": true
+      },
+      {
+        "goal": 19,
+        "iterations": 204,
+        "model_transitions": 41,
+        "relative_primal_error": 1.1196165379946086e-09,
+        "shortest_steps": 39,
+        "solver_converged": true,
+        "solver_seconds": 0.012578682042658329,
+        "start": 252,
+        "status": "goal_reached",
+        "steps": 41,
+        "success": true
+      },
+      {
+        "goal": 207,
+        "iterations": 142,
+        "model_transitions": 38,
+        "relative_primal_error": 1.5903867503239067e-09,
+        "shortest_steps": 37,
+        "solver_converged": true,
+        "solver_seconds": 0.009232664946466684,
+        "start": 131,
+        "status": "goal_reached",
+        "steps": 38,
+        "success": true
+      },
+      {
+        "goal": 295,
+        "iterations": 392,
+        "model_transitions": 38,
+        "relative_primal_error": 1.7633529922012653e-10,
+        "shortest_steps": 37,
+        "solver_converged": true,
+        "solver_seconds": 0.02235347218811512,
+        "start": 326,
+        "status": "goal_reached",
+        "steps": 38,
+        "success": true
+      },
+      {
+        "goal": 287,
+        "iterations": 204,
+        "model_transitions": 39,
+        "relative_primal_error": 1.4857126323680621e-09,
+        "shortest_steps": 37,
+        "solver_converged": true,
+        "solver_seconds": 0.012512437999248505,
+        "start": 71,
+        "status": "goal_reached",
+        "steps": 39,
+        "success": true
+      },
+      {
+        "goal": 20,
+        "iterations": 204,
+        "model_transitions": 42,
+        "relative_primal_error": 1.1022307491271233e-09,
+        "shortest_steps": 40,
+        "solver_converged": true,
+        "solver_seconds": 0.012555659282952547,
+        "start": 250,
+        "status": "goal_reached",
+        "steps": 42,
+        "success": true
+      },
+      {
+        "goal": 185,
+        "iterations": 204,
+        "model_transitions": 48,
+        "relative_primal_error": 1.0203311393399076e-09,
+        "shortest_steps": 47,
+        "solver_converged": true,
+        "solver_seconds": 0.012562882155179977,
+        "start": 243,
+        "status": "goal_reached",
+        "steps": 48,
+        "success": true
+      },
+      {
+        "goal": 324,
+        "iterations": 260,
+        "model_transitions": 57,
+        "relative_primal_error": 2.433200151843092e-10,
+        "shortest_steps": 56,
+        "solver_converged": true,
+        "solver_seconds": 0.015286313369870186,
+        "start": 1,
+        "status": "goal_reached",
+        "steps": 57,
+        "success": true
+      },
+      {
+        "goal": 226,
+        "iterations": 165,
+        "model_transitions": 66,
+        "relative_primal_error": 1.0298689001615295e-09,
+        "shortest_steps": 66,
+        "solver_converged": true,
+        "solver_seconds": 0.010323587339371443,
+        "start": 0,
+        "status": "goal_reached",
+        "steps": 66,
+        "success": true
+      },
+      {
+        "goal": 264,
+        "iterations": 165,
+        "model_transitions": 68,
+        "relative_primal_error": 1.114648873578031e-09,
+        "shortest_steps": 68,
+        "solver_converged": true,
+        "solver_seconds": 0.010306064039468765,
+        "start": 1,
+        "status": "goal_reached",
+        "steps": 68,
+        "success": true
+      },
+      {
+        "goal": 330,
+        "iterations": 165,
+        "model_transitions": 66,
+        "relative_primal_error": 2.1724300555795046e-09,
+        "shortest_steps": 66,
+        "solver_converged": true,
+        "solver_seconds": 0.010527810081839561,
+        "start": 302,
+        "status": "goal_reached",
+        "steps": 66,
+        "success": true
+      },
+      {
+        "goal": 330,
+        "iterations": 174,
+        "model_transitions": 67,
+        "relative_primal_error": 1.4458196423999787e-09,
+        "shortest_steps": 67,
+        "solver_converged": true,
+        "solver_seconds": 0.010880440007895231,
+        "start": 301,
+        "status": "goal_reached",
+        "steps": 67,
+        "success": true
+      },
+      {
+        "goal": 210,
+        "iterations": 204,
+        "model_transitions": 69,
+        "relative_primal_error": 6.436252225536678e-10,
+        "shortest_steps": 67,
+        "solver_converged": true,
+        "solver_seconds": 0.012255917303264141,
+        "start": 242,
+        "status": "goal_reached",
+        "steps": 69,
+        "success": true
+      },
+      {
+        "goal": 315,
+        "iterations": 204,
+        "model_transitions": 70,
+        "relative_primal_error": 8.048320209487633e-10,
+        "shortest_steps": 68,
+        "solver_converged": true,
+        "solver_seconds": 0.012553543783724308,
+        "start": 245,
+        "status": "goal_reached",
+        "steps": 70,
+        "success": true
+      },
+      {
+        "goal": 266,
+        "iterations": 268,
+        "model_transitions": 69,
+        "relative_primal_error": 1.2757631284955851e-09,
+        "shortest_steps": 69,
+        "solver_converged": true,
+        "solver_seconds": 0.015946871135383844,
+        "start": 300,
+        "status": "goal_reached",
+        "steps": 69,
+        "success": true
+      },
+      {
+        "goal": 314,
+        "iterations": 204,
+        "model_transitions": 70,
+        "relative_primal_error": 7.489472146114511e-10,
+        "shortest_steps": 68,
+        "solver_converged": true,
+        "solver_seconds": 0.01242810022085905,
+        "start": 244,
+        "status": "goal_reached",
+        "steps": 70,
+        "success": true
+      }
+    ]
+  },
+  "observed_model_identity": {
+    "G_calibration_recomputed": true,
+    "all_prototype_gates_correct": true,
+    "calibrated_parameter_hash": "dfcb89ce536ac132304f0eb0f11918f35dcd123a454aae9425b35c13cef32318",
+    "minimum_gate_threshold_margin": 0.499999978909622,
+    "minimum_prototype_separation": 6.290673490546141,
+    "solver_Q_native_V_correspondence": true,
+    "source_Q_W_unchanged": true
+  },
+  "paired_outgoing_edge_control": {
+    "added_edge": [
+      2,
+      0
+    ],
+    "linear_coefficient_on_added_edge": -0.19230769230769243,
+    "nonnegative_flow_on_added_edge": 0.0,
+    "query": [
+      0,
+      2
+    ],
+    "shared_flow_max_change": 1.069404564901788e-10
+  },
+  "sampling": {
+    "audited_candidate_routes": 8480,
+    "audited_steps": 194820,
+    "conditions": [
+      {
+        "condition": {
+          "name": "noise02_free",
+          "noise_scale": 0.2,
+          "support_mask": false
+        },
+        "counts": {
+          "generated_candidates": 848,
+          "goal_candidates": 186,
+          "invalid_candidates": 0,
+          "model_transitions": 6420,
+          "requested_candidates": 848,
+          "successes": 21,
+          "tasks_with_multiple_routes": 14
+        },
+        "mean_selected_steps_on_success": 6.666666666666667,
+        "seed": 27001,
+        "tasks": 53
+      },
+      {
+        "condition": {
+          "name": "noise02_support",
+          "noise_scale": 0.2,
+          "support_mask": true
+        },
+        "counts": {
+          "generated_candidates": 848,
+          "goal_candidates": 848,
+          "invalid_candidates": 0,
+          "model_transitions": 27581,
+          "requested_candidates": 848,
+          "successes": 53,
+          "tasks_with_multiple_routes": 47
+        },
+        "mean_selected_steps_on_success": 27.88679245283019,
+        "seed": 27001,
+        "tasks": 53
+      },
+      {
+        "condition": {
+          "name": "noise10_free",
+          "noise_scale": 1.0,
+          "support_mask": false
+        },
+        "counts": {
+          "generated_candidates": 848,
+          "goal_candidates": 97,
+          "invalid_candidates": 0,
+          "model_transitions": 5993,
+          "requested_candidates": 848,
+          "successes": 13,
+          "tasks_with_multiple_routes": 4
+        },
+        "mean_selected_steps_on_success": 5.153846153846154,
+        "seed": 27001,
+        "tasks": 53
+      },
+      {
+        "condition": {
+          "name": "noise10_support",
+          "noise_scale": 1.0,
+          "support_mask": true
+        },
+        "counts": {
+          "generated_candidates": 848,
+          "goal_candidates": 848,
+          "invalid_candidates": 0,
+          "model_transitions": 28602,
+          "requested_candidates": 848,
+          "successes": 53,
+          "tasks_with_multiple_routes": 48
+        },
+        "mean_selected_steps_on_success": 28.0,
+        "seed": 27001,
+        "tasks": 53
+      },
+      {
+        "condition": {
+          "name": "random_support",
+          "noise_scale": 1.0,
+          "proposal": "random",
+          "support_mask": true
+        },
+        "counts": {
+          "generated_candidates": 848,
+          "goal_candidates": 848,
+          "invalid_candidates": 0,
+          "model_transitions": 28942,
+          "requested_candidates": 848,
+          "successes": 53,
+          "tasks_with_multiple_routes": 48
+        },
+        "mean_selected_steps_on_success": 28.0188679245283,
+        "seed": 27001,
+        "tasks": 53
+      },
+      {
+        "condition": {
+          "name": "noise02_free",
+          "noise_scale": 0.2,
+          "support_mask": false
+        },
+        "counts": {
+          "generated_candidates": 848,
+          "goal_candidates": 184,
+          "invalid_candidates": 0,
+          "model_transitions": 6212,
+          "requested_candidates": 848,
+          "successes": 23,
+          "tasks_with_multiple_routes": 11
+        },
+        "mean_selected_steps_on_success": 7.434782608695652,
+        "seed": 27017,
+        "tasks": 53
+      },
+      {
+        "condition": {
+          "name": "noise02_support",
+          "noise_scale": 0.2,
+          "support_mask": true
+        },
+        "counts": {
+          "generated_candidates": 848,
+          "goal_candidates": 848,
+          "invalid_candidates": 0,
+          "model_transitions": 27325,
+          "requested_candidates": 848,
+          "successes": 53,
+          "tasks_with_multiple_routes": 47
+        },
+        "mean_selected_steps_on_success": 27.88679245283019,
+        "seed": 27017,
+        "tasks": 53
+      },
+      {
+        "condition": {
+          "name": "noise10_free",
+          "noise_scale": 1.0,
+          "support_mask": false
+        },
+        "counts": {
+          "generated_candidates": 848,
+          "goal_candidates": 93,
+          "invalid_candidates": 0,
+          "model_transitions": 5451,
+          "requested_candidates": 848,
+          "successes": 12,
+          "tasks_with_multiple_routes": 3
+        },
+        "mean_selected_steps_on_success": 5.25,
+        "seed": 27017,
+        "tasks": 53
+      },
+      {
+        "condition": {
+          "name": "noise10_support",
+          "noise_scale": 1.0,
+          "support_mask": true
+        },
+        "counts": {
+          "generated_candidates": 848,
+          "goal_candidates": 848,
+          "invalid_candidates": 0,
+          "model_transitions": 28990,
+          "requested_candidates": 848,
+          "successes": 53,
+          "tasks_with_multiple_routes": 48
+        },
+        "mean_selected_steps_on_success": 28.169811320754718,
+        "seed": 27017,
+        "tasks": 53
+      },
+      {
+        "condition": {
+          "name": "random_support",
+          "noise_scale": 1.0,
+          "proposal": "random",
+          "support_mask": true
+        },
+        "counts": {
+          "generated_candidates": 848,
+          "goal_candidates": 848,
+          "invalid_candidates": 0,
+          "model_transitions": 29304,
+          "requested_candidates": 848,
+          "successes": 53,
+          "tasks_with_multiple_routes": 48
+        },
+        "mean_selected_steps_on_success": 28.245283018867923,
+        "seed": 27017,
+        "tasks": 53
+      }
+    ],
+    "goal_check_and_candidate_selection_reaudited": true,
+    "indexed_noise_values_reproduced": true,
+    "max_reconstructed_latent_error": 3.4555566664664557e-06,
+    "source": "/home/eai/Navigation/CMNav/outputs/flow_supported_sampling/20261115T174918Z_9f934bc5",
+    "support_audits": [
+      {
+        "audit_used_for_planning": false,
+        "goal": 79,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 302,
+        "support_actions": 32
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 42,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 271,
+        "support_actions": 126
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 106,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 273,
+        "support_actions": 171
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 96,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 246,
+        "support_actions": 151
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 296,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 252,
+        "support_actions": 136
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 194,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 195,
+        "support_actions": 89
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 137,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 166,
+        "support_actions": 42
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 277,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 276,
+        "support_actions": 1
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 168,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 183,
+        "support_actions": 1
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 78,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 74,
+        "support_actions": 4
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 117,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 116,
+        "support_actions": 1
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 41,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 299,
+        "support_actions": 93
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 121,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 119,
+        "support_actions": 2
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 25,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 32,
+        "support_actions": 96
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 111,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 26,
+        "support_actions": 102
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 46,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 197,
+        "support_actions": 86
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 15,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 23,
+        "support_actions": 17
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 276,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 110,
+        "support_actions": 101
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 75,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 28,
+        "support_actions": 104
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 279,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 19,
+        "support_actions": 9
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 154,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 71,
+        "support_actions": 9
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 282,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 111,
+        "support_actions": 111
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 326,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 3,
+        "support_actions": 27
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 175,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 30,
+        "support_actions": 107
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 186,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 29,
+        "support_actions": 112
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 82,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 110,
+        "support_actions": 114
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 207,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 3,
+        "support_actions": 21
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 299,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 295,
+        "support_actions": 92
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 161,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 211,
+        "support_actions": 109
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 213,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 21,
+        "support_actions": 98
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 296,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 45,
+        "support_actions": 117
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 250,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 135,
+        "support_actions": 98
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 165,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 275,
+        "support_actions": 109
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 256,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 159,
+        "support_actions": 117
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 311,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 168,
+        "support_actions": 141
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 123,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 216,
+        "support_actions": 69
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 30,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 122,
+        "support_actions": 127
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 50,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 0,
+        "support_actions": 114
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 19,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 252,
+        "support_actions": 142
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 207,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 131,
+        "support_actions": 152
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 295,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 326,
+        "support_actions": 110
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 287,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 71,
+        "support_actions": 127
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 20,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 250,
+        "support_actions": 131
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 185,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 243,
+        "support_actions": 149
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 324,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 1,
+        "support_actions": 134
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 226,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 0,
+        "support_actions": 131
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 264,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 1,
+        "support_actions": 133
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 330,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 302,
+        "support_actions": 131
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 330,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 301,
+        "support_actions": 132
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 210,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 242,
+        "support_actions": 173
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 315,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 245,
+        "support_actions": 174
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 266,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 300,
+        "support_actions": 134
+      },
+      {
+        "audit_used_for_planning": false,
+        "goal": 314,
+        "goal_reachable": true,
+        "non_goal_terminals": [],
+        "reachable_support_is_acyclic": true,
+        "start": 244,
+        "support_actions": 174
+      }
+    ],
+    "support_condition_passes": 53,
+    "support_tasks": 53
+  }
+}

@@ -1,0 +1,787 @@
+{
+  "schema": "cmnav.package_source_snapshot.v1",
+  "archive": "/home/eai/Navigation/CMNav/outputs/partitioned_cml_reports/20261116T183754Z_64dfea0d/source/source.tar.gz",
+  "archive_sha256": "cd1ba3c7bf8439fe22ededac2a39ef42ec89f8fd6513ce99f86321581f308c18",
+  "files": {
+    "cmnav/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/__init__.py",
+      "sha256": "22dd7fb4766adf4ac63b11a5aea8abaf9ecc36ce20adbd9c2341b0dc3f6343ea"
+    },
+    "cmnav/__main__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/__main__.py",
+      "sha256": "8c22a8c1e1a909e4fe6206f70bd412982995e13b8c36b2ae5624a643b3a4e6ab"
+    },
+    "cmnav/analysis/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/__init__.py",
+      "sha256": "5c1846340ba1739179cfb24a2a2735d3094e6206e6ca6357ef587ddea627cbe8"
+    },
+    "cmnav/analysis/affordance.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/affordance.py",
+      "sha256": "4d58fae073fce43d96535204bd16331c2cfec742e6411618c54055b6965865e4"
+    },
+    "cmnav/analysis/collection.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/collection.py",
+      "sha256": "e7862316a1714256fe4d11bd9a174d5cd3935e3c5ad733229a9c122433cce22b"
+    },
+    "cmnav/analysis/comparison.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/comparison.py",
+      "sha256": "66a4485c5a22b09f63a55069e8cfbfe77b620b9d2602a3edcf78c6e5fa356f80"
+    },
+    "cmnav/analysis/dimension_comparison.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/dimension_comparison.py",
+      "sha256": "f015ef98d453d691bd00e6357b75ab0282aa939069c5d565b4ac4a89fc60cf00"
+    },
+    "cmnav/analysis/gate_comparison.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/gate_comparison.py",
+      "sha256": "b8ed3c4c4f01a31dd607cf4c737f5630b9747b6daf0551133437f3981952c375"
+    },
+    "cmnav/analysis/gcml_diagnostics.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/gcml_diagnostics.py",
+      "sha256": "c693f6ba0587e906302da881229f5d3f77acaf422d560c4c322c0c95724f1836"
+    },
+    "cmnav/analysis/graph_diagnostics.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/graph_diagnostics.py",
+      "sha256": "e708568fb202624dc97ad59c21d47fe05b5a2bb71156060488943fb03dc1c733"
+    },
+    "cmnav/analysis/hierarchy_noise.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/hierarchy_noise.py",
+      "sha256": "6e138dc7e481458535199b95cd6822be7fa2c79c422d5bad82badaa5803ff7a7"
+    },
+    "cmnav/analysis/inverse_geometry.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/inverse_geometry.py",
+      "sha256": "9867c11575f6e8897439f3fe5a940ae86a75922e0cb7ca635613fbb0f280b4d5"
+    },
+    "cmnav/analysis/landmark_hierarchy.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/landmark_hierarchy.py",
+      "sha256": "163858738a56d2e0bfe3956ebdf0206307c37bc7037ddbe39ffd4197631c2971"
+    },
+    "cmnav/analysis/mechanism_comparison.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/mechanism_comparison.py",
+      "sha256": "e2d1481cc1d69f4097e0424a2a1a58c4f20edbd3edf5c9c14d0f7ad1362a4188"
+    },
+    "cmnav/analysis/navigation_audit.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/navigation_audit.py",
+      "sha256": "208ae9d0d07aad9396a397ef9c8da1e8e0f0436c3c1ca6d64ede697a69044de0"
+    },
+    "cmnav/analysis/navigation_comparison.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/navigation_comparison.py",
+      "sha256": "d7e850d91bfc1da6807f2d1e3d458873d264f3419708f14ae076e0337f014a6e"
+    },
+    "cmnav/analysis/navigation_records.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/navigation_records.py",
+      "sha256": "eb65c141badfd497007c3b070679269dafa915236b30caaa247476292be05589"
+    },
+    "cmnav/analysis/readout.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/readout.py",
+      "sha256": "d49821aa5e09381a844632e26b637b7a12e600efa0b86a62479ab3bce068a05a"
+    },
+    "cmnav/analysis/readout_curves.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/readout_curves.py",
+      "sha256": "1537efbe3d0c85948bafd230b385f14b7ce2cccc4728a0d646fec232a227306e"
+    },
+    "cmnav/analysis/records.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/records.py",
+      "sha256": "8707cda60328af567cadb1817d17e48f32382dccfbb50f3658bbfc581e826b51"
+    },
+    "cmnav/analysis/report_contracts.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/report_contracts.py",
+      "sha256": "a96d504000904d557df71884a601e209615a23500843b6842a99dddd9c448bd2"
+    },
+    "cmnav/analysis/statistics.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/statistics.py",
+      "sha256": "5f7c139a80f0260c048001e3c59342d44496aff6b19c420f57e1668caa749964"
+    },
+    "cmnav/analysis/subgoal_comparison.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/subgoal_comparison.py",
+      "sha256": "501d06d84592143e42c6f0873f124e7f2beb0971e7ea2393172f1e7cc05c4e67"
+    },
+    "cmnav/analysis/training_comparison.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/analysis/training_comparison.py",
+      "sha256": "f547008188f45eaa79bffda38f9aa7f322243d4e1b465559d6bac8f12ec82f95"
+    },
+    "cmnav/cli.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/cli.py",
+      "sha256": "acc0d478a9481e81f50674a131bcc4725326c48587335ae137a56c5b66d1b021"
+    },
+    "cmnav/configuration/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/configuration/__init__.py",
+      "sha256": "d1d005c76a765b03ae3bd2d8c2ebe246c3bbf30df525bac06bf7522c105340b9"
+    },
+    "cmnav/configuration/environment.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/configuration/environment.py",
+      "sha256": "98fe996a6e77733932a150b3da9c195f8dc2c260b0af42482dd66318ac20b47d"
+    },
+    "cmnav/configuration/experiment.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/configuration/experiment.py",
+      "sha256": "8b21acf31c8edb52c60bfc603864dd2410e90dbe690e2f011b9a9ade0af4dfa9"
+    },
+    "cmnav/configuration/exploration.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/configuration/exploration.py",
+      "sha256": "a2ac5f922f418597caf1c573ab2c9ad50412324f089596b0470df924f9f87ce5"
+    },
+    "cmnav/configuration/gcml_navigation.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/configuration/gcml_navigation.py",
+      "sha256": "b4984d6de8364f97391a9c16ff833b665968bc35cd716b8fdcadd798693d8471"
+    },
+    "cmnav/configuration/gcml_subgoals.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/configuration/gcml_subgoals.py",
+      "sha256": "3bd78455af3d0edc2a72e1682d1b17cb7fd3d765cd62cb9b2456df8903759443"
+    },
+    "cmnav/configuration/graph_navigation.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/configuration/graph_navigation.py",
+      "sha256": "008649f5999989555dbcabcf77e4c7440d5056ac3c556f5cb8a875f2eeff2107"
+    },
+    "cmnav/configuration/validation.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/configuration/validation.py",
+      "sha256": "ef44e0ee019958c9c93ebad64e7ad38416f052ad963c27bc4489727b27817dc3"
+    },
+    "cmnav/data/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/__init__.py",
+      "sha256": "c8acb537dfbae2533f8ac57bad1fcd64e9fda33184c5c7f4fab2e9cd13c277c3"
+    },
+    "cmnav/data/exploration_plans.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/exploration_plans.py",
+      "sha256": "62b941a8e296bd8f53837981d92470471f9171350e7760bf3f6e606e42e36ff5"
+    },
+    "cmnav/data/graph_benchmarks.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/graph_benchmarks.py",
+      "sha256": "c35b2f48a7ea03b4053aa4ab28715c19b0feec9e11ebb0f99296255a80a5bb00"
+    },
+    "cmnav/data/graph_partitions.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/graph_partitions.py",
+      "sha256": "a1529478e5dfa077e5e973664d9656a5253ffcb361f1102b1bcffb086f6b8540"
+    },
+    "cmnav/data/graph_queries.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/graph_queries.py",
+      "sha256": "833ebdfe9da549573d86515980e6c2ee39ec97e7a2bac044395ce7c462511851"
+    },
+    "cmnav/data/graph_walks.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/graph_walks.py",
+      "sha256": "03f4d33bf517d5240da611d5d3219a06536ed81e3ab0407b9ab3cad699038c05"
+    },
+    "cmnav/data/landmark_hierarchy.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/landmark_hierarchy.py",
+      "sha256": "959b51807dc76f19861fd38011e2842a97cc7edb2e4386d955f1ed492da02ae9"
+    },
+    "cmnav/data/navigation_plans.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/navigation_plans.py",
+      "sha256": "a6d0f71f28237cb3502b024ecdf595621c2da72f6df8466623a1788fd005efed"
+    },
+    "cmnav/data/pointnav.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/pointnav.py",
+      "sha256": "aead5746f08fe77696d92ac095e6803bf699839ad2503dfe229ec24cff096945"
+    },
+    "cmnav/data/spatial_tasks.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/spatial_tasks.py",
+      "sha256": "578e85a2c9fa676696bacff935e2cece63fb9c2630d1e7e23338136c60f9bf68"
+    },
+    "cmnav/data/supported_navigation_tasks.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/supported_navigation_tasks.py",
+      "sha256": "cc0af7c33091d16495665e5912afe6f54ef1d75cdf11d44d2f07eeaf887b75ea"
+    },
+    "cmnav/data/teacher_subgoals.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/teacher_subgoals.py",
+      "sha256": "1675706709466e9d150edfd51818f2460b81a59df7fd525ff8c544731bddf1d4"
+    },
+    "cmnav/data/trajectories.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/data/trajectories.py",
+      "sha256": "9cbe28d7440484a5649202a255482068c03c70c97a6c308af0b1eb1f2c751373"
+    },
+    "cmnav/envs/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/envs/__init__.py",
+      "sha256": "de0ae5bad9350da16c4b23e18437e089c836e2db9f641c5ed67083b1ec4bf5c8"
+    },
+    "cmnav/envs/diagnostics.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/envs/diagnostics.py",
+      "sha256": "647603af9fb4d55915a0e7df24ba34485ee8a64ce7858875abb364070e4e8f55"
+    },
+    "cmnav/envs/exploration_env.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/envs/exploration_env.py",
+      "sha256": "37f79e8894f5ade05e9ef745733fe4446ae940e4452a4f8b27de434e939b75dd"
+    },
+    "cmnav/envs/habitat_env.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/envs/habitat_env.py",
+      "sha256": "1be886985c085abf466e94b1ba9650ed20ec4557a242475d5795e2d4dd8f640e"
+    },
+    "cmnav/envs/oracle_navigation.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/envs/oracle_navigation.py",
+      "sha256": "fcc9e33d1d50cf8cc5d9bb848d4272e65fc53d55d8a26c6a5da3cba8e2111f49"
+    },
+    "cmnav/evaluation/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/evaluation/__init__.py",
+      "sha256": "5f51c1977d0f70541dfd133579e0a9759706ea4113899e96fbee97099b427fc1"
+    },
+    "cmnav/evaluation/frozen_gcml.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/evaluation/frozen_gcml.py",
+      "sha256": "a2e5846613d32fa15fca68fcafda5355dc9f9615ea711a8227d63686bb8bd686"
+    },
+    "cmnav/evaluation/gcml_diagnostics.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/evaluation/gcml_diagnostics.py",
+      "sha256": "6c8a4f4f70c8ae070621193aeef0272c2f1fd0ad6b8091200377a854aaa6ce3e"
+    },
+    "cmnav/evaluation/goal_queries.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/evaluation/goal_queries.py",
+      "sha256": "0f8f9d39f9ff262a97a172ed3c519d9f037241b674adddbbdb3db321d117b7e5"
+    },
+    "cmnav/evaluation/hierarchical_gcml.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/evaluation/hierarchical_gcml.py",
+      "sha256": "e5dced4f6b4849f6de28020f638c5b3c340dcc35595ff233cc8ed16b87ea371a"
+    },
+    "cmnav/evaluation/inverse_interventions.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/evaluation/inverse_interventions.py",
+      "sha256": "81ae1b26da6dadd0779329fa6a3d2cc5a78af560f9300fede6986b76dedacd40"
+    },
+    "cmnav/evaluation/learned_model_audit.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/evaluation/learned_model_audit.py",
+      "sha256": "120b79f5d9f30c87c3f8d6a6c87c2f2581328b9d47aaf86083e4ec853d75be79"
+    },
+    "cmnav/evaluation/oracle_graph_navigation.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/evaluation/oracle_graph_navigation.py",
+      "sha256": "eaefb536cfd415d82b8e2e7bc4974351f1b5ac86b94de847d6a44934f4ffda93"
+    },
+    "cmnav/evaluation/partitioned_cml.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/evaluation/partitioned_cml.py",
+      "sha256": "9db769dcb5f2ec19f67e29b27370c4eb2e97e11704abd3e9aeead63f4ebb77a3"
+    },
+    "cmnav/evaluation/spatial_planning.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/evaluation/spatial_planning.py",
+      "sha256": "1c1b9710747e6fc666d34e81741703d9da057a2e287d6f501357adcf690fbd41"
+    },
+    "cmnav/experiments.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/experiments.py",
+      "sha256": "c0bf1986609c43322dadc2cb8605f5236be4eb9303246c81744b159b891ddcf4"
+    },
+    "cmnav/memory/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/memory/__init__.py",
+      "sha256": "56a83ebed36df6920cc405cef2d5157c87f4080146a64de35af2cf761c7aaf8f"
+    },
+    "cmnav/memory/graph_search.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/memory/graph_search.py",
+      "sha256": "21b170316ddbf6275f4a7d9145c0e1ef085338bd897a26f1e3dc7b741a47db64"
+    },
+    "cmnav/memory/oracle_graph.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/memory/oracle_graph.py",
+      "sha256": "43e380b79ac8aa9ead21fd195bede99d395a8f76dadfc0d1016b78e150ecf79e"
+    },
+    "cmnav/memory/snapshots.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/memory/snapshots.py",
+      "sha256": "b62ff14a19a711e7b8cf7c4755d5103becfccdca205042cbd90735754ae482f5"
+    },
+    "cmnav/memory/spatial_map.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/memory/spatial_map.py",
+      "sha256": "6e746820f5638a12ad2d99d560d5697efef4bf4635dab6d31345b548d04796e4"
+    },
+    "cmnav/methods/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/methods/__init__.py",
+      "sha256": "ec6184ceed8b798ff42dc323a43e85ffce81c0110250b4c2649ac6458bbf6a90"
+    },
+    "cmnav/methods/cml.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/methods/cml.py",
+      "sha256": "7b5ea0334160ba94ace820bf9e95e7ce02b6c638f5a63f2401189cc835b81486"
+    },
+    "cmnav/methods/gcml.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/methods/gcml.py",
+      "sha256": "e6847ba6398734906d4c4a7f3c6bace7da8ca64357704d4288eb4404b4d15856"
+    },
+    "cmnav/methods/linear_readout.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/methods/linear_readout.py",
+      "sha256": "fb981db16ac9572d5d150c93e98fbb2d21c15e6cdc2459b3bf6a04dc61b56a08"
+    },
+    "cmnav/methods/nonnegative_inverse.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/methods/nonnegative_inverse.py",
+      "sha256": "791f7ea010cfd71ea2797baea63bad5b34f6ae45876923da8165b80c217ce953"
+    },
+    "cmnav/methods/spatial_gcml.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/methods/spatial_gcml.py",
+      "sha256": "5efc881def7d3ba0b7971f86e843a2ef89d71760193a59bd92dfb04a676b6feb"
+    },
+    "cmnav/planning/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/planning/__init__.py",
+      "sha256": "b90681cf358ae52bd15f16017b7df2c48d8b76bc269da37875918f90728aa05d"
+    },
+    "cmnav/planning/goal_queries.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/planning/goal_queries.py",
+      "sha256": "4e32728c67beec8f939d9e6335ef8bc4af5713933b65b00da904a9342730acea"
+    },
+    "cmnav/planning/graph_routes.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/planning/graph_routes.py",
+      "sha256": "3250052ca38cd7f77cdcc922ed40cff68ebe9ae0301627f32436bb5f671b3c0a"
+    },
+    "cmnav/planning/learned_graph_search.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/planning/learned_graph_search.py",
+      "sha256": "ed866c999c718c0bb2d2b70608d5eba0084b7222fed8fd217c8d6edf90ba50b9"
+    },
+    "cmnav/planning/spatial_gcml.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/planning/spatial_gcml.py",
+      "sha256": "05e50a0a6eed48dfd0ab00e1cbddc4a12c4c4340b6c90f698e914b4ebfec02a6"
+    },
+    "cmnav/policies/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/policies/__init__.py",
+      "sha256": "f445c4319b0e109af78fabfb8d72761fa0ce47f9ffdf4d3651856c13d36cc0fd"
+    },
+    "cmnav/policies/depth_walk.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/policies/depth_walk.py",
+      "sha256": "2194c1187a8910bf683fb18413565d25819a391b0c31e359d89291200c88c7e6"
+    },
+    "cmnav/policies/random_walk.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/policies/random_walk.py",
+      "sha256": "82764409c7388ca5aa620ee3c389965c89cce62c01e0c16d1486544a8be4f67d"
+    },
+    "cmnav/reporting/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/__init__.py",
+      "sha256": "27196a312d3e5659a89232779e9bcfe96e683dee1285ad69943e1acd626a0ff4"
+    },
+    "cmnav/reporting/cognitive_mechanisms.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/cognitive_mechanisms.py",
+      "sha256": "4ee12541868caaf7627e8f9bf08caec9b76a9f74b00cd7443f3a09470888aa1e"
+    },
+    "cmnav/reporting/collection.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/collection.py",
+      "sha256": "8fec049dc259007743af2bbcaa2d12eb51eaee7fbd72aa357505b11130705467"
+    },
+    "cmnav/reporting/commands.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/commands.py",
+      "sha256": "1832e296e29c81cfe3a05ca1273f9287ad7f62b965b5626ddf1d2271f06b252c"
+    },
+    "cmnav/reporting/comparison_figures.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/comparison_figures.py",
+      "sha256": "d038cf4c17e867b8b7a680477245a997318717da562725893ff0fc0776497552"
+    },
+    "cmnav/reporting/comparison_text.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/comparison_text.py",
+      "sha256": "7e3f03b328ce6e9a9dd1c91528ad79994fd61f8841f6a9144c867342d1e3548f"
+    },
+    "cmnav/reporting/comparisons.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/comparisons.py",
+      "sha256": "6a8bce4b4059e702d5856e9f5da374c2110408190eca14a6a60e9f052fe880a1"
+    },
+    "cmnav/reporting/diagnostic_reports.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/diagnostic_reports.py",
+      "sha256": "c6b6ea91d73cbc35421c01f7e920a6d5199d80c3768fcfbeed5abf5a90ac78e3"
+    },
+    "cmnav/reporting/flow_sampling.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/flow_sampling.py",
+      "sha256": "4803503769818d1ab2e8857c77e2191464db8d0530232ce8d9d126bb26fa1de9"
+    },
+    "cmnav/reporting/gate_comparison.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/gate_comparison.py",
+      "sha256": "a4431f12ee9d3c56dc1867714ffaf21f9c96baa9dc0a94e8675404231911a2f8"
+    },
+    "cmnav/reporting/hierarchy_noise.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/hierarchy_noise.py",
+      "sha256": "835f00ab02af5814c92228f32f4f44c17008a828ec64a3cc9262a36e7a733613"
+    },
+    "cmnav/reporting/labels.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/labels.py",
+      "sha256": "f16ac6d272005aeff697444abe33a190820cbed2ff35993ff8ddb4d0681041dd"
+    },
+    "cmnav/reporting/landmark_hierarchy.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/landmark_hierarchy.py",
+      "sha256": "e90e97f7efc35ca66e3363a739a54195b546999a25a3de8c995a16901e3d44be"
+    },
+    "cmnav/reporting/navigation.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/navigation.py",
+      "sha256": "f50be952d5b305ff32abb9367c06305ddb881813c3bcf87adda108b2d982633d"
+    },
+    "cmnav/reporting/navigation_figures.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/navigation_figures.py",
+      "sha256": "d144ac2e162851864934640234c2a7ad13485adb6908d0e0b508e2e719c5e67a"
+    },
+    "cmnav/reporting/navigation_text.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/navigation_text.py",
+      "sha256": "5e8f7dbd510ffef9cee7ae1a00cb340115aa1138c08ce181a8189b06b712d4d8"
+    },
+    "cmnav/reporting/nonnegative_inverse.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/nonnegative_inverse.py",
+      "sha256": "11fb1ec50e2505892608e130563ae47eac4d8ae1fb9d15c4becd2544c74f4b0e"
+    },
+    "cmnav/reporting/partitioned_cml.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/partitioned_cml.py",
+      "sha256": "8df9dc7d86d6a9e4ccec23d1ccf0c2b7dfbe2678cb950b4764b0b469617f56bc"
+    },
+    "cmnav/reporting/paths.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/paths.py",
+      "sha256": "14a9472ca9078a26ba253879d6e6d73323564ad8011b0f613ea1ccf520504cd0"
+    },
+    "cmnav/reporting/provenance.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/provenance.py",
+      "sha256": "dccc83a9eb328ad738265c446dd5703c7e63444bce32a54256793ce4e9493866"
+    },
+    "cmnav/reporting/readout_fit.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/reporting/readout_fit.py",
+      "sha256": "4b400ae8eef90b7750a2d580571b445963a34cf8f65cf9eaab1cf468c60c5ecb"
+    },
+    "cmnav/runtime/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/runtime/__init__.py",
+      "sha256": "27c3f14bb518c42b373e6ff913ac75aea4789a9db13771a04659bd9efbf39135"
+    },
+    "cmnav/runtime/artifacts.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/runtime/artifacts.py",
+      "sha256": "ec7b45afc1216c3ae4dc7e480a0fb80b58567d656fa0766217ae5484e0b40f29"
+    },
+    "cmnav/runtime/gcml_artifacts.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/runtime/gcml_artifacts.py",
+      "sha256": "60827a4c59455661b6a1720f54c6174f93dd482dfee9de2d74ad5293aaf1edc1"
+    },
+    "cmnav/runtime/gcml_source.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/runtime/gcml_source.py",
+      "sha256": "03af8e97c2ae87bee51d79463f1746c7b0e6c97ec0ab2d4372cc6ee1c3662bd8"
+    },
+    "cmnav/runtime/project.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/runtime/project.py",
+      "sha256": "638b0c40c59de0a975fdb9216652f119375bd436db0bb7fbc8fc9faad40e327b"
+    },
+    "cmnav/runtime/provenance.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/runtime/provenance.py",
+      "sha256": "14a716471bdd852a8c07ee6ffec12d423412ac186571dddbe2b2a9889ce768fc"
+    },
+    "cmnav/runtime/recording.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/runtime/recording.py",
+      "sha256": "099436636fec42588ec1f25e58ddc575e51db75e91a6815a8cf2e86e6ed039d0"
+    },
+    "cmnav/runtime/source_snapshot.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/runtime/source_snapshot.py",
+      "sha256": "8961c2592b4c616bc51d65fb4578496f8b8b664d8a972bb6ea04f6abc272f084"
+    },
+    "cmnav/workflows/__init__.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/__init__.py",
+      "sha256": "6aa150bfc4bf18478413fc2b01a5cf56fc900ff9837cc7cc1ff24fe19dd53b31"
+    },
+    "cmnav/workflows/condition_scheduling.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/condition_scheduling.py",
+      "sha256": "63e618f091099ae356d0791f9c73eaab9e5d134f3f5440885d0cabdc053c7258"
+    },
+    "cmnav/workflows/environment_check.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/environment_check.py",
+      "sha256": "805f112e10f13e189ad3dd3173a57e72959ac76d8a9ce86a0b9975dea5c1f9e6"
+    },
+    "cmnav/workflows/exploration_collection.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/exploration_collection.py",
+      "sha256": "78a4a11f759f08d1888aa4b88d2e1dd933852d8eb0d578789fe24e92708e06a5"
+    },
+    "cmnav/workflows/gcml_evaluation.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/gcml_evaluation.py",
+      "sha256": "7b93cc75f1040bcd5b1b707c5aa892a5a54747d2ccd61ccaf70449228ff7b73f"
+    },
+    "cmnav/workflows/gcml_gate_comparison.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/gcml_gate_comparison.py",
+      "sha256": "6a86653e4a965bd974696bc238b85202e005250c33cfd7f96a4af6b555d063eb"
+    },
+    "cmnav/workflows/gcml_navigation.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/gcml_navigation.py",
+      "sha256": "844e2bde96a2fd5cddb96b734913e0d37d71c19ef119500bbc53fdc0e3a1ce73"
+    },
+    "cmnav/workflows/gcml_readout.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/gcml_readout.py",
+      "sha256": "eb9cd4afbca83867340c7b5c1134f33f515b6b53e763f001aede29c84883e189"
+    },
+    "cmnav/workflows/gcml_subgoals.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/gcml_subgoals.py",
+      "sha256": "bea5f1e415b3d4a3393997eda585aef1641f745401fbc9e50b14e024ca1fdcfb"
+    },
+    "cmnav/workflows/gcml_training.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/gcml_training.py",
+      "sha256": "6fec5b11998dfeb378598866d6ddfacb8be543c629e97a784c7302b6efd4d4ec"
+    },
+    "cmnav/workflows/hierarchy_mechanisms.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/hierarchy_mechanisms.py",
+      "sha256": "f29fdea2b50a97974fbaf3ffa0c2066dc8cee6a482b655ba8ebe8ea30e8c9e3a"
+    },
+    "cmnav/workflows/inverse_geometry.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/inverse_geometry.py",
+      "sha256": "ac1b42893a2bc8180ce90f078e4c824acbf4a934790251f6a3cb125431991ae6"
+    },
+    "cmnav/workflows/landmark_hierarchy.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/landmark_hierarchy.py",
+      "sha256": "13f8d5ea0b928df4e02ef0f15ab6a02db59a42c805a4734a6055530b86f51344"
+    },
+    "cmnav/workflows/nonnegative_inverse.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/nonnegative_inverse.py",
+      "sha256": "38cbec8ab8e989c9132f2b9c0b208f027637e068138584e9cf620f44fa27645e"
+    },
+    "cmnav/workflows/oracle_graph_navigation.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/oracle_graph_navigation.py",
+      "sha256": "22ee0f5a97cd40f147a3ff77b643107cffc76eb2a40a3f05ba22c6b81b984d2a"
+    },
+    "cmnav/workflows/partitioned_cml.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/partitioned_cml.py",
+      "sha256": "cbb8b45abe0962e3f6787644580e2805826998b561b98372eb9a8e12b4cd406e"
+    },
+    "cmnav/workflows/reference_collection.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/reference_collection.py",
+      "sha256": "ea9320cfcb2a6faf149ebdd79f60eb7355fff00876d565f1bc54bb22d07cc0a9"
+    },
+    "cmnav/workflows/spatial_gcml.py": {
+      "path": "/home/eai/Navigation/CMNav/src/cmnav/workflows/spatial_gcml.py",
+      "sha256": "81ed1e87e82301042b6ac926dd0dfc4f3070233fe47f489b3bc35d4982d8f53a"
+    },
+    "pyproject.toml": {
+      "path": "/home/eai/Navigation/CMNav/pyproject.toml",
+      "sha256": "5f50bece0d60dba80595f24f063c00f5fe858306522fdc627df43e953801c2a4"
+    },
+    "licenses/GCML-MIT.txt": {
+      "path": "/home/eai/Navigation/CMNav/licenses/GCML-MIT.txt",
+      "sha256": "322cb77da20e8de79831f6196b82c0478a0562c43a82c494fa51c03498a165b8"
+    },
+    "configs/contracts/failure_gates_legacy.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/failure_gates_legacy.json",
+      "sha256": "4aab7b40bfb210b8a62b30717d781dfa00e1b7b7b574b25991266795520a6357"
+    },
+    "configs/contracts/flow_supported_sampling.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/flow_supported_sampling.json",
+      "sha256": "41c9851d24c8c43f8456953ab8c04e515fb3eab1e5ca27426de793bb011d27e6"
+    },
+    "configs/contracts/full_goal_failure_legacy.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/full_goal_failure_legacy.json",
+      "sha256": "469338ad8ebba09c562d17b92b3c6d9909768e6ca0762b490d38f0f81f6f1c79"
+    },
+    "configs/contracts/gate_error_counterfactual.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/gate_error_counterfactual.json",
+      "sha256": "f917f799ff3351789ce87ef7bb413a4f8f341b8b501c8ee74f18e4b0f0e64afc"
+    },
+    "configs/contracts/gcml_balanced_replay.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/gcml_balanced_replay.json",
+      "sha256": "b063893cdf9440d946d43db224f87c4d44d3eab24111d1fc5ede532e89068381"
+    },
+    "configs/contracts/gcml_readout_legacy_defaults.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/gcml_readout_legacy_defaults.json",
+      "sha256": "d4029d82a5fc6c39f0883c6ff985f2ae96fd695b110dfe6d73987726b9a825fe"
+    },
+    "configs/contracts/gcml_spatial_reference.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/gcml_spatial_reference.json",
+      "sha256": "995a28ca8d315f53b2c0a2e77395183310d935f57e2f70b41673e5253998265b"
+    },
+    "configs/contracts/hierarchy_control_optimization.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/hierarchy_control_optimization.json",
+      "sha256": "75d504063fc7d8ecd6573c029a6723790b4b2612acc13d283a93a1ff3295b31c"
+    },
+    "configs/contracts/hierarchy_fallback_control.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/hierarchy_fallback_control.json",
+      "sha256": "f6ffa2f9457871bb7e1f880ba139cf36db3edd2e4ec0dcaf4a6c8e67abbff70d"
+    },
+    "configs/contracts/hierarchy_mechanisms.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/hierarchy_mechanisms.json",
+      "sha256": "82833317cc43425621996bcd63020a4b034bbe77a5f87f612fdae2da726a7fb5"
+    },
+    "configs/contracts/hierarchy_reuse_smoke.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/hierarchy_reuse_smoke.json",
+      "sha256": "a7acf39c765b7cfe1609a011eb6159060c0cd4eb9b8145aaaa80b42a9ca4cccf"
+    },
+    "configs/contracts/hierarchy_single_candidate.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/hierarchy_single_candidate.json",
+      "sha256": "4e40ca4e492231bf333184801c01b74f5d3e507e4b09f9260913488c6af3ca79"
+    },
+    "configs/contracts/independent_graph_validation.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/independent_graph_validation.json",
+      "sha256": "dc7167c8382e019045bbaac2f143795958d9f920cf06fc6a7df92b7c47923556"
+    },
+    "configs/contracts/independent_hierarchy_validation.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/independent_hierarchy_validation.json",
+      "sha256": "10afd75ebd04cf2b3dc4631fba002b810023653609457b1996bc5b9ae31bee31"
+    },
+    "configs/contracts/inverse_geometry_directed_boundary.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/inverse_geometry_directed_boundary.json",
+      "sha256": "612abee6d3f9b35e13094527a671446dfd2ee1a1365a9297113f88691606a6a9"
+    },
+    "configs/contracts/inverse_geometry_study.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/inverse_geometry_study.json",
+      "sha256": "3fe27fe41b55dc1ed63fa104dbb2421b2520dbec35cbbbe65a42b3562a40c6a8"
+    },
+    "configs/contracts/nonnegative_inverse_certified.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/nonnegative_inverse_certified.json",
+      "sha256": "9d5999f7b75e3e3382f8f35b13dc1bab7f1a0b0c7f6b2053a3ee63f520791026"
+    },
+    "configs/contracts/nonnegative_inverse_probe.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/nonnegative_inverse_probe.json",
+      "sha256": "7e83610bd0ff3160c387643d4573d2af96fa3e50dac5cf8aa74030a04e3bcd1d"
+    },
+    "configs/contracts/observed_inverse_search.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/observed_inverse_search.json",
+      "sha256": "24ffc935a97e22ab9ac2870c1f079537cc5f1832e4d72578936e23df8c580c32"
+    },
+    "configs/contracts/observed_inverse_study.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/observed_inverse_study.json",
+      "sha256": "6c3d90788f57d7b47bf0ecac8170230db2072d7b80d218b3bc9db60dd2a6a2cd"
+    },
+    "configs/contracts/observed_model_census.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/observed_model_census.json",
+      "sha256": "bec386e826b70f400d388a6903d0434b27ebb8bbd251692a8332dc733a97589a"
+    },
+    "configs/contracts/observed_nonnegative_inverse.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/observed_nonnegative_inverse.json",
+      "sha256": "719dbf742380a29b6fc8d05f5984c5d796dbe513919592250e65a43acf1c60aa"
+    },
+    "configs/contracts/observed_search_attribution.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/observed_search_attribution.json",
+      "sha256": "5940a5cc6e2698bd560e513d7218c8deff9f08c8775462daf5ce849a8d6d17ba"
+    },
+    "configs/contracts/partitioned_cml_pilot.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/partitioned_cml_pilot.json",
+      "sha256": "154bfe4cf00bc76a02b664a1c228f9fa3d0062dbe76f4fecc3e11858de58a705"
+    },
+    "configs/contracts/partitioned_cml_smoke.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/partitioned_cml_smoke.json",
+      "sha256": "24ade1b443da7ce9c05d54fc62d1664e800e1feefb64b9cedbc6dc6e1ec127f6"
+    },
+    "configs/contracts/reporting_dimension_legacy.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/reporting_dimension_legacy.json",
+      "sha256": "37e28b3d0d2b7cdc60a9ff3f11f11ac6cc610c34c6a7126456fe826870f87b87"
+    },
+    "configs/contracts/reporting_frozen_cohort.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/reporting_frozen_cohort.json",
+      "sha256": "51dff7fd2b25bd2ab0c7e23c52b427e63e67cd7b8fc5876e7e5a6dbf91be2192"
+    },
+    "configs/contracts/spatial_gcml_example_problem.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/spatial_gcml_example_problem.json",
+      "sha256": "caba2aadfe1ce5bdbe5a8552099f295ca4ebc7cdbd8966aa28e0d7219293800d"
+    },
+    "configs/contracts/trained_inverse_1000.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/trained_inverse_1000.json",
+      "sha256": "ad98c0848c7d34b8a6fb1992a1bedd7ab9cc575c66a90d55d682df1aa9bdf45f"
+    },
+    "configs/contracts/trained_inverse_study.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/trained_inverse_study.json",
+      "sha256": "63c5826a166c834ef3d6f3dbda20c6ae95581e46ec0f9ea60f0473407bd7d516"
+    },
+    "configs/contracts/training_comparison_focus_legacy.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/contracts/training_comparison_focus_legacy.json",
+      "sha256": "089ff9c66a96d7aa9776eb7706357cb9d708894eb6712e9850fa10079592993e"
+    },
+    "configs/experiments/analyze_full_goal.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/analyze_full_goal.yaml",
+      "sha256": "35835c6ee7bdf1ccedeac23e8042dcd88824735c600ee8a445373a76133dfb86"
+    },
+    "configs/experiments/build_landmark_hierarchy.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/build_landmark_hierarchy.yaml",
+      "sha256": "fea2a35c7f289ef4cff735e9a145b2a714e1030c9fbf2beef38beabe521d92a9"
+    },
+    "configs/experiments/calibrate_spatial_gcml.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/calibrate_spatial_gcml.yaml",
+      "sha256": "52d3982359cbe97961b8f373fc9acb30448e73b9034ec0076e433064fb118237"
+    },
+    "configs/experiments/evaluate_landmark_hierarchy.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/evaluate_landmark_hierarchy.yaml",
+      "sha256": "77391d6143be16c42de1b4401af0f2d4375508cd8fd966c855f34bc695909c41"
+    },
+    "configs/experiments/flow_supported_sampling.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/flow_supported_sampling.json",
+      "sha256": "e97b8a30319488dbd416be622c81d28fdacf868cf3ce93bed838ebd83d9be252"
+    },
+    "configs/experiments/gate_error_counterfactual.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/gate_error_counterfactual.json",
+      "sha256": "1aa6a591b4edc2597e83c303d7c1e89d963a7597a0fe54dfc2a3bc13d2f17c4d"
+    },
+    "configs/experiments/gcml_gpu_conditions.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/gcml_gpu_conditions.json",
+      "sha256": "0732e4acaeb5172dc6efeb4a145673c291c6d54e369260a77b75ed79b51b7b34"
+    },
+    "configs/experiments/gcml_historical_contracts.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/gcml_historical_contracts.json",
+      "sha256": "c81084076d4e8dbb6eac07b69519f3b86dfcaec685ccf3cba624b5547944dcda"
+    },
+    "configs/experiments/hierarchy_control_optimization.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/hierarchy_control_optimization.json",
+      "sha256": "c792e389e3d6f4325879e159f7a71902200a7cfa42710dca147b206217a7f2ad"
+    },
+    "configs/experiments/hierarchy_fallback_control.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/hierarchy_fallback_control.json",
+      "sha256": "54da98ae28e5040319490e2a779cdf4d88826bc002c0e42c010ce148c8c0fa6c"
+    },
+    "configs/experiments/hierarchy_mechanisms.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/hierarchy_mechanisms.yaml",
+      "sha256": "cc61d06868ef1b0824fc613c2292dfdddc8f0514c16d7495320c554dd48e3bc6"
+    },
+    "configs/experiments/hierarchy_reuse_smoke.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/hierarchy_reuse_smoke.json",
+      "sha256": "9f384b361ec18caef9df3bf7e589d9dc8da6c2d55a0600e65e3eac49a640a3c4"
+    },
+    "configs/experiments/hierarchy_single_candidate.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/hierarchy_single_candidate.json",
+      "sha256": "8bd8e0b552c5e5824b6c291fc24829c5ab53e64766e3530e01be92b52e722f61"
+    },
+    "configs/experiments/independent_graph_validation.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/independent_graph_validation.json",
+      "sha256": "ee35e714af160b1090a6eac7462f25c3a3231d379d8a0869d0c45e54d4f533c8"
+    },
+    "configs/experiments/independent_hierarchy_validation.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/independent_hierarchy_validation.json",
+      "sha256": "c248d95141efdeaebdfd5ff19b00212d6ea44056cb95f3484f56a6a30251b7b4"
+    },
+    "configs/experiments/inverse_geometry.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/inverse_geometry.yaml",
+      "sha256": "14cc62cc7b75ff58e557d5833e77ec260aac10329decebe82198f6511edf56d9"
+    },
+    "configs/experiments/inverse_geometry_directed_boundary.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/inverse_geometry_directed_boundary.yaml",
+      "sha256": "13dfe5100a2896a9e1995c639a481bb3999826f13bf1b14790a93d54df6a8a4a"
+    },
+    "configs/experiments/landmark_hierarchy_protocol.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/landmark_hierarchy_protocol.json",
+      "sha256": "2a9bed9794781a86a0004d6c257694b9b0edb7cfcc69d246b73e0339289e945c"
+    },
+    "configs/experiments/nonnegative_inverse_certified.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/nonnegative_inverse_certified.json",
+      "sha256": "f3ee4fdea238b539d00c45085e04f770481defe91a7c7ef6417f84d123fac0f1"
+    },
+    "configs/experiments/nonnegative_inverse_probe.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/nonnegative_inverse_probe.json",
+      "sha256": "5769f1c360039bb41fcf5f7b691e64b6e215768f89c60c5226c7cdf8e749bc06"
+    },
+    "configs/experiments/observed_inverse.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/observed_inverse.json",
+      "sha256": "336c9d0ccbdae4f28a11234c5f6ac21c62cfc80cec420d58b0614499a554339b"
+    },
+    "configs/experiments/observed_inverse_search.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/observed_inverse_search.json",
+      "sha256": "5f3e04d44f21982af8cdc500bf504ca8b3d893eff1d36566aa919dc2e3ee2390"
+    },
+    "configs/experiments/observed_model_census.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/observed_model_census.json",
+      "sha256": "66510e885f760a204fa1785c873af29eec54c569a2e164cc89f3f4c0863d38c6"
+    },
+    "configs/experiments/observed_nonnegative_inverse.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/observed_nonnegative_inverse.json",
+      "sha256": "9b9dc9dc2a1b6cf0a57ced4807148878b1c6d9d49a632bd67ca2ce84d0941104"
+    },
+    "configs/experiments/observed_search_attribution.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/observed_search_attribution.json",
+      "sha256": "7e75fd163512d7f5ee273c89474fcc46736e7c6b6369b1acbfd380ac89bded21"
+    },
+    "configs/experiments/partitioned_cml_pilot.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/partitioned_cml_pilot.json",
+      "sha256": "a382c24491dc9f4f60ec0c678179ec6bc7c7b8e80b8f9a43a3d1f4ef71a53692"
+    },
+    "configs/experiments/partitioned_cml_smoke.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/partitioned_cml_smoke.json",
+      "sha256": "0e5b8a7965402c2d8f3ada981e0e46ff67adc174a9f17c49b598c3e6855bd151"
+    },
+    "configs/experiments/plan_spatial_gcml.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/plan_spatial_gcml.yaml",
+      "sha256": "f9595d5f33ff1eb816070d0adeea75a6b2cfd5bb5044e117b2ebc0629709bea8"
+    },
+    "configs/experiments/report_landmark_hierarchy.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/report_landmark_hierarchy.yaml",
+      "sha256": "cd3010fb01f10567b8948308d0d0ba7865b656174ec11dd21443a97fa136477d"
+    },
+    "configs/experiments/train_gcml_3000.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/train_gcml_3000.yaml",
+      "sha256": "aadc5b186103b1fe3f67e719ac3ee5075afe3bb1b638537a0ba53ffb1c0ce4a9"
+    },
+    "configs/experiments/train_gcml_5000.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/train_gcml_5000.yaml",
+      "sha256": "189a8834ea2a5fff4bc05e24824c3b414b639dc6ab75c7bfb5a2482fe8e322ea"
+    },
+    "configs/experiments/train_landmark_hierarchy.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/train_landmark_hierarchy.yaml",
+      "sha256": "e19335be2399489ea034d5c9f799eff5dc2c3db393a87f348e2d59ecb82de51e"
+    },
+    "configs/experiments/trained_inverse.yaml": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/trained_inverse.yaml",
+      "sha256": "5899cf86085ebaae0a67ed2c9257dc7750d0a0d4c9da51d7942f4a59bd70d011"
+    },
+    "configs/experiments/trained_inverse_1000.json": {
+      "path": "/home/eai/Navigation/CMNav/configs/experiments/trained_inverse_1000.json",
+      "sha256": "ef4378a66bf2a0808bc0263c3dc98a25ca3b1847b1639a38930b5e881e584d5b"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": "cmnav.preservation.v1",
+  "context_date": "2026-12-02",
+  "status": "verified",
+  "backup_directory": "/home/eai/Navigation/.research_backups/CMNav/2026-12-02_f844e734",
+  "source_base": "/home/eai",
+  "source_paths": [
+    "Navigation/CMNav",
+    "Discussions/11-19/CMNav"
+  ],
+  "excluded_names": [
+    ".git",
+    ".env",
+    ".env-gpu",
+    ".venv",
+    ".cache",
+    "__pycache__",
+    ".pytest_cache",
+    "*.pyc",
+    "*.egg-info"
+  ],
+  "scope": "All source worktrees, raw datasets, checkpoints, experiment outputs, local documents and portable discussion package; Git history saved separately after checkpoint commits.",
+  "storage_limit": "Local copy on the same physical disk; not an off-machine backup.",
+  "archive_bytes": 30926505914,
+  "archive_seconds": 57.42663811496459,
+  "archive_sha256": "14730740fd0a5bce6c91132d0cee03710288743cd0d3b97240702bb4b40a7718",
+  "source_comparison": "tar --compare succeeded for every archived member",
+  "total_seconds": 131.1771650139708
+}

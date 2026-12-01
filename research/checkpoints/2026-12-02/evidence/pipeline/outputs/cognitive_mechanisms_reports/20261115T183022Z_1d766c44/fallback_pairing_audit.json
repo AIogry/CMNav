@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "paired_condition_blocks": 96,
+  "unchanged_successful_task_records": 3988,
+  "same_parameter_hashes": true,
+  "same_hierarchy_hashes": true,
+  "same_cohorts": true,
+  "same_flat_results": true,
+  "no_new_high_training": true,
+  "input_hashes": {
+    "/home/eai/Navigation/CMNav/outputs/hierarchy_mechanisms/20261115T172510Z_00cf9faa/manifest.json": "95ffeae6b297af4ece01f6819bc67a52048248d66d8b5e695fbf4df7bcf5b35c",
+    "/home/eai/Navigation/CMNav/outputs/hierarchy_mechanisms/20261115T182539Z_c386028e/manifest.json": "ad6484775ccd181786058c2bb48a15cda36ad7adbbeeaef44807df16ac6b6185"
+  }
+}

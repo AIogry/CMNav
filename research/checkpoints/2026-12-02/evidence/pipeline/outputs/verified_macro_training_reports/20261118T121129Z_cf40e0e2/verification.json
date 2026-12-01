@@ -1,0 +1,18 @@
+{
+  "arriving_candidates": 2120,
+  "candidates": 15708,
+  "checkpoint_blocks": 24,
+  "cohorts": {
+    "development": 53,
+    "heldout": 48
+  },
+  "distinct_task_pairs": 101,
+  "false_predicted_arrivals": 0,
+  "gcml_first_candidate_model_steps": 8202,
+  "gcml_step_argmax_checks": 78685,
+  "high_seed_epochs_with_training_histories": 1200,
+  "source_run": "/home/eai/Navigation/CMNav/outputs/verified_macro_training/20261118T120255Z_2fb4f2b7",
+  "status": "passed",
+  "task_records": 7272,
+  "valid_candidates": 14995
+}

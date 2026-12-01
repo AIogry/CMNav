@@ -1,0 +1,31 @@
+{
+  "arriving_candidates": 2161,
+  "candidates": 10472,
+  "false_predicted_arrivals": 0,
+  "gcml_first_candidate_model_steps": 9720,
+  "gcml_step_argmax_checks": 92361,
+  "same_frozen_Q_V_G": true,
+  "status": "passed",
+  "task_records": 2424,
+  "teacher_checkpoints": 4,
+  "teacher_labels_checked": [
+    {
+      "broad_examples": 1691,
+      "broad_pairs": 1691,
+      "holdout_pairs": 424,
+      "matched_examples": 6698,
+      "matched_pairs": 661,
+      "seed": 7
+    },
+    {
+      "broad_examples": 1691,
+      "broad_pairs": 1691,
+      "holdout_pairs": 424,
+      "matched_examples": 6800,
+      "matched_pairs": 675,
+      "seed": 17
+    }
+  ],
+  "valid_candidates": 9618,
+  "weighted_optimal_actions_checked": true
+}

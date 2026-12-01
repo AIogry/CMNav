@@ -1,0 +1,36 @@
+{
+  "arguments": [
+    "--protocol",
+    "configs/contracts/visual_stitching_mp3d.json",
+    "--features",
+    "outputs/two_track_study/20261201T165612Z_10649cde/visual_features",
+    "--source-run",
+    "outputs/two_track_study/20261201T165612Z_10649cde/visual_association",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/visual_prediction_ablation"
+  ],
+  "config": {
+    "operation": "visual-memory",
+    "options": {
+      "features": "outputs/two_track_study/20261201T165612Z_10649cde/visual_features",
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/visual_prediction_ablation",
+      "protocol": "configs/contracts/visual_stitching_mp3d.json",
+      "source-run": "outputs/two_track_study/20261201T165612Z_10649cde/visual_association"
+    },
+    "profile": "prediction-ablation",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/visual_prediction_ablation_config.json",
+  "config_sha256": "a08f1c51e8185d31059813ce52ca7da127ce091e151947351652eb3e86350e20",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T17:48:33.935761+00:00",
+  "implementation": "cmnav.workflows.visual_stitching:prediction_ablation_main",
+  "operation": "visual-memory",
+  "profile": "prediction-ablation",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T17:48:31.232700+00:00",
+  "status": "completed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

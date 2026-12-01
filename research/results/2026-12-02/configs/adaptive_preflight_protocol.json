@@ -1,0 +1,57 @@
+{
+  "schema": "cmnav.adaptive_hierarchy_protocol.v1",
+  "scope": "pilot_two_known_MP3D_graphs_disjoint_query_splits",
+  "device": "cuda:0",
+  "physical_gpu_mapping": "launch_with_CUDA_VISIBLE_DEVICES=1",
+  "algorithm_reference": "configs/gcml_reference.json",
+  "dimension": 64,
+  "wide_dimension": 96,
+  "high_dimension": 32,
+  "warmup_epochs": 1,
+  "epochs": 1,
+  "high_epochs": 1,
+  "visits_per_edge": 1,
+  "inverse_learning_rates": [
+    0.001
+  ],
+  "seeds": [
+    7
+  ],
+  "task_seed": 2026120201,
+  "replay_seed": 2026120202,
+  "partition_seed": 2026120203,
+  "query_counts": {
+    "train": 4,
+    "development": 4,
+    "test": 4
+  },
+  "rounds": 1,
+  "minimum_region_size": 8,
+  "fixed_max_nodes": 64,
+  "complexity_penalty": 0.01,
+  "flow_queries": 1,
+  "flow_iterations": 100,
+  "max_seconds": 900,
+  "graphs": [
+    {
+      "scene_id": "17DRP5sb8fy",
+      "path": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/frozen_inputs/graph.json",
+      "exclude_queries": [
+        "outputs/observed_inverse_geometry/20261115T143644Z_58d1db9c/tasks.json",
+        "configs/contracts/verified_macro_fresh_pairs.json"
+      ]
+    },
+    {
+      "scene_id": "pRbA3pwrgk9",
+      "path": ".worktrees/proto-data/data/research_graph_diagnostics/20261025_v1/pRbA3pwrgk9_104759/graph.json"
+    }
+  ],
+  "controls": {
+    "adaptation": "training query failures and learned Q/V propose connected splits; development CML success minus complexity selects; test unseen until structures selected",
+    "larger_graph": "new privileged graph-learning protocol; contract only certified exact zero-cost identities; retain all actual directed action pairs",
+    "fixed_structure": "retrain last proposed partition from same original initialization even when rejected; label proposal separately from selected structure",
+    "budget": "log model parameters, all trial training and calibration; epochs are not claimed to match update counts across regional replay segmentation",
+    "flow": "separate calibrated explicit forward flow diagnostic with observed current actions; not native GCML result",
+    "execution": "observed state graph execution; no new Habitat episode or visual navigation claim"
+  }
+}

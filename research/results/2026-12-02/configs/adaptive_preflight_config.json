@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "operation": "hierarchy",
+  "profile": "adaptive-regions",
+  "working_directory": "/home/eai/Navigation/CMNav",
+  "options": {
+    "protocol": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_preflight_protocol.json",
+    "output": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_preflight"
+  }
+}

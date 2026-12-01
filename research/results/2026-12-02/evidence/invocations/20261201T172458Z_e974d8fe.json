@@ -1,0 +1,33 @@
+{
+  "arguments": [
+    "--protocol",
+    "configs/contracts/visual_stitching_mp3d.json",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/visual_association",
+    "--features",
+    "outputs/two_track_study/20261201T165612Z_10649cde/visual_features"
+  ],
+  "config": {
+    "operation": "visual-memory",
+    "options": {
+      "features": "outputs/two_track_study/20261201T165612Z_10649cde/visual_features",
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/visual_association",
+      "protocol": "configs/contracts/visual_stitching_mp3d.json"
+    },
+    "profile": "association",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/visual_association_config.json",
+  "config_sha256": "e14d2249dc7a06c05ebd4887161b539fbc8dce4cd25b65c3c54a93f3eaba1824",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T17:25:01.517840+00:00",
+  "implementation": "cmnav.workflows.visual_stitching:main",
+  "operation": "visual-memory",
+  "profile": "association",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T17:24:58.351803+00:00",
+  "status": "completed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

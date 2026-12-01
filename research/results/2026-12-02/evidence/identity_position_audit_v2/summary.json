@@ -1,0 +1,70 @@
+{
+  "exact_pose_quotient": {
+    "exact_position": {
+      "distant_start_successes": 154222,
+      "successes": 170092
+    },
+    "position_radius_0p2": {
+      "distant_start_successes": 154251,
+      "successes": 170162
+    }
+  },
+  "not_PointNav_success": "No geodesic radius check, STOP action or simulator execution; Euclidean tolerance is an audit proxy",
+  "rows": [
+    {
+      "all_eligible": 171550,
+      "exact_position": {
+        "distant_start_successes": 151786,
+        "successes": 167485
+      },
+      "fraction": 0.25,
+      "initial_distance_over_1m": 155430,
+      "position_radius_0p2": {
+        "distant_start_successes": 151821,
+        "successes": 167617
+      }
+    },
+    {
+      "all_eligible": 171550,
+      "exact_position": {
+        "distant_start_successes": 152602,
+        "successes": 168312
+      },
+      "fraction": 0.5,
+      "initial_distance_over_1m": 155430,
+      "position_radius_0p2": {
+        "distant_start_successes": 153069,
+        "successes": 168834
+      }
+    },
+    {
+      "all_eligible": 171550,
+      "exact_position": {
+        "distant_start_successes": 155430,
+        "successes": 171550
+      },
+      "fraction": 0.0,
+      "initial_distance_over_1m": 155430,
+      "position_radius_0p2": {
+        "distant_start_successes": 155430,
+        "successes": 171550
+      }
+    },
+    {
+      "all_eligible": 171550,
+      "exact_position": {
+        "distant_start_successes": 152683,
+        "successes": 168510
+      },
+      "fraction": 1.0,
+      "initial_distance_over_1m": 155430,
+      "position_radius_0p2": {
+        "distant_start_successes": 153210,
+        "successes": 169090
+      }
+    }
+  ],
+  "schema": "cmnav.identity_position_goal_audit.v1",
+  "scope": "same_ideal_policy;change_absorbing_goal_set_for_audit_only;orientation_free_XYZ_arrival",
+  "status": "completed"
+}

@@ -1,0 +1,59 @@
+{
+  "algorithm_reference": "configs/gcml_reference.json",
+  "complexity_penalty": 0.01,
+  "controls": {
+    "adaptation": "training query failures and learned Q/V propose connected splits; development CML success minus complexity selects; test unseen until structures selected",
+    "budget": "log model parameters, all trial training and calibration; epochs are not claimed to match update counts across regional replay segmentation",
+    "execution": "observed state graph execution; no new Habitat episode or visual navigation claim",
+    "fixed_structure": "retrain last proposed partition from same original initialization even when rejected; label proposal separately from selected structure",
+    "flow": "separate calibrated explicit forward flow diagnostic with observed current actions; not native GCML result",
+    "larger_graph": "new privileged graph-learning protocol; contract only certified exact zero-cost identities; retain all actual directed action pairs"
+  },
+  "device": "cuda:0",
+  "dimension": 1000,
+  "epochs": 20,
+  "fixed_max_nodes": 64,
+  "flow_iterations": 4000,
+  "flow_queries": 12,
+  "graphs": [
+    {
+      "exclude_queries": [
+        "outputs/observed_inverse_geometry/20261115T143644Z_58d1db9c/tasks.json",
+        "configs/contracts/verified_macro_fresh_pairs.json"
+      ],
+      "path": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/frozen_inputs/graph.json",
+      "scene_id": "17DRP5sb8fy"
+    },
+    {
+      "path": ".worktrees/proto-data/data/research_graph_diagnostics/20261025_v1/pRbA3pwrgk9_104759/graph.json",
+      "scene_id": "pRbA3pwrgk9"
+    }
+  ],
+  "high_dimension": 256,
+  "high_epochs": 20,
+  "inverse_learning_rates": [
+    0.001,
+    0.0003
+  ],
+  "max_seconds": 10800,
+  "minimum_region_size": 8,
+  "partition_seed": 2026120203,
+  "physical_gpu_mapping": "launch_with_CUDA_VISIBLE_DEVICES=1",
+  "query_counts": {
+    "development": 24,
+    "test": 48,
+    "train": 24
+  },
+  "replay_seed": 2026120202,
+  "rounds": 2,
+  "schema": "cmnav.adaptive_hierarchy_protocol.v1",
+  "scope": "pilot_two_known_MP3D_graphs_disjoint_query_splits",
+  "seeds": [
+    7,
+    17
+  ],
+  "task_seed": 2026120201,
+  "visits_per_edge": 4,
+  "warmup_epochs": 20,
+  "wide_dimension": 2000
+}

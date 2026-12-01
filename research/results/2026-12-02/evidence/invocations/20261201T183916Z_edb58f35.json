@@ -1,0 +1,36 @@
+{
+  "arguments": [
+    "--protocol",
+    "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation_protocol.json",
+    "--source-run",
+    "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main",
+    "--previous-feedback",
+    "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation"
+  ],
+  "config": {
+    "operation": "hierarchy",
+    "options": {
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation",
+      "previous-feedback": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback",
+      "protocol": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation_protocol.json",
+      "source-run": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main"
+    },
+    "profile": "training-continuation",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/training_continuation_config.json",
+  "config_sha256": "a6797c3f59eca34fb3c250930cc2a2076840d465abb4dc14ff6d19b48496182b",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T19:16:48.801382+00:00",
+  "implementation": "cmnav.workflows.adaptive_hierarchy:continuation_main",
+  "operation": "hierarchy",
+  "profile": "training-continuation",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T18:39:16.361963+00:00",
+  "status": "completed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

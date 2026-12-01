@@ -1,0 +1,65 @@
+graph,seed,method,condition,successes,tasks,parameters
+0,7,Topology only,raw,11,48,1810464
+0,7,Topology only,calibrated,40,48,1810464
+0,7,Static representation,raw,14,48,1806184
+0,7,Static representation,calibrated,44,48,1806184
+0,7,Adaptive proposal,raw,10,48,1823152
+0,7,Adaptive proposal,calibrated,41,48,1823152
+0,7,Learned partition / scratch,raw,10,48,1823152
+0,7,Learned partition / scratch,calibrated,41,48,1823152
+0,7,Fixed BFS,raw,20,48,1803864
+0,7,Fixed BFS,calibrated,47,48,1803864
+0,7,Fixed spectral,raw,16,48,1807528
+0,7,Fixed spectral,calibrated,38,48,1807528
+0,7,Flat 1000,raw,13,48,1816000
+0,7,Flat 1000,calibrated,40,48,1816000
+0,7,Flat 2000,raw,11,48,3632000
+0,7,Flat 2000,calibrated,40,48,3632000
+0,17,Topology only,raw,14,48,1810464
+0,17,Topology only,calibrated,40,48,1810464
+0,17,Static representation,raw,16,48,1806184
+0,17,Static representation,calibrated,44,48,1806184
+0,17,Adaptive proposal,raw,15,48,1812000
+0,17,Adaptive proposal,calibrated,38,48,1812000
+0,17,Learned partition / scratch,raw,16,48,1812000
+0,17,Learned partition / scratch,calibrated,38,48,1812000
+0,17,Fixed BFS,raw,15,48,1803864
+0,17,Fixed BFS,calibrated,47,48,1803864
+0,17,Fixed spectral,raw,17,48,1807528
+0,17,Fixed spectral,calibrated,38,48,1807528
+0,17,Flat 1000,raw,16,48,1816000
+0,17,Flat 1000,calibrated,40,48,1816000
+0,17,Flat 2000,raw,12,48,3632000
+0,17,Flat 2000,calibrated,40,48,3632000
+1,7,Topology only,raw,34,48,3839280
+1,7,Topology only,calibrated,48,48,3839280
+1,7,Static representation,raw,34,48,3839280
+1,7,Static representation,calibrated,48,48,3839280
+1,7,Adaptive proposal,raw,32,48,3839280
+1,7,Adaptive proposal,calibrated,48,48,3839280
+1,7,Learned partition / scratch,raw,33,48,3839280
+1,7,Learned partition / scratch,calibrated,48,48,3839280
+1,7,Fixed BFS,raw,37,48,3824048
+1,7,Fixed BFS,calibrated,48,48,3824048
+1,7,Fixed spectral,raw,32,48,3818336
+1,7,Fixed spectral,calibrated,48,48,3818336
+1,7,Flat 1000,raw,32,48,3841000
+1,7,Flat 1000,calibrated,48,48,3841000
+1,7,Flat 2000,raw,31,48,7682000
+1,7,Flat 2000,calibrated,48,48,7682000
+1,17,Topology only,raw,30,48,3839280
+1,17,Topology only,calibrated,48,48,3839280
+1,17,Static representation,raw,30,48,3839280
+1,17,Static representation,calibrated,48,48,3839280
+1,17,Adaptive proposal,raw,31,48,3839280
+1,17,Adaptive proposal,calibrated,48,48,3839280
+1,17,Learned partition / scratch,raw,30,48,3839280
+1,17,Learned partition / scratch,calibrated,48,48,3839280
+1,17,Fixed BFS,raw,31,48,3824048
+1,17,Fixed BFS,calibrated,48,48,3824048
+1,17,Fixed spectral,raw,39,48,3818336
+1,17,Fixed spectral,calibrated,48,48,3818336
+1,17,Flat 1000,raw,29,48,3841000
+1,17,Flat 1000,calibrated,48,48,3841000
+1,17,Flat 2000,raw,36,48,7682000
+1,17,Flat 2000,calibrated,48,48,7682000

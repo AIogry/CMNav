@@ -1,0 +1,30 @@
+[
+  {
+    "forward_mse": 0.29489320516586304,
+    "inverse_action_accuracy": 0.47604167461395264,
+    "role": "train",
+    "session": "pRb_train_104759",
+    "zero_increment_mse": 0.9062967896461487
+  },
+  {
+    "forward_mse": 0.7522108554840088,
+    "inverse_action_accuracy": 0.40833333134651184,
+    "role": "development",
+    "session": "pRb_development_104761",
+    "zero_increment_mse": 0.7288844585418701
+  },
+  {
+    "forward_mse": 0.6795395612716675,
+    "inverse_action_accuracy": 0.4260416626930237,
+    "role": "heldout_session",
+    "session": "pRb_heldout_session_104773",
+    "zero_increment_mse": 0.7465508580207825
+  },
+  {
+    "forward_mse": 1.2537837028503418,
+    "inverse_action_accuracy": 0.3541666567325592,
+    "role": "transfer_scene",
+    "session": "D7_transfer_scene_104759",
+    "zero_increment_mse": 0.6315909028053284
+  }
+]

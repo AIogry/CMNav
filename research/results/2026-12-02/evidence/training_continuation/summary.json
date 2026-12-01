@@ -1,0 +1,2880 @@
+{
+  "blocks": [
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 26789648,
+      "elapsed_seconds": 0.031800277007278055,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1803864,
+      "sha256": "a9b989cd6179eba3272061242369953a495fe34938107775a7666cfeb7f6ff68",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 11,
+        "local_state_cycle": 13
+      },
+      "successes": 11,
+      "tasks": 24,
+      "total_graph_steps": 303
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 42848688,
+      "elapsed_seconds": 0.044482861121650785,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1803864,
+      "sha256": "04d826767d6433c509e9fc13e864c42a35e8d11b24bd013e8e24d66d5efdb460",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 13,
+        "high_state_cycle": 5,
+        "local_state_cycle": 6
+      },
+      "successes": 13,
+      "tasks": 24,
+      "total_graph_steps": 477
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 41223880,
+      "elapsed_seconds": 0.04333742684684694,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1803864,
+      "sha256": "fa1c8507faa2055292b36b0a4049c536ed31a2abf7d01817217f273842c0e92f",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 14,
+        "high_state_cycle": 1,
+        "local_state_cycle": 9
+      },
+      "successes": 14,
+      "tasks": 24,
+      "total_graph_steps": 464
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 69576336,
+      "elapsed_seconds": 0.07587278709979728,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1803864,
+      "sha256": "c3d53111b634630097006add20f0f5a24e9727fd79c0223ab904d5b940ab87f3",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 28,
+        "high_state_cycle": 4,
+        "local_state_cycle": 16
+      },
+      "successes": 28,
+      "tasks": 48,
+      "total_graph_steps": 773
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 99142032,
+      "elapsed_seconds": 0.0981866528163664,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 1803864,
+      "sha256": "c220ee5f9ec283a13b1ec10d94fb93fe6d83667f135ef97a8cfccc55e205aa20",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 46,
+        "high_state_cycle": 1,
+        "local_state_cycle": 1
+      },
+      "successes": 46,
+      "tasks": 48,
+      "total_graph_steps": 1084
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 60965000,
+      "elapsed_seconds": 0.06144103972474113,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 1803864,
+      "sha256": "ab4c9c65665832aa4dcb097c730a6a42f68cd8c8591d8b5e8261886e173dfcbc",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 35,
+        "local_state_cycle": 13
+      },
+      "successes": 35,
+      "tasks": 48,
+      "total_graph_steps": 738
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 26160376,
+      "elapsed_seconds": 0.08942486607702449,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/balanced_bfs/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 1803864,
+      "sha256": "c2d55761b8d24f4610f3995c09a9bcc03086960baf72a2989276ca62e1fa5b1f",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 21,
+        "local_state_cycle": 1,
+        "no_high_plan": 26
+      },
+      "successes": 21,
+      "tasks": 48,
+      "total_graph_steps": 255
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 11860904,
+      "elapsed_seconds": 0.01900185499107465,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1807528,
+      "sha256": "368faf19e4b0aa4ce52bfd2aa4bd6b58ef556dc71e4d239e7686e7d4b7f3a34b",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 7,
+        "high_state_cycle": 3,
+        "local_state_cycle": 14
+      },
+      "successes": 7,
+      "tasks": 24,
+      "total_graph_steps": 182
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 19770240,
+      "elapsed_seconds": 0.02686318603809923,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1807528,
+      "sha256": "c76ce1bfd0df561ea4704eb48c624ffdc2b56c54db3214c09fce5436ae37316d",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 12,
+        "local_state_cycle": 12
+      },
+      "successes": 12,
+      "tasks": 24,
+      "total_graph_steps": 280
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 19770240,
+      "elapsed_seconds": 0.02670096600195393,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1807528,
+      "sha256": "dd60dcf746700c631e4e7346b0d965a731e12d5bed654ce06dc6d52107c4fea4",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 12,
+        "local_state_cycle": 12
+      },
+      "successes": 12,
+      "tasks": 24,
+      "total_graph_steps": 280
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 43150608,
+      "elapsed_seconds": 0.055991258821450174,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1807528,
+      "sha256": "224622f42246509e8be9ee0efac73cf4c0f73dcb6e16d4d910d00636ab9676ea",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 24,
+        "local_state_cycle": 24
+      },
+      "successes": 24,
+      "tasks": 48,
+      "total_graph_steps": 593
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 61285536,
+      "elapsed_seconds": 0.1079892908455804,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 1807528,
+      "sha256": "0294fdc8cb38aa03115a5456d964299f9e6a2a1d86551230792409bb952e30f9",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 40,
+        "local_state_cycle": 8
+      },
+      "successes": 40,
+      "tasks": 48,
+      "total_graph_steps": 823
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 40035000,
+      "elapsed_seconds": 0.04818950005574152,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 1807528,
+      "sha256": "3b08d4bab9c60b953bef8a1e8345888c974d0f1e1996ca2c766ca650fc0b6ee7",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 24,
+        "local_state_cycle": 24
+      },
+      "successes": 24,
+      "tasks": 48,
+      "total_graph_steps": 571
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 21214384,
+      "elapsed_seconds": 0.05940432380884886,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/spectral_connected/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 1807528,
+      "sha256": "98921f7adc943ddd2d003038bc4876f6df425e7119de9fc9d9d204ba9adcced4",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 20,
+        "local_state_cycle": 7,
+        "no_high_plan": 21
+      },
+      "successes": 20,
+      "tasks": 48,
+      "total_graph_steps": 273
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 26003936,
+      "elapsed_seconds": 0.014619312132708728,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1823152,
+      "sha256": "89527cf69cd2e3453af8628ab060f1d2ac6909ce1462985fab80524432e0da42",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 9,
+        "local_state_cycle": 12
+      },
+      "successes": 9,
+      "tasks": 24,
+      "total_graph_steps": 155
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 44434568,
+      "elapsed_seconds": 0.023685575113631785,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1823152,
+      "sha256": "902583686c16b427af9a863370da7bcf134436ea7cb19c2dd4d4ed593d9549b1",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 14,
+        "high_state_cycle": 1,
+        "local_state_cycle": 6
+      },
+      "successes": 14,
+      "tasks": 24,
+      "total_graph_steps": 268
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 50550568,
+      "elapsed_seconds": 0.026535631041042507,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1823152,
+      "sha256": "e7f6ade1a343acf76d0c0d0115e4a92fdc5a149822b94472c0405d6edae6ede0",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 14,
+        "high_state_cycle": 1,
+        "local_state_cycle": 6
+      },
+      "successes": 14,
+      "tasks": 24,
+      "total_graph_steps": 306
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 94585768,
+      "elapsed_seconds": 0.054773754032794386,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1823152,
+      "sha256": "13dac9dcb724c5c93559d4635d92e85b421cac8c2630a2ae017ed697cdf0354f",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 29,
+        "high_state_cycle": 1,
+        "local_state_cycle": 15
+      },
+      "successes": 29,
+      "tasks": 48,
+      "total_graph_steps": 609
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 129842272,
+      "elapsed_seconds": 0.07296095794299617,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 1823152,
+      "sha256": "dbdceb6f20bef693bc00b6017825eafe7365eab8ec0cfa02b9259de82f163238",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 39,
+        "local_state_cycle": 8
+      },
+      "successes": 39,
+      "tasks": 48,
+      "total_graph_steps": 843
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 95929000,
+      "elapsed_seconds": 0.051189446880016476,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 1823152,
+      "sha256": "c97cdfa966c389940a258fd8c811b7eb390c49ed52c932d0b7cded5d3d8d1f0e",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 30,
+        "local_state_cycle": 15
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 622
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 68498448,
+      "elapsed_seconds": 0.053725259844213724,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/learned_partition_from_initial/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 1823152,
+      "sha256": "e3674598b490a1570571ac59fb48355e8cb163aefbaca3ee163b22c59946a003",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 23,
+        "local_state_cycle": 11,
+        "no_high_plan": 13
+      },
+      "successes": 23,
+      "tasks": 48,
+      "total_graph_steps": 411
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 28561784,
+      "elapsed_seconds": 0.01600099401548505,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1823152,
+      "sha256": "34247a07346dd50be50984fb4f611ff1c90546c17562888296a90887dd3f4513",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 9,
+        "local_state_cycle": 12
+      },
+      "successes": 9,
+      "tasks": 24,
+      "total_graph_steps": 172
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 45165568,
+      "elapsed_seconds": 0.023974324110895395,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1823152,
+      "sha256": "f1f9749f4089099ca44cf32dbb2d1c6ac216939a517aedc816eae2d45b980dd1",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 14,
+        "high_state_cycle": 1,
+        "local_state_cycle": 6
+      },
+      "successes": 14,
+      "tasks": 24,
+      "total_graph_steps": 273
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 50354568,
+      "elapsed_seconds": 0.02734377811430022,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1823152,
+      "sha256": "e3a108b9df262f84051b1e8ef54d55950878706a740b9ea3a73f397b77a893b2",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 14,
+        "high_state_cycle": 1,
+        "local_state_cycle": 6
+      },
+      "successes": 14,
+      "tasks": 24,
+      "total_graph_steps": 305
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 90065768,
+      "elapsed_seconds": 0.05235683679347858,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1823152,
+      "sha256": "308649b578bbb19caa7655e5edb05ddee6c4ab37478afd954aaa2b642bb516e7",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 26,
+        "high_state_cycle": 1,
+        "local_state_cycle": 18
+      },
+      "successes": 26,
+      "tasks": 48,
+      "total_graph_steps": 583
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 129842272,
+      "elapsed_seconds": 0.07314893911825493,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 1823152,
+      "sha256": "9e5728937c1eee10d9c74ae2914638828fcdb11e64ff07dbbe528c443d1d97c2",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 39,
+        "local_state_cycle": 8
+      },
+      "successes": 39,
+      "tasks": 48,
+      "total_graph_steps": 843
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 91409000,
+      "elapsed_seconds": 0.050063022878021,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 1823152,
+      "sha256": "22defc3205c4258922ebb08db41fae5dafc183a68800946eeb2167feae7883e4",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 27,
+        "local_state_cycle": 18
+      },
+      "successes": 27,
+      "tasks": 48,
+      "total_graph_steps": 596
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 66722448,
+      "elapsed_seconds": 0.05322064063511789,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/adaptive_proposal/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 1823152,
+      "sha256": "0dbb00c6112ea4a5c9190ea56d6e04ac5e380eb966409ae17a56c2b6b6ac16b9",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 21,
+        "local_state_cycle": 13,
+        "no_high_plan": 13
+      },
+      "successes": 21,
+      "tasks": 48,
+      "total_graph_steps": 399
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 61380000,
+      "elapsed_seconds": 0.012152859824709594,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1816000,
+      "sha256": "7388afbd9e36234e872facbb95bea813b19cfa9ab0bad95acc544e1dacdee3f8",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 5,
+        "goal_reached": 6,
+        "local_state_cycle": 13
+      },
+      "successes": 6,
+      "tasks": 24,
+      "total_graph_steps": 124
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 61380000,
+      "elapsed_seconds": 0.012017130968160927,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1816000,
+      "sha256": "968c2622e40c8969dff05fe9424e1796d7aa16937aabe36427dbb079ba0f0841",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 8,
+        "local_state_cycle": 13
+      },
+      "successes": 8,
+      "tasks": 24,
+      "total_graph_steps": 124
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 78210000,
+      "elapsed_seconds": 0.014507144805975258,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1816000,
+      "sha256": "9c9c14db82d5257a9678578572ba8b6379c20bd3c4e3f0185b58b4e2a190ae4e",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 11,
+        "local_state_cycle": 12
+      },
+      "successes": 11,
+      "tasks": 24,
+      "total_graph_steps": 158
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 173745000,
+      "elapsed_seconds": 0.030182852293364704,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1816000,
+      "sha256": "c8f6bf81f9cccc7e7e22f077873c5cdb2f2e38fbed03cd6a85ed8c6630ecc713",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 20,
+        "local_state_cycle": 26
+      },
+      "successes": 20,
+      "tasks": 48,
+      "total_graph_steps": 351
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 384615000,
+      "elapsed_seconds": 0.0629241120768711,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 1816000,
+      "sha256": "d7d4ae537654e0e6d0052f4c3897426e95e3ebb82a42fe190f537aab07fe019e",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 37,
+        "local_state_cycle": 11
+      },
+      "successes": 37,
+      "tasks": 48,
+      "total_graph_steps": 777
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d2000/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 112860000,
+      "elapsed_seconds": 0.010924151923973113,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d2000/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3632000,
+      "sha256": "c598040f9b0d9b0efc2cf64d6c8b6eb8f56913a976b6ca7cf916000ba15ed758",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 9,
+        "local_state_cycle": 13
+      },
+      "successes": 9,
+      "tasks": 24,
+      "total_graph_steps": 114
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d2000/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 133650000,
+      "elapsed_seconds": 0.01243124104803428,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d2000/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3632000,
+      "sha256": "487409c8cc41d03bf3622062c6d1e546adb27a23cfb0c1d68afe4bc87ac6374b",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 10,
+        "local_state_cycle": 13
+      },
+      "successes": 10,
+      "tasks": 24,
+      "total_graph_steps": 135
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d2000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 236610000,
+      "elapsed_seconds": 0.02029803697951138,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d2000/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3632000,
+      "sha256": "9694ce85afe293fef19df7ddebabaff0a905372a967d38e7bfc30a6936809ddc",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 11,
+        "local_state_cycle": 11
+      },
+      "successes": 11,
+      "tasks": 24,
+      "total_graph_steps": 239
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d2000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 466290000,
+      "elapsed_seconds": 0.03861398505978286,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d2000/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3632000,
+      "sha256": "f8b2fd6ded1d27e140cdcdd9274ef0e79241d2793a1ba1ae818a433353f65aa2",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 25,
+        "local_state_cycle": 21
+      },
+      "successes": 25,
+      "tasks": 48,
+      "total_graph_steps": 471
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d2000/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 769230000,
+      "elapsed_seconds": 0.06243155774427578,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d2000/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3632000,
+      "sha256": "851e6c9de9e37546df11bc616964e214725c90305c811716e3c2367e39924932",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 37,
+        "local_state_cycle": 11
+      },
+      "successes": 37,
+      "tasks": 48,
+      "total_graph_steps": 777
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 18444128,
+      "elapsed_seconds": 0.023328752897214144,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1803864,
+      "sha256": "064d87fab81dcd32ed248c48ccbd0bb5175fe6259be3b2fae8a2e294bf26aa40",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 10,
+        "high_state_cycle": 6,
+        "local_state_cycle": 6
+      },
+      "successes": 10,
+      "tasks": 24,
+      "total_graph_steps": 219
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 41673832,
+      "elapsed_seconds": 0.04334089293843135,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1803864,
+      "sha256": "46afcc3fc67717404f5609ce20a612028fe932bb872b7b1d245699f1bd59f799",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 13,
+        "high_state_cycle": 3,
+        "local_state_cycle": 8
+      },
+      "successes": 13,
+      "tasks": 24,
+      "total_graph_steps": 459
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 41650928,
+      "elapsed_seconds": 0.04321778588928282,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1803864,
+      "sha256": "2ec4bf4ffe9e76aeb9d9ce1cd6f3a8a44640f97c249f1b66041b48b6c324bf8d",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 13,
+        "high_state_cycle": 3,
+        "local_state_cycle": 8
+      },
+      "successes": 13,
+      "tasks": 24,
+      "total_graph_steps": 457
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 73419472,
+      "elapsed_seconds": 0.07730341999558732,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1803864,
+      "sha256": "9976af20d7b8cf419eb183c8bdec3f606b134a0088fcc89e98e398b5493716ef",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 25,
+        "high_state_cycle": 2,
+        "local_state_cycle": 21
+      },
+      "successes": 25,
+      "tasks": 48,
+      "total_graph_steps": 816
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 99142032,
+      "elapsed_seconds": 0.09875356819247827,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 1803864,
+      "sha256": "28f26238206f938d508bf482091c1103fdfe8c37be7242a61c1a18eba25c1a0e",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 46,
+        "high_state_cycle": 1,
+        "local_state_cycle": 1
+      },
+      "successes": 46,
+      "tasks": 48,
+      "total_graph_steps": 1084
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 59329000,
+      "elapsed_seconds": 0.05922281078528613,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 1803864,
+      "sha256": "80d5b85886f83652de47787042d4e974d8458ac71988a552445f52d7dd01bb34",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 32,
+        "local_state_cycle": 16
+      },
+      "successes": 32,
+      "tasks": 48,
+      "total_graph_steps": 721
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 24883800,
+      "elapsed_seconds": 0.05931491398951039,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/balanced_bfs/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 1803864,
+      "sha256": "d8dc8a7ad843389b237d63748e3f55bb888b662769dccb4a34820e761c841e67",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 17,
+        "local_state_cycle": 3,
+        "no_high_plan": 28
+      },
+      "successes": 17,
+      "tasks": 48,
+      "total_graph_steps": 235
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 13686880,
+      "elapsed_seconds": 0.020935017033480108,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1807528,
+      "sha256": "34e97e575264b2407424c06da099bb84a0ee4f678332332ecbbefed751fc0a9b",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 9,
+        "high_state_cycle": 5,
+        "local_state_cycle": 10
+      },
+      "successes": 9,
+      "tasks": 24,
+      "total_graph_steps": 211
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 21505856,
+      "elapsed_seconds": 0.028479953936766833,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1807528,
+      "sha256": "5cf7e12d7b344950be2a04f6e0feb4874b8d2ddf04ce8fa4ce381c0674903bed",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 12,
+        "high_state_cycle": 3,
+        "local_state_cycle": 9
+      },
+      "successes": 12,
+      "tasks": 24,
+      "total_graph_steps": 298
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 20318240,
+      "elapsed_seconds": 0.027407447050791234,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1807528,
+      "sha256": "753130ec4ea4e3e0a22be57c2c83dc5477988ddee2cd5ee1943d73b7177201f6",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 12,
+        "local_state_cycle": 12
+      },
+      "successes": 12,
+      "tasks": 24,
+      "total_graph_steps": 286
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 45394480,
+      "elapsed_seconds": 0.05790365510620177,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1807528,
+      "sha256": "37440a388d2f992a2ec97dff07cc5ffec7ab6a53c61d44953b339e05a6c36222",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 26,
+        "high_state_cycle": 1,
+        "local_state_cycle": 21
+      },
+      "successes": 26,
+      "tasks": 48,
+      "total_graph_steps": 614
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 61285536,
+      "elapsed_seconds": 0.07497178297489882,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 1807528,
+      "sha256": "a7baa388d3f628b20a2b10494962abf34219703da375fcba510fcf33c56920b5",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 40,
+        "local_state_cycle": 8
+      },
+      "successes": 40,
+      "tasks": 48,
+      "total_graph_steps": 823
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 42626000,
+      "elapsed_seconds": 0.050417585123796016,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 1807528,
+      "sha256": "29f5bb159dd63323373a7f239785d047f5ea2be408b11b19667507b226330814",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 27,
+        "local_state_cycle": 21
+      },
+      "successes": 27,
+      "tasks": 48,
+      "total_graph_steps": 605
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 23044032,
+      "elapsed_seconds": 0.06570910313166678,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/spectral_connected/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 1807528,
+      "sha256": "6d144e7f7828da9fa7d56bd70c8448e32442a266f7878c03362c995c016ad676",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 21,
+        "local_state_cycle": 6,
+        "no_high_plan": 21
+      },
+      "successes": 21,
+      "tasks": 48,
+      "total_graph_steps": 286
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 23885888,
+      "elapsed_seconds": 0.01263698493130505,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1812000,
+      "sha256": "96c5bd5fffbafbadd7d1e483653c766819a720202b4080bd45f06fb668cfcc37",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 7,
+        "high_state_cycle": 1,
+        "local_state_cycle": 13
+      },
+      "successes": 7,
+      "tasks": 24,
+      "total_graph_steps": 131
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 34157832,
+      "elapsed_seconds": 0.01660742232343182,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1812000,
+      "sha256": "5e1d468b686ac768ca1fc8f4490e29852e0cd569b7517b5ae99ff118ac2c6275",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 11,
+        "local_state_cycle": 11
+      },
+      "successes": 11,
+      "tasks": 24,
+      "total_graph_steps": 181
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 48241832,
+      "elapsed_seconds": 0.02229111996712163,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1812000,
+      "sha256": "d55b666c8ba4c961cdf56d342c5807f1ac0f3ecddd4edc7507fbd4138d239b48",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 5,
+        "goal_reached": 12,
+        "local_state_cycle": 7
+      },
+      "successes": 12,
+      "tasks": 24,
+      "total_graph_steps": 255
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 89756024,
+      "elapsed_seconds": 0.04541480838088319,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1812000,
+      "sha256": "a1f2ae1630544f732f04a5f89e37ff579affc744daf0bfb26faf5cbca4050b9a",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 23,
+        "local_state_cycle": 16
+      },
+      "successes": 23,
+      "tasks": 48,
+      "total_graph_steps": 525
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 129233184,
+      "elapsed_seconds": 0.0710024930885993,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 1812000,
+      "sha256": "abd12f627cebc2c2f1030c3f53638056e3d04c1ae8a4ad445a4af758081d928f",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 40,
+        "local_state_cycle": 6
+      },
+      "successes": 40,
+      "tasks": 48,
+      "total_graph_steps": 824
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 91783000,
+      "elapsed_seconds": 0.045638117531780154,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 1812000,
+      "sha256": "3f581a76c3fc845db958c56f3c44ee81b1c5ca86a86e3d02edcf4b5894ecd06c",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 11,
+        "goal_reached": 23,
+        "local_state_cycle": 14
+      },
+      "successes": 23,
+      "tasks": 48,
+      "total_graph_steps": 543
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 84940936,
+      "elapsed_seconds": 0.05035618779947981,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/learned_partition_from_initial/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 1812000,
+      "sha256": "5e841a6cc32d833bd10296203a4d45dcacd4841e0b36f70680ea53ee94d25719",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 23,
+        "local_state_cycle": 11,
+        "no_high_plan": 5
+      },
+      "successes": 23,
+      "tasks": 48,
+      "total_graph_steps": 475
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 26846888,
+      "elapsed_seconds": 0.01409265591064468,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1812000,
+      "sha256": "2583b176ae225290909e5444dd48c2c4f3bc56dc80bbe0bb50206789302e7854",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 4,
+        "goal_reached": 7,
+        "high_state_cycle": 1,
+        "local_state_cycle": 12
+      },
+      "successes": 7,
+      "tasks": 24,
+      "total_graph_steps": 148
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 37040832,
+      "elapsed_seconds": 0.01808441086905077,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1812000,
+      "sha256": "7c1c297811e3b7b060fffa580fe9db9f55185e758ab883f3e00767990f3ec676",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 11,
+        "local_state_cycle": 11
+      },
+      "successes": 11,
+      "tasks": 24,
+      "total_graph_steps": 201
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 48350832,
+      "elapsed_seconds": 0.0220904010348022,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1812000,
+      "sha256": "2979420fb291a934b073ef24c948336e0aeb6e985b0ccf59b978f60a6522e7f4",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 5,
+        "goal_reached": 12,
+        "local_state_cycle": 7
+      },
+      "successes": 12,
+      "tasks": 24,
+      "total_graph_steps": 256
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 92720024,
+      "elapsed_seconds": 0.04619483702117577,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1812000,
+      "sha256": "5bca9656f11c1480835e1bd72ad35bf19c907d69339ab6ca413b0f414b09c25c",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 24,
+        "local_state_cycle": 15
+      },
+      "successes": 24,
+      "tasks": 48,
+      "total_graph_steps": 538
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 129233184,
+      "elapsed_seconds": 0.06992930779233575,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 1812000,
+      "sha256": "ca88454df7fd6d8e106519b42698fd367b7cda0efec17b3cee8c6a492a0b690a",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 40,
+        "local_state_cycle": 6
+      },
+      "successes": 40,
+      "tasks": 48,
+      "total_graph_steps": 824
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 96499000,
+      "elapsed_seconds": 0.046798101044259965,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 1812000,
+      "sha256": "10658feea957508e2aa4336ef8df2ac21fca01542e1b3af3ce8a9cca374b1da9",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 25,
+        "local_state_cycle": 13
+      },
+      "successes": 25,
+      "tasks": 48,
+      "total_graph_steps": 568
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 87795936,
+      "elapsed_seconds": 0.05077774805249646,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/adaptive_proposal/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 1812000,
+      "sha256": "26e51506c6b323954351fda31b206912f831eda9f510b22cc2953a462f1d1ad4",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 24,
+        "local_state_cycle": 10,
+        "no_high_plan": 5
+      },
+      "successes": 24,
+      "tasks": 48,
+      "total_graph_steps": 487
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 75735000,
+      "elapsed_seconds": 0.013656071969307959,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1816000,
+      "sha256": "9f308209cc5abb990c1e2dd9942f74665fe860aba14a463cefa5bdb1b878b3de",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 7,
+        "local_state_cycle": 9
+      },
+      "successes": 7,
+      "tasks": 24,
+      "total_graph_steps": 153
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 91575000,
+      "elapsed_seconds": 0.016032857063692063,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1816000,
+      "sha256": "172c42351d7ddc8c102ede97923ce7811918d49ca833c541acc9617189ed6ea9",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 9,
+        "local_state_cycle": 12
+      },
+      "successes": 9,
+      "tasks": 24,
+      "total_graph_steps": 185
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 96030000,
+      "elapsed_seconds": 0.016890827973838896,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1816000,
+      "sha256": "208383a4df6197abc8c29963cf5b16c2e424faa899d4df1cd2301f73c0d5267c",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 11,
+        "local_state_cycle": 11
+      },
+      "successes": 11,
+      "tasks": 24,
+      "total_graph_steps": 194
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 193545000,
+      "elapsed_seconds": 0.0326781069743447,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 1816000,
+      "sha256": "de6801bc2a5fb1392081df0c223fa6b1981f0fd0c723fec81d64104e23918b9b",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 21,
+        "local_state_cycle": 24
+      },
+      "successes": 21,
+      "tasks": 48,
+      "total_graph_steps": 391
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 385110000,
+      "elapsed_seconds": 0.06323928985511884,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 1816000,
+      "sha256": "feb5da96170712cfa50367d9eba40dbcd0659aba9dc28005d515033f0a0dea51",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 38,
+        "local_state_cycle": 10
+      },
+      "successes": 38,
+      "tasks": 48,
+      "total_graph_steps": 778
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d2000/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 133650000,
+      "elapsed_seconds": 0.012323435919824988,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d2000/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3632000,
+      "sha256": "f9c9dc49293eba820c5498250c29f67739d9a44273405364722de44960f2d365",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 7,
+        "local_state_cycle": 16
+      },
+      "successes": 7,
+      "tasks": 24,
+      "total_graph_steps": 135
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d2000/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 176220000,
+      "elapsed_seconds": 0.015689766965806484,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d2000/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3632000,
+      "sha256": "8cdac041ede5f7f26e50617499252465930bd0bb3d619aafb9f5cddd90561888",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 11,
+        "local_state_cycle": 11
+      },
+      "successes": 11,
+      "tasks": 24,
+      "total_graph_steps": 178
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d2000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 232650000,
+      "elapsed_seconds": 0.019932886119931936,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d2000/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3632000,
+      "sha256": "93aa20b35bc582ea0f3f734412107dff680f2af5848dc5df6bf7e63d78026171",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 10,
+        "local_state_cycle": 12
+      },
+      "successes": 10,
+      "tasks": 24,
+      "total_graph_steps": 235
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d2000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 465300000,
+      "elapsed_seconds": 0.03859324974473566,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d2000/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3632000,
+      "sha256": "ae68be9b564b075c87964e245115c1b98ad85708be519bf60b32f5f3b69af98c",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 23,
+        "local_state_cycle": 24
+      },
+      "successes": 23,
+      "tasks": 48,
+      "total_graph_steps": 470
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d2000/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 770220000,
+      "elapsed_seconds": 0.06264392397133633,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d2000/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3632000,
+      "sha256": "9182ae655e3fc268d8736c3a269f061c5b696f717e7cb0929f5f64295ae7977f",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 38,
+        "local_state_cycle": 10
+      },
+      "successes": 38,
+      "tasks": 48,
+      "total_graph_steps": 778
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 71146224,
+      "elapsed_seconds": 0.10027966694906354,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3824048,
+      "sha256": "258c2558ea94753e85a74871dabed8f3bcac78e07477f1a13d6cb147fe609162",
+      "split": "development",
+      "statuses": {
+        "empty_high_affordance": 6,
+        "goal_reached": 18
+      },
+      "successes": 18,
+      "tasks": 24,
+      "total_graph_steps": 1227
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 95642152,
+      "elapsed_seconds": 0.13177142897620797,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3824048,
+      "sha256": "1743b0696901f1743c8ef435316b6f9d912f4209720f9b4b97e2c6ad7c30b550",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "empty_high_affordance": 1,
+        "goal_reached": 20
+      },
+      "successes": 20,
+      "tasks": 24,
+      "total_graph_steps": 1634
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 103298944,
+      "elapsed_seconds": 0.18334859813330695,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3824048,
+      "sha256": "dd0b7cd4fa6887c1484fbef6765b36698e93d6d9c4a98571dfa21cd08e681d37",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "empty_high_affordance": 1,
+        "goal_reached": 20
+      },
+      "successes": 20,
+      "tasks": 24,
+      "total_graph_steps": 1757
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 191075720,
+      "elapsed_seconds": 0.2615663881297223,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3824048,
+      "sha256": "176a5bbe0076abd00ac02b196bbe51f3b563bbd21800a450166c88888aef53ca",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 7,
+        "empty_high_affordance": 1,
+        "goal_reached": 40
+      },
+      "successes": 40,
+      "tasks": 48,
+      "total_graph_steps": 3249
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 230368336,
+      "elapsed_seconds": 0.31263697624672204,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3824048,
+      "sha256": "26ac3608dba52aa12ad8d3190cc17b10fd4c4357cd3ddacfa4575e5641da17f2",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 192313000,
+      "elapsed_seconds": 0.25599576596869156,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 3824048,
+      "sha256": "67c60c932728ffed0b4c743acf6900f0b7359aad0394b143940accdced8e956b",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 7,
+        "goal_reached": 41
+      },
+      "successes": 41,
+      "tasks": 48,
+      "total_graph_steps": 3318
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 66530720,
+      "elapsed_seconds": 0.16785965801682323,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/balanced_bfs/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 3824048,
+      "sha256": "7b29670cddbaaedb498491d0163f89809cd58bd5cd31676f54bd20837ee15ec8",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 30,
+        "no_high_plan": 18
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 1076
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 47661640,
+      "elapsed_seconds": 0.109130087075755,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3818336,
+      "sha256": "72289889e90ee2a217c207fb5719600bfc9b5bd99879f43fd1640558d92ae2b4",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "empty_high_affordance": 6,
+        "goal_reached": 16
+      },
+      "successes": 16,
+      "tasks": 24,
+      "total_graph_steps": 1324
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 70482480,
+      "elapsed_seconds": 0.1455777909141034,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3818336,
+      "sha256": "ea1adf572e3e379dc28463f2bf41f8892500447b830bd2df3516fd05db69b0f4",
+      "split": "development",
+      "statuses": {
+        "empty_high_affordance": 2,
+        "goal_reached": 22
+      },
+      "successes": 22,
+      "tasks": 24,
+      "total_graph_steps": 1777
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 81830760,
+      "elapsed_seconds": 0.21277649997500703,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3818336,
+      "sha256": "7f5b0c5462cd934c272c9797a3c551d0c62ce00511d1b94033607bc2267acc91",
+      "split": "development",
+      "statuses": {
+        "goal_reached": 24
+      },
+      "successes": 24,
+      "tasks": 24,
+      "total_graph_steps": 2068
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 152165440,
+      "elapsed_seconds": 0.31654270563740283,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3818336,
+      "sha256": "17e845280bce503bcc8992b8825b151e8f210081da81536b89504202d929b809",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 152165440,
+      "elapsed_seconds": 0.31711726187495515,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3818336,
+      "sha256": "8c8e21f305fdaa4ad879f6e5ee923130a87758a477bb6c56871d9738282e3755",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 149608000,
+      "elapsed_seconds": 0.34011770371580496,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 3818336,
+      "sha256": "1670da8b4079fe7dbf770377e72c6926a3248d4e6961793228e850f321968d91",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 27242920,
+      "elapsed_seconds": 0.10176794411381707,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/spectral_connected/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 3818336,
+      "sha256": "482a2427ead027b322d87b08100c88677752fbe8ad60134261a817e8e9b2a9b1",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 27,
+        "no_high_plan": 21
+      },
+      "successes": 27,
+      "tasks": 48,
+      "total_graph_steps": 731
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 1283724512,
+      "elapsed_seconds": 0.16652280214475468,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "ea56635285d083a7af609dd7bf40f3cf9d26c8e0a370a9db4b1481e769bce0fa",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 2159
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 1314084512,
+      "elapsed_seconds": 0.16867358278250322,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "5f2886ca9a1e3dc92a7c1c8faa5ad1ee95f2d549b73f108e23e76bb59825be2e",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 14
+      },
+      "successes": 14,
+      "tasks": 24,
+      "total_graph_steps": 2203
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1283687512,
+      "elapsed_seconds": 0.16092277714051306,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "d39415307ea4bc1b074d84c976ed97fbd7274ab1d36979bc5516b429afe52d62",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 2090
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 2495306768,
+      "elapsed_seconds": 0.34150533261708915,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "094716140c797ad9ea560b2fbc5a3c1e12ddd5eeb18db40236cc6801f0b2c3f6",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 18,
+        "goal_reached": 30
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 3933
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 2295390792,
+      "elapsed_seconds": 0.3012161048245616,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "caa910c9bcac088046920d6625b49a921f3584bd4b55f88adb55b52cd452b03f",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 2495306000,
+      "elapsed_seconds": 0.30173216498224065,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 3839280,
+      "sha256": "1ce747b12dbeeee2815c19349491d5762feba33c2def35b066de29bcdb263f55",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 18,
+        "goal_reached": 30
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 3933
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 2495307536,
+      "elapsed_seconds": 0.3053975276998244,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/learned_partition_from_initial/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 3839280,
+      "sha256": "8b932809fdb7e204b9961c71009ced852d9b9df6326c4154efa24222dd63dc71",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 18,
+        "goal_reached": 30
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 3933
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 1253327512,
+      "elapsed_seconds": 0.1563116210163571,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "9c69a4cf637d9a534323f81af0759bc3deaa17159e9eb573e09ea0f394e95966",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 16
+      },
+      "successes": 16,
+      "tasks": 24,
+      "total_graph_steps": 2046
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 1253327512,
+      "elapsed_seconds": 0.15767985489219427,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "d8cbb59cf5e6d41b408b6cdf6849ef82a5e13975b031043c3665de4dbae49802",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 16
+      },
+      "successes": 16,
+      "tasks": 24,
+      "total_graph_steps": 2046
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1168457512,
+      "elapsed_seconds": 0.14794197806622833,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "90462d0f80646dd8be12ab4d0ff85467331a18052e5b33bec64cf9dab747528f",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 7,
+        "goal_reached": 17
+      },
+      "successes": 17,
+      "tasks": 24,
+      "total_graph_steps": 1923
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 2531876768,
+      "elapsed_seconds": 0.3059139128308743,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "6a1d6cff21dcb3ba93ca317b0d4a2b505e09a4873e02bcdbe36098b602d595d9",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 17,
+        "goal_reached": 31
+      },
+      "successes": 31,
+      "tasks": 48,
+      "total_graph_steps": 3986
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 2295390792,
+      "elapsed_seconds": 0.33872243721270934,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "6a8cb84928d6080c34b2db6ec29f58827f12aaa09f203594ee8bdb42eac36c73",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 2531876000,
+      "elapsed_seconds": 0.3076735647046007,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 3839280,
+      "sha256": "efbdba7cf83f2d6ee1af7e88290effdd379fd34faa26fc9b9e7aaeb4eccdd78d",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 17,
+        "goal_reached": 31
+      },
+      "successes": 31,
+      "tasks": 48,
+      "total_graph_steps": 3986
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 2531877536,
+      "elapsed_seconds": 0.3098560461658053,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/adaptive_proposal/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 3839280,
+      "sha256": "f6411df29aa3ccc5d85bbd129e3ec3684cceba23c56cb0197557b2a7ab010faf",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 17,
+        "goal_reached": 31
+      },
+      "successes": 31,
+      "tasks": 48,
+      "total_graph_steps": 3986
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 1964160000,
+      "elapsed_seconds": 0.15631134901195765,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3841000,
+      "sha256": "6aede17bb3d53a3f9a651042f42b8c7c6b5787ee14a1dde3b32684910e19ffda",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 16
+      },
+      "successes": 16,
+      "tasks": 24,
+      "total_graph_steps": 2046
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 2006400000,
+      "elapsed_seconds": 0.16082895104773343,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3841000,
+      "sha256": "87fb53775ab1e5d3d4d8d9ff09caa64a973bfcba04fba465aa17ca4dab2a49fa",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 2090
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1883520000,
+      "elapsed_seconds": 0.15034444484626874,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3841000,
+      "sha256": "e4990d61fa78a710283b946b6b1ed97de8eba611baaccb2b23008ee260540d69",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 16
+      },
+      "successes": 16,
+      "tasks": 24,
+      "total_graph_steps": 1962
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 3776640000,
+      "elapsed_seconds": 0.3415438797674142,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3841000,
+      "sha256": "680a88046574cc2687ab5fe18ac637775f5fa173fd082f433468af5c1e91cd0a",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 17,
+        "goal_reached": 31
+      },
+      "successes": 31,
+      "tasks": 48,
+      "total_graph_steps": 3934
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 3763200000,
+      "elapsed_seconds": 0.3014862530399114,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3841000,
+      "sha256": "a2ed9699d60f5b53f762e11fa415c61213d7ef2f9360dc76ceab8613acd9d6aa",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d2000/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 4160640000,
+      "elapsed_seconds": 0.16586741601349786,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d2000/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 7682000,
+      "sha256": "8617af8f5818eaf41d9b13f0334040a91c7a2e314eb00346954190cefb7b26a3",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 16
+      },
+      "successes": 16,
+      "tasks": 24,
+      "total_graph_steps": 2167
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d2000/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 3528960000,
+      "elapsed_seconds": 0.14067003701347858,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d2000/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 7682000,
+      "sha256": "34a7191a406a9f21a50192ea6c5ad8c744c8c96f7b75344ba2f8e668f4b2b350",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 16
+      },
+      "successes": 16,
+      "tasks": 24,
+      "total_graph_steps": 1838
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d2000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 3659520000,
+      "elapsed_seconds": 0.1862699290504679,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d2000/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 7682000,
+      "sha256": "4767c591fc88303ed410d4efd3e2b7696b59c245c8e24a6cca445001988196b7",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 16
+      },
+      "successes": 16,
+      "tasks": 24,
+      "total_graph_steps": 1906
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d2000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 7372800000,
+      "elapsed_seconds": 0.29337757220491767,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d2000/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 7682000,
+      "sha256": "935bf33539250c61f4caacaddaf5a954059c769b43488b9dd3504a41ddbbe917",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 16,
+        "goal_reached": 32
+      },
+      "successes": 32,
+      "tasks": 48,
+      "total_graph_steps": 3840
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d2000/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 7526400000,
+      "elapsed_seconds": 0.2990317650837824,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d2000/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 7682000,
+      "sha256": "b8a46510d6e73597911324fabe86818b534bc79b95b649674a6004e5fe471c60",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 52282472,
+      "elapsed_seconds": 0.07506337092490867,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3824048,
+      "sha256": "60cd12495e4562c0f2c825e16ba96d8216389e43171566b24a217c834467b802",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 894
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 55415296,
+      "elapsed_seconds": 0.08009357406990603,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3824048,
+      "sha256": "8626acc948aa6326240264bec03aa9a1e20b3d94a938c97f6fe806f021eca56e",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 16
+      },
+      "successes": 16,
+      "tasks": 24,
+      "total_graph_steps": 956
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 104194632,
+      "elapsed_seconds": 0.18261244788300246,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3824048,
+      "sha256": "f3d5bd85a60126ec160613d4238ac8aa91b022ce74f5adcdc0e411c1ece623ce",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 4,
+        "goal_reached": 20
+      },
+      "successes": 20,
+      "tasks": 24,
+      "total_graph_steps": 1801
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 176402720,
+      "elapsed_seconds": 0.24804124684305862,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3824048,
+      "sha256": "ff89e99c57fc3e8cc013ddd2ac28d390e3c255f38c47e531063bef294840b6dd",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 38
+      },
+      "successes": 38,
+      "tasks": 48,
+      "total_graph_steps": 3030
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 230368336,
+      "elapsed_seconds": 0.32171882007969543,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3824048,
+      "sha256": "782cf28a768d2187b9cf4fd464e87b4bb3eb2ec6b02dff4de3b08907d2660291",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 175220000,
+      "elapsed_seconds": 0.23779641691362485,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 3824048,
+      "sha256": "cc6fc3d947beabcafbc3293bea1b0a2c0943704498bf35c4bd771d0cda0a748b",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 38
+      },
+      "successes": 38,
+      "tasks": 48,
+      "total_graph_steps": 3030
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 60267824,
+      "elapsed_seconds": 0.16243651189142838,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/balanced_bfs/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 3824048,
+      "sha256": "22eb6220b6c62ccc9ca06fa720918d28cf13322144fe698e326e8b31c8b880a9",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 28,
+        "no_high_plan": 17
+      },
+      "successes": 28,
+      "tasks": 48,
+      "total_graph_steps": 967
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 69420880,
+      "elapsed_seconds": 0.1620143309701234,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3818336,
+      "sha256": "35fc92c248f95e9392b5963eb8210af8c9f66cc068bc19ab3f741b9d0ada7fcc",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "empty_high_affordance": 6,
+        "goal_reached": 16
+      },
+      "successes": 16,
+      "tasks": 24,
+      "total_graph_steps": 1993
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 47176600,
+      "elapsed_seconds": 0.10942132101627067,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3818336,
+      "sha256": "0c8cc649a3293a59e15c3b5625e8ef0131d924272d1f72b45642990dfad6ec49",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "empty_high_affordance": 1,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 1312
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 51544240,
+      "elapsed_seconds": 0.11856999312294647,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3818336,
+      "sha256": "bfb568f5fd50a5a491d7839380d616dcec9e2dde4c4eeb62d25d04671d5d28d4",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 6,
+        "goal_reached": 18
+      },
+      "successes": 18,
+      "tasks": 24,
+      "total_graph_steps": 1432
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 102208880,
+      "elapsed_seconds": 0.23098646861035377,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3818336,
+      "sha256": "df0c1f2b4e06fb427fff13a03f4b87495e2cc3eb48518f8f3002753c7a59a73e",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 40
+      },
+      "successes": 40,
+      "tasks": 48,
+      "total_graph_steps": 2810
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 152165440,
+      "elapsed_seconds": 0.318496874300763,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3818336,
+      "sha256": "16e8a1aac2960e81bc980a9a6d11b990f1aa3de4a0fd9c4aace25f9449be1a4a",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 100262000,
+      "elapsed_seconds": 0.25819257280090824,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 3818336,
+      "sha256": "ecfdf1b43c1bea7564ee95356a579b07543bb5fb42a6a1e3d7999fec1da229da",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 8,
+        "goal_reached": 40
+      },
+      "successes": 40,
+      "tasks": 48,
+      "total_graph_steps": 2810
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 27358120,
+      "elapsed_seconds": 0.10679611412342638,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/spectral_connected/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 3818336,
+      "sha256": "d389db82dc4f1176e6b3e9c70a575660d0757c10f49be300ca19f78e7363b844",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 27,
+        "no_high_plan": 21
+      },
+      "successes": 27,
+      "tasks": 48,
+      "total_graph_steps": 731
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 1154004512,
+      "elapsed_seconds": 0.1511346260085702,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "14d93b9728150ee4d2898c9d0a18642157b2026db564af9afee859627049136b",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 1971
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 1090524512,
+      "elapsed_seconds": 0.1448075698572211,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "1a4e74756294cba615d1a91c6fa08376cc4721f6816ba45f65a171e8fa770bf5",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 1879
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1022904512,
+      "elapsed_seconds": 0.1374841018114239,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "9576c1af180b6f9fe2d724e4c29421b8d535006cfa1efbea80379e4388bc7479",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 1781
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1948498768,
+      "elapsed_seconds": 0.2863293992122635,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "28469198bd0443122215e1626bd5e37fa8f9a5ce37170b20e0b1b328739c5ff5",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 18,
+        "goal_reached": 30
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 3121
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 2295390792,
+      "elapsed_seconds": 0.3018972628051415,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "befa6150d7a20953d55823288b221b294220d495aa6049f782de4adcf2331987",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1948498000,
+      "elapsed_seconds": 0.24344753002515063,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 3839280,
+      "sha256": "9687a1b1fcf5278e20f78fb1e346bdc15666778919f9cf4111642ba551b73d0b",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 18,
+        "goal_reached": 30
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 3121
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1948499536,
+      "elapsed_seconds": 0.2853504326194525,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/learned_partition_from_initial/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 3839280,
+      "sha256": "f063a36b6d3acd2d844a77e0d89c762b5a68424e08a7b28ade43e57e9d58ea06",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 18,
+        "goal_reached": 30
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 3121
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 1154004512,
+      "elapsed_seconds": 0.15237957576755434,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "c2e0c818d8a07890d20055b90dbbe64aaef6fa4536547968440fb6704531d0e5",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 1971
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 1069824512,
+      "elapsed_seconds": 0.14254975994117558,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "2a4ff35d6df1e35b7ead86dabcd5be1d8e9bde675ae58ca5fc665210b4424d82",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 1849
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1022904512,
+      "elapsed_seconds": 0.13847491395426914,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "9efbf4d262f85504e35bcaf62d5c7dcd46fabee059f4ba4f38aa821dd16e47d0",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 1781
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1986506768,
+      "elapsed_seconds": 0.2454010130604729,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "0aa9ffd772f9f4fdaa09f33a22e1ab9c822c18dc965ee1a6650b9a4203cd8fb0",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 18,
+        "goal_reached": 30
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 3159
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 2295390792,
+      "elapsed_seconds": 0.347458086151164,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3839280,
+      "sha256": "dfafa3055b9b7c2b928c4d02104e8b3c38f088862f48a562e7e0ccb31244866c",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1986506000,
+      "elapsed_seconds": 0.24499875208130106,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0500/budget_test_dijkstra_raw.jsonl.gz",
+      "method": "dijkstra",
+      "parameters": 3839280,
+      "sha256": "f35d919c54123d78c48e9eeb9f4ea6703ce64953939968ecfee5a81fc67080ed",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 18,
+        "goal_reached": 30
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 3159
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 1986507536,
+      "elapsed_seconds": 0.24855018290691078,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/adaptive_proposal/extra_0500/budget_test_gcml_zero_raw.jsonl.gz",
+      "method": "gcml_zero",
+      "parameters": 3839280,
+      "sha256": "3c9d3cb52ff094ee7636d5b1c1523b5dfec740d2c0b65fc7c45595cf6570d381",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 18,
+        "goal_reached": 30
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 3159
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 2003520000,
+      "elapsed_seconds": 0.16040635394165292,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3841000,
+      "sha256": "54495cdca478d3065813ac6c9c85f23b8c38dc59fd07d0cda2955f5c7b8504dd",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 2087
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 2057280000,
+      "elapsed_seconds": 0.16417314991122112,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3841000,
+      "sha256": "976e39363ea8d9083fe062baf8ec2100e0f384d0afbbd68d2c6beed90299fe98",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 2143
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 2057280000,
+      "elapsed_seconds": 0.16562478098785505,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3841000,
+      "sha256": "20f233ef9e452b2da45d076eca8d5dc8fd41a7670b020d6915f44abd19e6784c",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24,
+      "total_graph_steps": 2143
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 3950400000,
+      "elapsed_seconds": 0.31654131290270016,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 3841000,
+      "sha256": "c8a2330beb1e23bbd1164a2cd0c92d226129d284f733f5696d224fef9e52df20",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 18,
+        "goal_reached": 30
+      },
+      "successes": 30,
+      "tasks": 48,
+      "total_graph_steps": 4115
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 3763200000,
+      "elapsed_seconds": 0.3370066029019654,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 3841000,
+      "sha256": "2d9499d6400f3175a1b7bfc32abae80941ca241291108057eb59991c4f602009",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d2000/extra_0040",
+      "condition": "raw",
+      "dense_readout_macs": 4028160000,
+      "elapsed_seconds": 0.16129870380973443,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d2000/extra_0040/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 7682000,
+      "sha256": "0f3aa2f05ebe053858c9d3a4931fb69db0fe9a598e9b8063cd96783739193084",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 6,
+        "goal_reached": 18
+      },
+      "successes": 18,
+      "tasks": 24,
+      "total_graph_steps": 2098
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d2000/extra_0200",
+      "condition": "raw",
+      "dense_readout_macs": 4179840000,
+      "elapsed_seconds": 0.2038766699261032,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d2000/extra_0200/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 7682000,
+      "sha256": "94ab460dd7e814b2ac53f6ada26c69bec89ec44157501a6238571b5d74610c43",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 5,
+        "goal_reached": 19
+      },
+      "successes": 19,
+      "tasks": 24,
+      "total_graph_steps": 2177
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d2000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 3943680000,
+      "elapsed_seconds": 0.1576859289780259,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d2000/extra_0500/development_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 7682000,
+      "sha256": "42cb18f0373f51c4e43fa40cbbeed298a7ecfaf01024e44422db51dd04f3ecf6",
+      "split": "development",
+      "statuses": {
+        "empty_current_affordance": 6,
+        "goal_reached": 18
+      },
+      "successes": 18,
+      "tasks": 24,
+      "total_graph_steps": 2054
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d2000/extra_0500",
+      "condition": "raw",
+      "dense_readout_macs": 7420800000,
+      "elapsed_seconds": 0.29469814395997673,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d2000/extra_0500/budget_test_cml_raw.jsonl.gz",
+      "method": "cml",
+      "parameters": 7682000,
+      "sha256": "a47e595e917273acd839c02a49c95105d53465c3c8b3a71484c1f01025ff57ee",
+      "split": "budget_test",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 38
+      },
+      "successes": 38,
+      "tasks": 48,
+      "total_graph_steps": 3865
+    },
+    {
+      "bank": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d2000/extra_0500",
+      "condition": "calibrated",
+      "dense_readout_macs": 7526400000,
+      "elapsed_seconds": 0.29968158120755106,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d2000/extra_0500/budget_test_cml_calibrated.jsonl.gz",
+      "method": "cml",
+      "parameters": 7682000,
+      "sha256": "7931bccb3dfdd398b9457768cf904d19af7c639ce0f73472359f346c08cc899b",
+      "split": "budget_test",
+      "statuses": {
+        "goal_reached": 48
+      },
+      "successes": 48,
+      "tasks": 48,
+      "total_graph_steps": 3920
+    }
+  ],
+  "device": "cuda:0",
+  "elapsed_seconds": 2251.6935791729484,
+  "protocol": {
+    "additional_edge_visits": 2000,
+    "algorithm_reference": "configs/gcml_reference.json",
+    "complexity_penalty": 0.01,
+    "continuation_epochs": [
+      40,
+      200,
+      500
+    ],
+    "controls": {
+      "adaptation": "training query failures and learned Q/V propose connected splits; development CML success minus complexity selects; test unseen until structures selected",
+      "budget": "log model parameters, all trial training and calibration; epochs are not claimed to match update counts across regional replay segmentation",
+      "execution": "observed state graph execution; no new Habitat episode or visual navigation claim",
+      "fixed_structure": "retrain last proposed partition from same original initialization even when rejected; label proposal separately from selected structure",
+      "flow": "separate calibrated explicit forward flow diagnostic with observed current actions; not native GCML result",
+      "larger_graph": "new privileged graph-learning protocol; contract only certified exact zero-cost identities; retain all actual directed action pairs"
+    },
+    "device": "cuda:0",
+    "dimension": 1000,
+    "epochs": 20,
+    "fixed_max_nodes": 64,
+    "flow_iterations": 4000,
+    "flow_queries": 12,
+    "graphs": [
+      {
+        "exclude_queries": [
+          "outputs/observed_inverse_geometry/20261115T143644Z_58d1db9c/tasks.json",
+          "configs/contracts/verified_macro_fresh_pairs.json"
+        ],
+        "path": "outputs/gcml_gpu_mechanisms/20261025T135634Z_03827363/training/frozen_inputs/graph.json",
+        "scene_id": "17DRP5sb8fy"
+      },
+      {
+        "path": ".worktrees/proto-data/data/research_graph_diagnostics/20261025_v1/pRbA3pwrgk9_104759/graph.json",
+        "scene_id": "pRbA3pwrgk9"
+      }
+    ],
+    "high_dimension": 256,
+    "high_epochs": 20,
+    "inverse_learning_rates": [
+      0.001,
+      0.0003
+    ],
+    "max_seconds": 10800,
+    "minimum_region_size": 8,
+    "partition_seed": 2026120203,
+    "physical_gpu_mapping": "launch_with_CUDA_VISIBLE_DEVICES=1",
+    "post_hoc_design": true,
+    "query_counts": {
+      "development": 24,
+      "test": 48,
+      "train": 24
+    },
+    "replay_seed": 2026120202,
+    "rounds": 2,
+    "schema": "cmnav.adaptive_hierarchy_protocol.v1",
+    "scope": "pilot_two_known_MP3D_graphs_disjoint_query_splits",
+    "seeds": [
+      7,
+      17
+    ],
+    "task_seed": 2026120201,
+    "visits_per_edge": 4,
+    "warmup_epochs": 20,
+    "wide_dimension": 2000
+  },
+  "schema": "cmnav.adaptive_hierarchy_run.v1",
+  "scope": "post_hoc_training_budget_confirmation;frozen_structures;new_explicit_query_cohort_on_known_graphs",
+  "selection_events": [],
+  "status": "completed",
+  "torch_version": "2.8.0+cu126",
+  "training_seconds": 2198.4696885926533
+}

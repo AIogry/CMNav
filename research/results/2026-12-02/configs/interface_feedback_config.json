@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "operation": "hierarchy",
+  "profile": "interface-feedback",
+  "working_directory": "/home/eai/Navigation/CMNav",
+  "options": {
+    "protocol": "configs/contracts/adaptive_hierarchy_mp3d.json",
+    "source-run": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main",
+    "previous-controls": "outputs/two_track_study/20261201T165612Z_10649cde/structure_controls",
+    "output": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback"
+  }
+}

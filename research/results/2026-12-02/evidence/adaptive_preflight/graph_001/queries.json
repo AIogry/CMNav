@@ -1,0 +1,60 @@
+{
+  "excluded_pairs": [],
+  "selection": "disjoint_reachable_pair_strata_on_known_graph;not_unseen_scene",
+  "splits": {
+    "development": [
+      [
+        831,
+        833
+      ],
+      [
+        609,
+        618
+      ],
+      [
+        74,
+        218
+      ],
+      [
+        41,
+        614
+      ]
+    ],
+    "test": [
+      [
+        752,
+        754
+      ],
+      [
+        4,
+        22
+      ],
+      [
+        165,
+        229
+      ],
+      [
+        50,
+        848
+      ]
+    ],
+    "train": [
+      [
+        204,
+        206
+      ],
+      [
+        323,
+        336
+      ],
+      [
+        485,
+        565
+      ],
+      [
+        641,
+        776
+      ]
+    ]
+  }
+}

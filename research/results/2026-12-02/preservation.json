@@ -1,0 +1,21 @@
+{
+  "schema": "cmnav.study_preservation.v1",
+  "verified_at": "2026-12-01T21:06:26.217166+00:00",
+  "archive": "/home/eai/Navigation/.research_backups/CMNav/2026-12-02_study_6cc877e8/study-and-reports.tar.zst",
+  "bytes": 4761877105,
+  "sha256": "295e002f7f475c79c4bfbe3b2bd062aaa1691dcf547cfb4e7f7011ec6d31f5c9",
+  "verification": "native tar --compare against every archived member; exit 0",
+  "members": [
+    "outputs/two_track_study/20261201T165612Z_10649cde",
+    "docs/12-02"
+  ],
+  "archive_paths_relative_to": "/home/eai/Navigation/CMNav",
+  "source_commit": "308b3334c81f0da430d0b6ae01e7d5638fb6d673",
+  "source_tree_state": "numerical source committed; lightweight export not yet committed at archive time",
+  "base_archive": "/home/eai/Navigation/.research_backups/CMNav/2026-12-02_f844e734/workspace-and-results.tar.zst",
+  "base_archive_sha256": "14730740fd0a5bce6c91132d0cee03710288743cd0d3b97240702bb4b40a7718",
+  "restoration": "Extract into an empty directory. This increment contains the study, sources, features, checkpoints and local reports. Original MP3D assets and earlier results are in the base archive. Git history and the lightweight export are preserved separately in repository.bundle after final commits.",
+  "offsite_backup": false,
+  "deleted_or_moved_originals": false,
+  "goal_remaining": "POCML_full_text_reading"
+}

@@ -1,0 +1,217 @@
+{
+  "choices": [
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 34,
+      "score": 0.26751407055980103,
+      "selected": true,
+      "source": 66,
+      "target": 67
+    },
+    {
+      "primitive": [
+        "TURN_RIGHT"
+      ],
+      "remaining_shortest_steps": 24,
+      "score": 0.2570632531805611,
+      "selected": false,
+      "source": 66,
+      "target": 77
+    },
+    {
+      "primitive": [
+        "MOVE_FORWARD"
+      ],
+      "remaining_shortest_steps": 22,
+      "score": 0.21835942307907458,
+      "selected": false,
+      "source": 66,
+      "target": 78
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 33,
+      "score": 0.36973962471047656,
+      "selected": true,
+      "source": 67,
+      "target": 68
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 32,
+      "score": 0.4719651788611521,
+      "selected": true,
+      "source": 68,
+      "target": 69
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 31,
+      "score": 0.5741907330118257,
+      "selected": true,
+      "source": 69,
+      "target": 70
+    },
+    {
+      "primitive": [
+        "MOVE_FORWARD"
+      ],
+      "remaining_shortest_steps": null,
+      "score": 1.9984014443252818e-15,
+      "selected": false,
+      "source": 69,
+      "target": 517
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 30,
+      "score": 0.676416287162501,
+      "selected": true,
+      "source": 70,
+      "target": 71
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 29,
+      "score": 0.7786418413131766,
+      "selected": true,
+      "source": 71,
+      "target": 72
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 28,
+      "score": 0.174234371328504,
+      "selected": true,
+      "source": 72,
+      "target": 73
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 27,
+      "score": 0.2843316064495169,
+      "selected": true,
+      "source": 73,
+      "target": 74
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 26,
+      "score": 0.3944288415705305,
+      "selected": true,
+      "source": 74,
+      "target": 75
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 25,
+      "score": 0.2522630383457716,
+      "selected": true,
+      "source": 75,
+      "target": 76
+    },
+    {
+      "primitive": [
+        "MOVE_FORWARD"
+      ],
+      "remaining_shortest_steps": null,
+      "score": -1.942890293094024e-16,
+      "selected": false,
+      "source": 75,
+      "target": 384
+    },
+    {
+      "primitive": [
+        "TURN_RIGHT"
+      ],
+      "remaining_shortest_steps": 26,
+      "score": 0.22021265287397718,
+      "selected": false,
+      "source": 76,
+      "target": 75
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 24,
+      "score": 0.2797873471260232,
+      "selected": true,
+      "source": 76,
+      "target": 77
+    },
+    {
+      "primitive": [
+        "TURN_LEFT"
+      ],
+      "remaining_shortest_steps": 23,
+      "score": 0.21134372447438,
+      "selected": true,
+      "source": 77,
+      "target": 66
+    },
+    {
+      "primitive": [
+        "TURN_RIGHT"
+      ],
+      "remaining_shortest_steps": 25,
+      "score": 0.1926883440937211,
+      "selected": false,
+      "source": 77,
+      "target": 76
+    },
+    {
+      "primitive": [
+        "MOVE_FORWARD"
+      ],
+      "remaining_shortest_steps": null,
+      "score": 0.19193586286379177,
+      "selected": false,
+      "source": 77,
+      "target": 113
+    }
+  ],
+  "example": {
+    "cycle": [
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77
+    ],
+    "goal": 106,
+    "minimum_margin": 0.010450817379239918,
+    "minimum_visited_goal_distance_m": 1.2410157767461396,
+    "raw_goal": 115,
+    "raw_start": 0,
+    "start": 0
+  },
+  "scope": "full_graph_scores;goal_more_than_1m_away_throughout_actual_greedy_path"
+}

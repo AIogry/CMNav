@@ -1,0 +1,436 @@
+{
+  "blocks": [
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_7/cml_feedback_0.jsonl.gz",
+      "fine_steps": 142,
+      "graph": 0,
+      "planner": "cml",
+      "replans": 0,
+      "seed": 7,
+      "sha256": "581db60b20bbd023efa3377850535c25ec7e32b2439899440eca7f765ccff7da",
+      "statuses": {
+        "empty_current_affordance": 4,
+        "goal_reached": 8,
+        "local_state_cycle": 12
+      },
+      "successes": 8,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 14,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_7/cml_feedback_1.jsonl.gz",
+      "fine_steps": 213,
+      "graph": 0,
+      "planner": "cml",
+      "replans": 13,
+      "seed": 7,
+      "sha256": "60c438920903c90920e4c276b54bddd55185944362d16561601baeda265f7f06",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 8,
+        "high_state_cycle": 2,
+        "local_state_cycle": 10,
+        "no_directed_attachment": 2
+      },
+      "successes": 8,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_7/flow_feedback_0.jsonl.gz",
+      "fine_steps": 137,
+      "graph": 0,
+      "planner": "flow",
+      "replans": 0,
+      "seed": 7,
+      "sha256": "41803a1aeed405f0b57906dceb0a008bad31e809dae6b554f0c7c99648325f48",
+      "statuses": {
+        "empty_current_affordance": 3,
+        "goal_reached": 8,
+        "local_state_cycle": 13
+      },
+      "successes": 8,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 17,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_7/flow_feedback_1.jsonl.gz",
+      "fine_steps": 218,
+      "graph": 0,
+      "planner": "flow",
+      "replans": 14,
+      "seed": 7,
+      "sha256": "fe1e05ebda1055dfc4b227c2739ea9fd7760b9cdb2a4516d72a494bf0e8c08ef",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 8,
+        "local_state_cycle": 12,
+        "no_directed_attachment": 2
+      },
+      "successes": 8,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_7/dijkstra_feedback_0.jsonl.gz",
+      "fine_steps": 146,
+      "graph": 0,
+      "planner": "dijkstra",
+      "replans": 0,
+      "seed": 7,
+      "sha256": "247cd79c60d1c089b7cd9c2cd63d9252ef9ad9a6d52ba8fd7c1f553aaa391630",
+      "statuses": {
+        "empty_current_affordance": 4,
+        "goal_reached": 8,
+        "local_state_cycle": 12
+      },
+      "successes": 8,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 15,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_7/dijkstra_feedback_1.jsonl.gz",
+      "fine_steps": 211,
+      "graph": 0,
+      "planner": "dijkstra",
+      "replans": 12,
+      "seed": 7,
+      "sha256": "540d52bc8f4ffbff0adb4418cbfaae13ae89e1216fea6b661654017c7009194e",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 8,
+        "local_state_cycle": 12,
+        "no_directed_attachment": 2
+      },
+      "successes": 8,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_17/cml_feedback_0.jsonl.gz",
+      "fine_steps": 140,
+      "graph": 0,
+      "planner": "cml",
+      "replans": 0,
+      "seed": 17,
+      "sha256": "397d57b1d3af1c170116a700aa8bcdf4526dc579d2695ea969c8920439e3a8e1",
+      "statuses": {
+        "empty_current_affordance": 2,
+        "goal_reached": 7,
+        "local_state_cycle": 15
+      },
+      "successes": 7,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 9,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_17/cml_feedback_1.jsonl.gz",
+      "fine_steps": 188,
+      "graph": 0,
+      "planner": "cml",
+      "replans": 8,
+      "seed": 17,
+      "sha256": "3cbe5041ba99f52ec172519335d29c8843b205b8dc25da1d8ba3092d0f340509",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 7,
+        "local_state_cycle": 14,
+        "no_directed_attachment": 2
+      },
+      "successes": 7,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_17/flow_feedback_0.jsonl.gz",
+      "fine_steps": 131,
+      "graph": 0,
+      "planner": "flow",
+      "replans": 0,
+      "seed": 17,
+      "sha256": "287bf365d72fe41346bbeccdadd9d7b968e98faee3ac5d667efaa6f9b0a77aeb",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 7,
+        "local_state_cycle": 16
+      },
+      "successes": 7,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 8,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_17/flow_feedback_1.jsonl.gz",
+      "fine_steps": 180,
+      "graph": 0,
+      "planner": "flow",
+      "replans": 7,
+      "seed": 17,
+      "sha256": "52fa4a9b36b32c6d79137d70d672b03a00c4d6ce68d18cb2195002cdbdff362b",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 7,
+        "local_state_cycle": 15,
+        "no_directed_attachment": 1
+      },
+      "successes": 7,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_17/dijkstra_feedback_0.jsonl.gz",
+      "fine_steps": 127,
+      "graph": 0,
+      "planner": "dijkstra",
+      "replans": 0,
+      "seed": 17,
+      "sha256": "b937f0be9044413445fb7e183965cd3cf31be3106721c0f348ad2e6ae6541f24",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 8,
+        "local_state_cycle": 15
+      },
+      "successes": 8,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 7,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_000/seed_17/dijkstra_feedback_1.jsonl.gz",
+      "fine_steps": 190,
+      "graph": 0,
+      "planner": "dijkstra",
+      "replans": 7,
+      "seed": 17,
+      "sha256": "7553c8b1c59885ada713947f3b7bd26b4cb835edb724959d29cf880df9b79103",
+      "statuses": {
+        "empty_current_affordance": 1,
+        "goal_reached": 8,
+        "local_state_cycle": 13,
+        "no_directed_attachment": 2
+      },
+      "successes": 8,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_7/cml_feedback_0.jsonl.gz",
+      "fine_steps": 2112,
+      "graph": 1,
+      "planner": "cml",
+      "replans": 0,
+      "seed": 7,
+      "sha256": "76195e30c1f4f905bb00ed26595122f8ba6103a58b7dd29a61d7d264afeb41e0",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_7/cml_feedback_1.jsonl.gz",
+      "fine_steps": 2112,
+      "graph": 1,
+      "planner": "cml",
+      "replans": 0,
+      "seed": 7,
+      "sha256": "000feaf3573da25e20f56c17dac5da2895b88ded84abbfc0f68b69b27e14bec2",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_7/flow_feedback_0.jsonl.gz",
+      "fine_steps": 2112,
+      "graph": 1,
+      "planner": "flow",
+      "replans": 0,
+      "seed": 7,
+      "sha256": "30ec86b6c51e927362a6eb6d673d80e9e4781f6cc69fc5233b4991ea9cc107cd",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_7/flow_feedback_1.jsonl.gz",
+      "fine_steps": 2112,
+      "graph": 1,
+      "planner": "flow",
+      "replans": 0,
+      "seed": 7,
+      "sha256": "2a95bb5eba2d93156b47a620e751f9c649cfe7f62ce8bff76f06d7244359307c",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_7/dijkstra_feedback_0.jsonl.gz",
+      "fine_steps": 2112,
+      "graph": 1,
+      "planner": "dijkstra",
+      "replans": 0,
+      "seed": 7,
+      "sha256": "462e32018dabcb2f94d4a66c58faa976c3d9f996ce6a1702357b7c016d065ab0",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_7/dijkstra_feedback_1.jsonl.gz",
+      "fine_steps": 2112,
+      "graph": 1,
+      "planner": "dijkstra",
+      "replans": 0,
+      "seed": 7,
+      "sha256": "6b5d3c7a78321686ecb919e27956f0be38b9d30569177f5e3f614c4e21683621",
+      "statuses": {
+        "empty_current_affordance": 9,
+        "goal_reached": 15
+      },
+      "successes": 15,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_17/cml_feedback_0.jsonl.gz",
+      "fine_steps": 1805,
+      "graph": 1,
+      "planner": "cml",
+      "replans": 0,
+      "seed": 17,
+      "sha256": "23132761abb6bc438b18789cc5f78c124f9362b2a277408bf5659ca5ba2cbaaf",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 14
+      },
+      "successes": 14,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_17/cml_feedback_1.jsonl.gz",
+      "fine_steps": 1805,
+      "graph": 1,
+      "planner": "cml",
+      "replans": 0,
+      "seed": 17,
+      "sha256": "82371873b92c6a69bfc90a2b9edb0d220c028a770e12dc4e130f4ca765c0aa61",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 14
+      },
+      "successes": 14,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_17/flow_feedback_0.jsonl.gz",
+      "fine_steps": 1805,
+      "graph": 1,
+      "planner": "flow",
+      "replans": 0,
+      "seed": 17,
+      "sha256": "801f49c02ffdd562c4db9e43099a64a6097b9ae53be09bca4a3b78277fcfa8b0",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 14
+      },
+      "successes": 14,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_17/flow_feedback_1.jsonl.gz",
+      "fine_steps": 1805,
+      "graph": 1,
+      "planner": "flow",
+      "replans": 0,
+      "seed": 17,
+      "sha256": "983d7cafc61004f7ad1bd6c0339463358be3e78b51fc7f9136c070f9bbda0dcb",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 14
+      },
+      "successes": 14,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": false,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_17/dijkstra_feedback_0.jsonl.gz",
+      "fine_steps": 1805,
+      "graph": 1,
+      "planner": "dijkstra",
+      "replans": 0,
+      "seed": 17,
+      "sha256": "01835f4bee43c2a4cb443b77149ac7a6dad87198092d9753d9f2384f0fa47ade",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 14
+      },
+      "successes": 14,
+      "tasks": 24
+    },
+    {
+      "failed_macro_constraints": 0,
+      "feedback": true,
+      "file": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback/graph_001/seed_17/dijkstra_feedback_1.jsonl.gz",
+      "fine_steps": 1805,
+      "graph": 1,
+      "planner": "dijkstra",
+      "replans": 0,
+      "seed": 17,
+      "sha256": "19ac7fac3ce4c4d2922a466203928598cd67392fbf8a0e1c10e1578cfa9c4fc8",
+      "statuses": {
+        "empty_current_affordance": 10,
+        "goal_reached": 14
+      },
+      "successes": 14,
+      "tasks": 24
+    }
+  ],
+  "elapsed_seconds": 2.5087118489900604,
+  "schema": "cmnav.interface_feedback_run.v1",
+  "scope": "post_hoc_feedback_mechanism;third_disjoint_query_cohort;last_proposed_adaptive_bank_even_if_rejected",
+  "status": "completed",
+  "training_added": 0
+}

@@ -1,0 +1,5 @@
+fraction,baseline_reachable_pairs,linear_current_successes,linear_current_failures,rounded_query_successes,physical_goal_set_successes
+0.0,171550,171550,0,171550,171550
+0.25,171550,159678,11872,159678,164508
+0.5,171550,161575,9975,161994,163331
+1.0,171550,164647,6903,164647,164647

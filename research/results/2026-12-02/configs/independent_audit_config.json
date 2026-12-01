@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "operation": "analyze",
+  "profile": "two-track",
+  "working_directory": "/home/eai/Navigation/CMNav",
+  "options": {
+    "run": "outputs/two_track_study/20261201T165612Z_10649cde",
+    "output": "outputs/two_track_study/20261201T165612Z_10649cde/independent_audit"
+  }
+}

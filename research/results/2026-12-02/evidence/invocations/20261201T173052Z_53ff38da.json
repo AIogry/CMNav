@@ -1,0 +1,33 @@
+{
+  "arguments": [
+    "--protocol",
+    "outputs/two_track_study/20261201T165612Z_10649cde/structure_controls_protocol.json",
+    "--source-run",
+    "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/structure_controls"
+  ],
+  "config": {
+    "operation": "hierarchy",
+    "options": {
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/structure_controls",
+      "protocol": "outputs/two_track_study/20261201T165612Z_10649cde/structure_controls_protocol.json",
+      "source-run": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main"
+    },
+    "profile": "structure-controls",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/structure_controls_config.json",
+  "config_sha256": "3ce62ecc13ddd1b680d331745b977125fe56c67479dc3e706fabe2c21f9fed80",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T17:32:48.569821+00:00",
+  "implementation": "cmnav.workflows.adaptive_hierarchy:controls_main",
+  "operation": "hierarchy",
+  "profile": "structure-controls",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T17:30:52.791672+00:00",
+  "status": "completed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

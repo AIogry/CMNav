@@ -1,0 +1,51 @@
+{
+  "rows": [
+    {
+      "graph": 0,
+      "maximum_graph_conservation_error": 5.131296494376159e-07,
+      "seed": 7,
+      "setup_seconds": 0.04322107700863853,
+      "solve_seconds": 0.35816804569913074,
+      "source": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_7/flat_d1000/extra_0500/global.pt",
+      "source_sha256": "779c8aa470eaabadd348a33246d0cb292155c851785c865c0438c01fb65f319f",
+      "successes": 48,
+      "tasks": 48
+    },
+    {
+      "graph": 0,
+      "maximum_graph_conservation_error": 5.131296522686846e-07,
+      "seed": 17,
+      "setup_seconds": 0.0411838170257397,
+      "solve_seconds": 0.35567599814385176,
+      "source": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_000/seed_17/flat_d1000/extra_0500/global.pt",
+      "source_sha256": "b65a421bebf2e7846339e691d45056cd1fc781966f513f1e6d58ad705b8cf642",
+      "successes": 48,
+      "tasks": 48
+    },
+    {
+      "graph": 1,
+      "maximum_graph_conservation_error": 2.55351295663786e-14,
+      "seed": 7,
+      "setup_seconds": 0.16089027700945735,
+      "solve_seconds": 0.02666747593320906,
+      "source": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_7/flat_d1000/extra_0500/global.pt",
+      "source_sha256": "6cb39a511a02d0825a6d498a8f7d858f582379b8d2cc4b4440fb4b29e8c18606",
+      "successes": 48,
+      "tasks": 48
+    },
+    {
+      "graph": 1,
+      "maximum_graph_conservation_error": 1.8984813721090177e-14,
+      "seed": 17,
+      "setup_seconds": 0.1587733490159735,
+      "solve_seconds": 0.029608861776068807,
+      "source": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/training_continuation/graph_001/seed_17/flat_d1000/extra_0500/global.pt",
+      "source_sha256": "2fa700e14a38ef46254ea5b0892d9781a7c5b527c6927a9fcbeb2bae2eceb9de",
+      "successes": 48,
+      "tasks": 48
+    }
+  ],
+  "scope": "all_continuation_queries;calibrated_Q-derived_forward;extra_global_optimization;observed_current_actions;not_native_GCML",
+  "status": "completed",
+  "training_added": 0
+}

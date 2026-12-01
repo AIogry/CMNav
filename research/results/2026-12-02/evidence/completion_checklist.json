@@ -1,0 +1,119 @@
+{
+  "schema": "cmnav.goal_acceptance.v1",
+  "recorded_at": "2026-12-01T21:04:53.980654+00:00",
+  "all_mandatory_met": false,
+  "numerical_work_complete": true,
+  "remaining_scientific_requirement": "POCML_full_text_reading",
+  "checks": [
+    {
+      "requirement": "pre_research_preservation",
+      "status": "passed",
+      "detail": "Original full archive and both remote branches verified before study",
+      "evidence": "research/checkpoints/2026-12-02/CHECKPOINT.txt"
+    },
+    {
+      "requirement": "large_MP3D_graphs",
+      "status": "passed",
+      "detail": "331-state position graph and 966-to-961 observation graph; state semantics separate",
+      "evidence": "adaptive_main/protocol.json"
+    },
+    {
+      "requirement": "adaptive_structure_cycle",
+      "status": "passed",
+      "detail": "Two proposals per graph/seed; training, development selection and acceptance/rejection recorded",
+      "evidence": "adaptive_main/summary.json"
+    },
+    {
+      "requirement": "capacity_and_fixed_controls",
+      "status": "passed",
+      "detail": "Fixed BFS/spectral, matched flat, width-2000 flat, static/topological/cold controls",
+      "evidence": "structure_controls/summary.json"
+    },
+    {
+      "requirement": "training_budget_confirmation",
+      "status": "passed",
+      "detail": "Six frozen arms; 2,000 additional replay visits per edge; counts and unequal batch/FLOP cost reported",
+      "evidence": "training_confirmation_audit_v2/audit.json"
+    },
+    {
+      "requirement": "planning_interfaces",
+      "status": "passed",
+      "detail": "High-level CML/GCML and graph search evaluated; extra flow/feedback explicitly distinguished",
+      "evidence": "interface_feedback/summary.json"
+    },
+    {
+      "requirement": "calibration_and_flow",
+      "status": "passed",
+      "detail": "Calibrated controls and full 48-pair flow cohort per graph/seed; no hidden search fallback",
+      "evidence": "flow_independent_audit/audit.json"
+    },
+    {
+      "requirement": "actual_RGB",
+      "status": "passed",
+      "detail": "Frozen identified DINOv2 on 3,864 RGB frames; actual images hashed; no symbolic substitution",
+      "evidence": "visual_features/summary.json"
+    },
+    {
+      "requirement": "visual_AB_C_and_controls",
+      "status": "passed",
+      "detail": "Shared candidates/memory/search; history/predictive and untrained/primitive-action ablations",
+      "evidence": "visual_association/summary.json"
+    },
+    {
+      "requirement": "input_and_goal_permissions",
+      "status": "passed_with_declared_deviation",
+      "detail": "Pose-assisted development threshold selection is privileged; observation-index goal is a separate offline protocol",
+      "evidence": "visual_association/protocol.json"
+    },
+    {
+      "requirement": "primitive_action_interface",
+      "status": "passed",
+      "detail": "State/history-conditioned local residual predictor; explicitly a CML-style probe, not full visual CML",
+      "evidence": "visual_prediction_ablation/summary.json"
+    },
+    {
+      "requirement": "deduplication_and_revisit_scope",
+      "status": "passed",
+      "detail": "Exact-byte exclusion stress and pose/heading proxy audits; not a new natural-revisit benchmark",
+      "evidence": "visual_duplicate_stress/summary.json"
+    },
+    {
+      "requirement": "physical_execution_claims",
+      "status": "passed",
+      "detail": "Offline graph routes and strict identity support kept separate from physical navigation",
+      "evidence": "independent_visual_audit/audit.json"
+    },
+    {
+      "requirement": "SPTM_SGM_reading",
+      "status": "passed",
+      "detail": "Local full text methods/protocols read; simplified controls not claimed as reproductions",
+      "evidence": "literature/sources.json"
+    },
+    {
+      "requirement": "POCML_full_text_reading",
+      "status": "pending_external_access",
+      "detail": "Abstract and metadata only; publisher authentication and OpenReview challenge; explicit CAPTCHA confirmation pending",
+      "evidence": "literature/sources.json"
+    },
+    {
+      "requirement": "tests_and_independent_checks",
+      "status": "passed",
+      "detail": "301 tests; original, training and flow saved-record audits passed",
+      "evidence": "tests_release.log"
+    },
+    {
+      "requirement": "resource_boundary",
+      "status": "passed",
+      "detail": "Physical GPU1 only; all training ended; process time and wall time below limits",
+      "evidence": "resource_receipt.json"
+    },
+    {
+      "requirement": "reports_and_recovery_sources",
+      "status": "prepared",
+      "detail": "Chinese technical and student explanations, figures, configs, source snapshots and failure cases exported",
+      "evidence": "report_full/sources.json"
+    }
+  ],
+  "delivery_verification": "Local archive and Git push are verified separately after this preparation snapshot; consult delivery-receipt.json in the backup directory.",
+  "negative_findings_are_valid_results": true
+}

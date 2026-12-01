@@ -1,0 +1,30 @@
+{
+  "arguments": [
+    "--continuation",
+    "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/model_conditioning"
+  ],
+  "config": {
+    "operation": "analyze",
+    "options": {
+      "continuation": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation",
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/model_conditioning"
+    },
+    "profile": "model-conditioning",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/model_conditioning_config.json",
+  "config_sha256": "70e67c2b61403e3d5df2c4099ef303d854fd9bc6ce8326e1341b117128ae9b52",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T20:00:01.572689+00:00",
+  "implementation": "cmnav.analysis.model_conditioning:main",
+  "operation": "analyze",
+  "profile": "model-conditioning",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T19:59:56.315548+00:00",
+  "status": "completed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

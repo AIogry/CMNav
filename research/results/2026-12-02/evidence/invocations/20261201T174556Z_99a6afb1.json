@@ -1,0 +1,36 @@
+{
+  "arguments": [
+    "--protocol",
+    "configs/contracts/adaptive_hierarchy_mp3d.json",
+    "--source-run",
+    "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main",
+    "--previous-controls",
+    "outputs/two_track_study/20261201T165612Z_10649cde/structure_controls",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback"
+  ],
+  "config": {
+    "operation": "hierarchy",
+    "options": {
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback",
+      "previous-controls": "outputs/two_track_study/20261201T165612Z_10649cde/structure_controls",
+      "protocol": "configs/contracts/adaptive_hierarchy_mp3d.json",
+      "source-run": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main"
+    },
+    "profile": "interface-feedback",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback_config.json",
+  "config_sha256": "f2b41396961c0acbb25b200536bd0f72d419971a0145d4089041dd8f0dccb0d3",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T17:45:59.310898+00:00",
+  "implementation": "cmnav.workflows.interface_feedback:main",
+  "operation": "hierarchy",
+  "profile": "interface-feedback",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T17:45:56.074052+00:00",
+  "status": "completed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

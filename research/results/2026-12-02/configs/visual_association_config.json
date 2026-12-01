@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "operation": "visual-memory",
+  "profile": "association",
+  "working_directory": "/home/eai/Navigation/CMNav",
+  "options": {
+    "protocol": "configs/contracts/visual_stitching_mp3d.json",
+    "output": "outputs/two_track_study/20261201T165612Z_10649cde/visual_association",
+    "features": "outputs/two_track_study/20261201T165612Z_10649cde/visual_features"
+  }
+}

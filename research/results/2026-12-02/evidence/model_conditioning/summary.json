@@ -1,0 +1,13 @@
+{
+  "definitions": {
+    "G": "CPU_float32_gate_on_observed_Q_prototypes;not_every_imagined_latent_state",
+    "Hessian": "unweighted_frozen_D_least_squares;actual_training_has_trajectory_weighting_and_joint_Q_updates",
+    "condition": "largest / smallest singular value retained at relative cutoff 1e-10",
+    "difference": "Q_target-Q_source",
+    "error_floor": "(actions-numerical_rank(D))/actions",
+    "inverse_error": "||W D-I||_F^2 / number_of_actions"
+  },
+  "models_checked": 344,
+  "scope": "observational_census;not_a_causal_intervention_on_condition_number",
+  "status": "completed"
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "operation": "diagnose-cml",
+  "profile": "flow-confirmation",
+  "working_directory": "/home/eai/Navigation/CMNav",
+  "options": {
+    "continuation": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation",
+    "output": "outputs/two_track_study/20261201T165612Z_10649cde/flow_confirmation"
+  }
+}

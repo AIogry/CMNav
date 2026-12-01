@@ -1,0 +1,30 @@
+{
+  "arguments": [
+    "--continuation",
+    "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/flow_confirmation"
+  ],
+  "config": {
+    "operation": "diagnose-cml",
+    "options": {
+      "continuation": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation",
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/flow_confirmation"
+    },
+    "profile": "flow-confirmation",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/flow_confirmation_config.json",
+  "config_sha256": "df4f1601ea603befa0589435fdb4767ad805f3eb622230c02ab037269ecae2a8",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T20:06:22.290179+00:00",
+  "implementation": "cmnav.workflows.adaptive_hierarchy:flow_confirmation_main",
+  "operation": "diagnose-cml",
+  "profile": "flow-confirmation",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T20:06:20.134901+00:00",
+  "status": "completed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

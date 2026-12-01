@@ -1,0 +1,72 @@
+{
+  "chosen": {
+    "feasible": true,
+    "precision": 0.9887640449438202,
+    "selected": 89,
+    "threshold": 0.9386014342308044,
+    "true_positive": 88,
+    "weight": 0.1
+  },
+  "state_projection_fit_session": "pRb_train_104759",
+  "test_labels_used": false,
+  "trials": [
+    {
+      "feasible": true,
+      "precision": 0.9887640449438202,
+      "selected": 89,
+      "threshold": 0.9386014342308044,
+      "true_positive": 88,
+      "weight": 0.1
+    },
+    {
+      "feasible": true,
+      "precision": 0.9555555555555556,
+      "selected": 90,
+      "threshold": 0.9333440065383911,
+      "true_positive": 86,
+      "weight": 0.25
+    },
+    {
+      "feasible": true,
+      "precision": 0.9647058823529412,
+      "selected": 85,
+      "threshold": 0.9289159774780273,
+      "true_positive": 82,
+      "weight": 0.5
+    }
+  ],
+  "untrained_control": {
+    "feasible": true,
+    "precision": 0.978021978021978,
+    "selected": 91,
+    "threshold": 0.9385583400726318,
+    "true_positive": 89,
+    "weight": 0.25
+  },
+  "untrained_trials": [
+    {
+      "feasible": true,
+      "precision": 0.956989247311828,
+      "selected": 93,
+      "threshold": 0.937929630279541,
+      "true_positive": 89,
+      "weight": 0.1
+    },
+    {
+      "feasible": true,
+      "precision": 0.978021978021978,
+      "selected": 91,
+      "threshold": 0.9385583400726318,
+      "true_positive": 89,
+      "weight": 0.25
+    },
+    {
+      "feasible": true,
+      "precision": 0.978021978021978,
+      "selected": 91,
+      "threshold": 0.9371445178985596,
+      "true_positive": 89,
+      "weight": 0.5
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "recorded_at": "2026-12-01T21:04:53.980654+00:00",
+  "goal_started_at": "2026-12-01T16:51:36+00:00",
+  "physical_training_gpu": 1,
+  "launch_mapping": "CUDA_VISIBLE_DEVICES=1;logical_cuda:0",
+  "registered_gpu_workloads": [
+    {
+      "path": "/home/eai/Navigation/CMNav/outputs/experiment_invocations/20261201T183916Z_edb58f35/invocation.json",
+      "operation": "hierarchy",
+      "profile": "training-continuation",
+      "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/training_continuation_config.json",
+      "status": "completed",
+      "started_at": "2026-12-01T18:39:16.361963+00:00",
+      "finished_at": "2026-12-01T19:16:48.801382+00:00",
+      "seconds": 2252.439419
+    },
+    {
+      "path": "/home/eai/Navigation/CMNav/outputs/experiment_invocations/20261201T170342Z_0322c6f5/invocation.json",
+      "operation": "hierarchy",
+      "profile": "adaptive-regions",
+      "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/adaptive_preflight_config.json",
+      "status": "completed",
+      "started_at": "2026-12-01T17:03:42.019148+00:00",
+      "finished_at": "2026-12-01T17:04:24.564050+00:00",
+      "seconds": 42.544902
+    },
+    {
+      "path": "/home/eai/Navigation/CMNav/outputs/experiment_invocations/20261201T170725Z_b720618e/invocation.json",
+      "operation": "hierarchy",
+      "profile": "adaptive-regions",
+      "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main_config.json",
+      "status": "completed",
+      "started_at": "2026-12-01T17:07:25.514128+00:00",
+      "finished_at": "2026-12-01T17:25:18.026161+00:00",
+      "seconds": 1072.512033
+    },
+    {
+      "path": "/home/eai/Navigation/CMNav/outputs/experiment_invocations/20261201T173052Z_53ff38da/invocation.json",
+      "operation": "hierarchy",
+      "profile": "structure-controls",
+      "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/structure_controls_config.json",
+      "status": "completed",
+      "started_at": "2026-12-01T17:30:52.791672+00:00",
+      "finished_at": "2026-12-01T17:32:48.569821+00:00",
+      "seconds": 115.778149
+    },
+    {
+      "path": "/home/eai/Navigation/CMNav/outputs/experiment_invocations/20261201T172336Z_dcde02f9/invocation.json",
+      "operation": "visual-memory",
+      "profile": "features",
+      "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/visual_features_config.json",
+      "status": "completed",
+      "started_at": "2026-12-01T17:23:36.320234+00:00",
+      "finished_at": "2026-12-01T17:23:47.443146+00:00",
+      "seconds": 11.122912
+    }
+  ],
+  "summed_registered_process_seconds": 3494.397415,
+  "summed_registered_process_hours": 0.9706659486111111,
+  "scope": "process wall time includes CPU work; small overlap double-counted; not measured full GPU utilization",
+  "extra_gpu_probes": [
+    "sub-second CUDA availability check",
+    "128-frame visual compute probe, model-load+extraction 0.694s plus startup"
+  ],
+  "gpu_budget_hours": 6,
+  "wall_budget_hours": 8,
+  "all_registered_gpu_workloads_completed": true,
+  "wall_seconds_at_delivery_preparation": 15197.980654,
+  "gpu_release_check": {
+    "physical_gpu": 1,
+    "memory_used_MiB": 15,
+    "utilization_percent": 0,
+    "compute_process_rows": 0,
+    "scope": "nvidia-smi observation at delivery preparation; no jobs terminated"
+  }
+}

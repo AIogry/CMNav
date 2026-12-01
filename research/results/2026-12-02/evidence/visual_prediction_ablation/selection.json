@@ -1,0 +1,110 @@
+{
+  "constant_primitive_increment": {
+    "chosen": {
+      "feasible": true,
+      "precision": 0.978021978021978,
+      "selected": 91,
+      "threshold": 0.93900465965271,
+      "true_positive": 89,
+      "weight": 0.25
+    },
+    "trials": [
+      {
+        "feasible": true,
+        "precision": 0.956989247311828,
+        "selected": 93,
+        "threshold": 0.9378836750984192,
+        "true_positive": 89,
+        "weight": 0.1
+      },
+      {
+        "feasible": true,
+        "precision": 0.978021978021978,
+        "selected": 91,
+        "threshold": 0.93900465965271,
+        "true_positive": 89,
+        "weight": 0.25
+      },
+      {
+        "feasible": true,
+        "precision": 0.978021978021978,
+        "selected": 91,
+        "threshold": 0.9380371570587158,
+        "true_positive": 89,
+        "weight": 0.5
+      }
+    ]
+  },
+  "state_only_17": {
+    "chosen": {
+      "feasible": true,
+      "precision": 0.9782608695652174,
+      "selected": 92,
+      "threshold": 0.9409962296485901,
+      "true_positive": 90,
+      "weight": 0.25
+    },
+    "trials": [
+      {
+        "feasible": true,
+        "precision": 0.967032967032967,
+        "selected": 91,
+        "threshold": 0.9413480162620544,
+        "true_positive": 88,
+        "weight": 0.1
+      },
+      {
+        "feasible": true,
+        "precision": 0.9782608695652174,
+        "selected": 92,
+        "threshold": 0.9409962296485901,
+        "true_positive": 90,
+        "weight": 0.25
+      },
+      {
+        "feasible": true,
+        "precision": 0.9574468085106383,
+        "selected": 94,
+        "threshold": 0.941129207611084,
+        "true_positive": 90,
+        "weight": 0.5
+      }
+    ]
+  },
+  "state_only_7": {
+    "chosen": {
+      "feasible": true,
+      "precision": 0.9782608695652174,
+      "selected": 92,
+      "threshold": 0.9409923553466797,
+      "true_positive": 90,
+      "weight": 0.25
+    },
+    "trials": [
+      {
+        "feasible": true,
+        "precision": 0.967032967032967,
+        "selected": 91,
+        "threshold": 0.9413561820983887,
+        "true_positive": 88,
+        "weight": 0.1
+      },
+      {
+        "feasible": true,
+        "precision": 0.9782608695652174,
+        "selected": 92,
+        "threshold": 0.9409923553466797,
+        "true_positive": 90,
+        "weight": 0.25
+      },
+      {
+        "feasible": true,
+        "precision": 0.9574468085106383,
+        "selected": 94,
+        "threshold": 0.9411700963973999,
+        "true_positive": 90,
+        "weight": 0.5
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "arguments": [
+    "--continuation",
+    "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation",
+    "--source-run",
+    "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/paired_training"
+  ],
+  "config": {
+    "operation": "hierarchy",
+    "options": {
+      "continuation": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation",
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/paired_training",
+      "source-run": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main"
+    },
+    "profile": "paired-training",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/paired_training_config.json",
+  "config_sha256": "d67033c0698645cffaf4ffb8b7ed6ac6c1d913f23c1d724ed64b07cb901c4904",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T19:22:29.659194+00:00",
+  "implementation": "cmnav.workflows.adaptive_hierarchy:paired_training_main",
+  "operation": "hierarchy",
+  "profile": "paired-training",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T19:21:52.484305+00:00",
+  "status": "completed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

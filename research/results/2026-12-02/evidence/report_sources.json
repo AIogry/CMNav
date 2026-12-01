@@ -1,0 +1,27 @@
+{
+  "audits": {
+    "independent_audit_v2": "0bb5893fb3f610df8a73151657f54b597542cfe3088a3b98de34958731f77f0d",
+    "independent_visual_audit": "4b7db9544f1654dd6928667bd9894a99010cefa03c55eed59397769a3299c96f",
+    "training_confirmation_audit": "7328023cc39e85e6278ab66f09bd70a01e30236fffd65f25e617577decef3b8c"
+  },
+  "confidence_intervals_claimed": false,
+  "figures_are_descriptive": true,
+  "raw_images_included": false,
+  "run": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde",
+  "summaries": {
+    "adaptive_main": "59c1c1646bddce8c4ed7057443c24b8a580379abb494b0326085643352938878",
+    "flow_confirmation": "d9ba797b4027cc53f1df6e58aa2a04dd981c6fcf7cdae8f7005ced0ee7b60052",
+    "identity_closure": "42eca8f6387d8d8bb81c3349e0467939cd3e50dffe9feea8a2cc953043e9d313",
+    "identity_closure_goal_audit": "a17cecf3ce835520cf5acd63eab91ec1fa43999010180b76b4c914af776db48c",
+    "identity_position_audit_v2": "a6304654f02658d33829756a612692608a93a74d01b8206db598685631f6f409",
+    "interface_feedback": "2b0716fddca93f04192ce41e60d3faebb9091cac3410e0057591f6d431e6d998",
+    "model_conditioning": "1c3abf330b3835621e6b7a21e7b4ee25b27d76a194b27c35fef15fb8b2b7c179",
+    "paired_training": "462e66263bfde8fd84528dd2b641b9982d40db0402b0e1ed192c1adabf4691e5",
+    "structure_controls": "ea6ed0986e03e64c27dda83fd40d5601f0280b91a1f8a1e88438a01c0188d2f2",
+    "training_continuation": "9a74b1208da4b69e848330ff2e0f9f681d981195d9872bf4b3edb21c3bb4320e",
+    "visual_association": "62dbb198dbcab92c2b439384e4f0958db9bfc2ee7437c8ade37ce492137ff9f6",
+    "visual_duplicate_stress": "829b79eb40117b43d9a1af5c4ce89870bee06deddd6187fe6cba7beea8cec6c3",
+    "visual_features": "73ebcf70951d14feb2e315e1ef8c19bbb5905930b270f9fe1522aed41767bb58",
+    "visual_prediction_ablation": "0e27b6070c913cdf640c53d5efa37bdce1bd784ae3bfbede638cf0c3f543a85a"
+  }
+}

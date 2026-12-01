@@ -1,0 +1,45 @@
+{
+  "history": {
+    "feasible": true,
+    "precision": 0.9887640449438202,
+    "selected": 89,
+    "threshold": 0.9437593817710876,
+    "true_positive": 88,
+    "weight": 0.1
+  },
+  "history_trials": [
+    {
+      "feasible": true,
+      "precision": 0.9887640449438202,
+      "selected": 89,
+      "threshold": 0.9437593817710876,
+      "true_positive": 88,
+      "weight": 0.1
+    },
+    {
+      "feasible": true,
+      "precision": 0.9878048780487805,
+      "selected": 82,
+      "threshold": 0.9383411407470703,
+      "true_positive": 81,
+      "weight": 0.25
+    },
+    {
+      "feasible": true,
+      "precision": 0.9571428571428572,
+      "selected": 70,
+      "threshold": 0.9312820434570312,
+      "true_positive": 67,
+      "weight": 0.5
+    }
+  ],
+  "privileged_use": "development_pose_labels_select_thresholds_only;not_predictor_training",
+  "test_labels_used": false,
+  "visual": {
+    "feasible": true,
+    "precision": 0.978494623655914,
+    "selected": 93,
+    "threshold": 0.9533455967903137,
+    "true_positive": 91
+  }
+}

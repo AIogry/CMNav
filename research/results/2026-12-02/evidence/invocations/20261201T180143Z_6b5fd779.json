@@ -1,0 +1,30 @@
+{
+  "arguments": [
+    "--run",
+    "outputs/two_track_study/20261201T165612Z_10649cde",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/independent_audit_v2"
+  ],
+  "config": {
+    "operation": "analyze",
+    "options": {
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/independent_audit_v2",
+      "run": "outputs/two_track_study/20261201T165612Z_10649cde"
+    },
+    "profile": "two-track",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/independent_audit_v2_config.json",
+  "config_sha256": "3c9daaa1e6a5237beee7ad08022864b938ba2d4ad0198840586ea7c920c51de2",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T18:02:08.860646+00:00",
+  "implementation": "cmnav.analysis.two_track_audit:main",
+  "operation": "analyze",
+  "profile": "two-track",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T18:01:43.177765+00:00",
+  "status": "completed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "operation": "hierarchy",
+  "profile": "paired-training",
+  "working_directory": "/home/eai/Navigation/CMNav",
+  "options": {
+    "continuation": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation",
+    "source-run": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main",
+    "output": "outputs/two_track_study/20261201T165612Z_10649cde/paired_training"
+  }
+}

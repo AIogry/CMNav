@@ -1,0 +1,5 @@
+fraction,all_eligible,initial_distance_over_1m,exact_position_successes,position_radius_successes,position_radius_distant_successes
+0.0,171550,155430,171550,171550,155430
+0.25,171550,155430,167485,167617,151821
+0.5,171550,155430,168312,168834,153069
+1.0,171550,155430,168510,169090,153210

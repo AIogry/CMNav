@@ -1,0 +1,14 @@
+{
+  "before_after_device": "CPU",
+  "blocks_checked": 248,
+  "budget_scope": "equal_additional_visits_per_edge;updates_and_dense_readout_MACs_reported_not_claimed_equal",
+  "execution_records_checked": 10176,
+  "frozen_structures_checked": 72,
+  "query_counts": {
+    "0": 48,
+    "1": 48
+  },
+  "schema": "cmnav.training_confirmation_audit.v1",
+  "status": "passed",
+  "training_reports_checked": 516
+}

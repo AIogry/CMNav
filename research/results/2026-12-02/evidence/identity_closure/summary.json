@@ -1,0 +1,61 @@
+{
+  "candidate_identity_pairs": 314,
+  "cost_note": "movement_cost_one_identity_cost_zero;linear_and_flow_queries_minimize_unweighted_energy_not_physical_shortest_path",
+  "elapsed_seconds": 4.148394702002406,
+  "information_control": "fixed_observation_nodes_goals_Q_and_actual_action_edges;only_correct_identity_links_added",
+  "post_hoc": true,
+  "queries": 48,
+  "rows": [
+    {
+      "added_identity_pairs": 0,
+      "edges": 970,
+      "fraction": 0.0,
+      "setup_seconds": 0.18149575003189966,
+      "states": 966,
+      "successes": {
+        "linear_current": 48,
+        "linear_initial": 48,
+        "nonnegative_initial": 48
+      }
+    },
+    {
+      "added_identity_pairs": 78,
+      "edges": 1126,
+      "fraction": 0.25,
+      "setup_seconds": 0.19927923899376765,
+      "states": 966,
+      "successes": {
+        "linear_current": 47,
+        "linear_initial": 41,
+        "nonnegative_initial": 48
+      }
+    },
+    {
+      "added_identity_pairs": 157,
+      "edges": 1284,
+      "fraction": 0.5,
+      "setup_seconds": 0.21394021000014618,
+      "states": 966,
+      "successes": {
+        "linear_current": 46,
+        "linear_initial": 45,
+        "nonnegative_initial": 48
+      }
+    },
+    {
+      "added_identity_pairs": 314,
+      "edges": 1598,
+      "fraction": 1.0,
+      "setup_seconds": 0.26083834405289963,
+      "states": 966,
+      "successes": {
+        "linear_current": 46,
+        "linear_initial": 47,
+        "nonnegative_initial": 48
+      }
+    }
+  ],
+  "schema": "cmnav.exact_identity_closure_study.v1",
+  "scope": "ideal_identity_encoding_and_calibrated_inverse;no_neural_training;true_pose_supplies_added_identity_connections",
+  "status": "completed"
+}

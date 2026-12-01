@@ -1,0 +1,30 @@
+{
+  "arguments": [
+    "--source-run",
+    "outputs/two_track_study/20261201T165612Z_10649cde/identity_closure",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/identity_closure_exhaustive"
+  ],
+  "config": {
+    "operation": "diagnose-cml",
+    "options": {
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/identity_closure_exhaustive",
+      "source-run": "outputs/two_track_study/20261201T165612Z_10649cde/identity_closure"
+    },
+    "profile": "identity-closure-exhaustive",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/identity_closure_exhaustive_config.json",
+  "config_sha256": "42bd8e40e8f6e368f2a6516315061d940fba6eae4a0f9a4380d6693353f2130f",
+  "exit_code": 0,
+  "finished_at": "2026-12-01T18:16:12.433274+00:00",
+  "implementation": "cmnav.workflows.identity_closure:exhaustive_main",
+  "operation": "diagnose-cml",
+  "profile": "identity-closure-exhaustive",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T18:16:10.047449+00:00",
+  "status": "completed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "operation": "hierarchy",
+  "profile": "training-continuation",
+  "working_directory": "/home/eai/Navigation/CMNav",
+  "options": {
+    "protocol": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation_protocol.json",
+    "source-run": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main",
+    "previous-feedback": "outputs/two_track_study/20261201T165612Z_10649cde/interface_feedback",
+    "output": "outputs/two_track_study/20261201T165612Z_10649cde/training_continuation"
+  }
+}

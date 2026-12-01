@@ -1,0 +1,31 @@
+{
+  "arguments": [
+    "--run",
+    "outputs/two_track_study/20261201T165612Z_10649cde",
+    "--output",
+    "outputs/two_track_study/20261201T165612Z_10649cde/independent_audit"
+  ],
+  "config": {
+    "operation": "analyze",
+    "options": {
+      "output": "outputs/two_track_study/20261201T165612Z_10649cde/independent_audit",
+      "run": "outputs/two_track_study/20261201T165612Z_10649cde"
+    },
+    "profile": "two-track",
+    "schema_version": 1,
+    "working_directory": "/home/eai/Navigation/CMNav"
+  },
+  "config_path": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/independent_audit_config.json",
+  "config_sha256": "bee033b2c709cce3d8e0084d468d97f345ce511d77e9f779504f3a22dbc13495",
+  "error": "AssertionError: Recorded reference distance differs from independent BFS",
+  "exit_code": 1,
+  "finished_at": "2026-12-01T18:00:48.649361+00:00",
+  "implementation": "cmnav.analysis.two_track_audit:main",
+  "operation": "analyze",
+  "profile": "two-track",
+  "python": "/home/eai/Navigation/CMNav/.env-gpu/bin/python",
+  "schema": "cmnav.experiment_invocation.v1",
+  "started_at": "2026-12-01T18:00:48.385597+00:00",
+  "status": "failed",
+  "working_directory": "/home/eai/Navigation/CMNav"
+}

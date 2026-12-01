@@ -1,0 +1,73 @@
+graph,seed,method,condition,successes,tasks,parameters,dense_readout_macs,actual_steps_including_failures,source_bank
+0,7,Flat warmup,raw,7,48,1816000,148005000,299,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial
+0,7,Flat warmup,calibrated,42,48,1816000,374220000,756,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial
+0,7,Flat 1000,raw,13,48,1816000,134640000,272,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_d1000_rate0
+0,7,Flat 1000,calibrated,42,48,1816000,374220000,756,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_d1000_rate0
+0,7,Flat matched,raw,15,48,1823264,161518500,325,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_d1004_rate0
+0,7,Flat matched,calibrated,42,48,1823264,375716880,756,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_d1004_rate0
+0,7,Flat 2000,raw,13,48,3632000,252450000,255,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_d2000_rate0
+0,7,Flat 2000,calibrated,42,48,3632000,748440000,756,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_d2000_rate0
+0,7,Fixed BFS,raw,16,48,1803864,36715360,402,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/balanced_bfs
+0,7,Fixed BFS,calibrated,45,48,1803864,81485896,928,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/balanced_bfs
+0,7,Fixed spectral,raw,15,48,1807528,25107496,366,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/spectral_connected
+0,7,Fixed spectral,calibrated,41,48,1807528,57170432,802,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/spectral_connected
+0,7,Adaptive selected,raw,15,48,1823152,42672264,273,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/adaptive_round_01
+0,7,Adaptive selected,calibrated,44,48,1823152,127898880,844,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/adaptive_round_01
+0,7,Adaptive proposal,raw,15,48,1823152,42672264,273,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/adaptive_round_01
+0,7,Adaptive proposal,calibrated,44,48,1823152,127898880,844,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/adaptive_round_01
+0,7,Learned partition / scratch,raw,13,48,1823152,54756504,351,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/learned_partition_from_initial
+0,7,Learned partition / scratch,calibrated,44,48,1823152,127898880,844,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/learned_partition_from_initial
+0,17,Flat warmup,raw,10,48,1816000,147510000,298,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/flat_initial
+0,17,Flat warmup,calibrated,42,48,1816000,374220000,756,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/flat_initial
+0,17,Flat 1000,raw,13,48,1816000,165330000,334,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/flat_d1000_rate0
+0,17,Flat 1000,calibrated,42,48,1816000,374220000,756,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/flat_d1000_rate0
+0,17,Flat matched,raw,12,48,1812368,167963400,340,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/flat_d998_rate0
+0,17,Flat matched,calibrated,42,48,1812368,373471560,756,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/flat_d998_rate0
+0,17,Flat 2000,raw,12,48,3632000,275220000,278,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/flat_d2000_rate0
+0,17,Flat 2000,calibrated,42,48,3632000,748440000,756,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/flat_d2000_rate0
+0,17,Fixed BFS,raw,17,48,1803864,45255920,497,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/balanced_bfs
+0,17,Fixed BFS,calibrated,45,48,1803864,81485896,928,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/balanced_bfs
+0,17,Fixed spectral,raw,14,48,1807528,23901832,372,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/spectral_connected
+0,17,Fixed spectral,calibrated,40,48,1807528,57075432,801,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/spectral_connected
+0,17,Adaptive selected,raw,15,48,1812000,43491496,279,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/adaptive_round_01
+0,17,Adaptive selected,calibrated,39,48,1812000,126930016,821,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/adaptive_round_01
+0,17,Adaptive proposal,raw,15,48,1812000,43491496,279,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/adaptive_round_01
+0,17,Adaptive proposal,calibrated,39,48,1812000,126930016,821,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/adaptive_round_01
+0,17,Learned partition / scratch,raw,16,48,1812000,45411384,297,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/learned_partition_from_initial
+0,17,Learned partition / scratch,calibrated,39,48,1812000,126930016,821,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_17/learned_partition_from_initial
+1,7,Flat warmup,raw,30,48,3841000,4388160000,4571,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/flat_initial
+1,7,Flat warmup,calibrated,48,48,3841000,3813120000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/flat_initial
+1,7,Flat 1000,raw,31,48,3841000,4075200000,4245,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/flat_d1000_rate0
+1,7,Flat 1000,calibrated,48,48,3841000,3813120000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/flat_d1000_rate0
+1,7,Flat matched,raw,31,48,3841000,4075200000,4245,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/flat_d1000_rate0
+1,7,Flat matched,calibrated,48,48,3841000,3813120000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/flat_d1000_rate0
+1,7,Flat 2000,raw,27,48,7682000,8415360000,4383,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/flat_d2000_rate0
+1,7,Flat 2000,calibrated,48,48,7682000,7626240000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/flat_d2000_rate0
+1,7,Fixed BFS,raw,35,48,3824048,143516312,2394,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/balanced_bfs
+1,7,Fixed BFS,calibrated,48,48,3824048,229067088,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/balanced_bfs
+1,7,Fixed spectral,raw,34,48,3818336,81764880,2172,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/spectral_connected
+1,7,Fixed spectral,calibrated,48,48,3818336,148727000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/spectral_connected
+1,7,Adaptive selected,raw,30,48,3841000,4388160000,4571,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/flat_initial
+1,7,Adaptive selected,calibrated,48,48,3841000,3813120000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/flat_initial
+1,7,Adaptive proposal,raw,31,48,3839280,2782425512,4245,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/adaptive_round_00
+1,7,Adaptive proposal,calibrated,48,48,3839280,2168952816,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/adaptive_round_00
+1,7,Learned partition / scratch,raw,31,48,3839280,2782425512,4245,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/learned_partition_from_initial
+1,7,Learned partition / scratch,calibrated,48,48,3839280,2168952816,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_7/learned_partition_from_initial
+1,17,Flat warmup,raw,24,48,3841000,4957440000,5164,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/flat_initial
+1,17,Flat warmup,calibrated,48,48,3841000,3813120000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/flat_initial
+1,17,Flat 1000,raw,25,48,3841000,4762560000,4961,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/flat_d1000_rate1
+1,17,Flat 1000,calibrated,48,48,3841000,3813120000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/flat_d1000_rate1
+1,17,Flat matched,raw,25,48,3841000,4762560000,4961,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/flat_d1000_rate1
+1,17,Flat matched,calibrated,48,48,3841000,3813120000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/flat_d1000_rate1
+1,17,Flat 2000,raw,34,48,7682000,9576960000,4988,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/flat_d2000_rate0
+1,17,Flat 2000,calibrated,48,48,7682000,7626240000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/flat_d2000_rate0
+1,17,Fixed BFS,raw,25,48,3824048,116363048,1939,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/balanced_bfs
+1,17,Fixed BFS,calibrated,48,48,3824048,229067088,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/balanced_bfs
+1,17,Fixed spectral,raw,38,48,3818336,115709280,3210,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/spectral_connected
+1,17,Fixed spectral,calibrated,48,48,3818336,148727000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/spectral_connected
+1,17,Adaptive selected,raw,24,48,3841000,4957440000,5164,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/flat_initial
+1,17,Adaptive selected,calibrated,48,48,3841000,3813120000,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/flat_initial
+1,17,Adaptive proposal,raw,27,48,3839280,2692014512,4200,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/adaptive_round_00
+1,17,Adaptive proposal,calibrated,48,48,3839280,2168952816,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/adaptive_round_00
+1,17,Learned partition / scratch,raw,25,48,3839280,2745834512,4278,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/learned_partition_from_initial
+1,17,Learned partition / scratch,calibrated,48,48,3839280,2168952816,3972,outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_001/seed_17/learned_partition_from_initial

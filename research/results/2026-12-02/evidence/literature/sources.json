@@ -1,0 +1,23 @@
+{
+  "local_papers": [
+    {
+      "path": "/home/eai/papers/cognitive map/graph/04_learned_graph_planning/2018_Savinov_Semi-parametric_Topological_Memory.pdf",
+      "sha256": "025af0ec16f646711869a512ceee89b1b6ef12f6f6a0ae68e3a145b6abde3976",
+      "read_scope": "methods_and_experiment_protocol_from_full_local_text"
+    },
+    {
+      "path": "/home/eai/papers/cognitive map/graph/04_learned_graph_planning/2020_Emmons_Sparse_Graphical_Memory.pdf",
+      "sha256": "51891ee8c9510c745e200a2302358cb0538cf5ba226b3be302e6a488321310bc",
+      "read_scope": "methods_and_experiment_protocol_from_full_local_text"
+    }
+  ],
+  "POCML": {
+    "doi": "10.1016/j.iswa.2025.200551",
+    "openreview_id": "Oq8bDXRf4F",
+    "read_scope": "abstract_and_publication_metadata_only",
+    "publisher_full_api": "401 AUTHENTICATION_ERROR Invalid API Key",
+    "openreview_pdf_api": "403 ChallengeRequiredError",
+    "captcha_permission": "pending_explicit_user_reply",
+    "full_text_reading_completed": false
+  }
+}

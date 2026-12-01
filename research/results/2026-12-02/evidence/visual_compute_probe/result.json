@@ -1,0 +1,26 @@
+{
+  "batch_size": 32,
+  "encoder": {
+    "depth_used": false,
+    "device": "cuda:0",
+    "feature_dimension": 384,
+    "frozen": true,
+    "image_file_hashes_sha256": "cd0208da2bccd6ab5aa7edb83191ca783fa631d88d32b4cc4641205e77ce0de1",
+    "model": "DINOv2_ViT-S14",
+    "parameters": 22056576,
+    "preprocessing": "full_RGB_image_resized_224_square_bicubic;ImageNet_mean_std;L2_normalized_cls_token",
+    "seconds": 0.43118542298907414,
+    "source_commit": "e1277af2ba9496fbadf7aec6eba56e8d882d1e35",
+    "weights_path": "/home/eai/Navigation/CMNav/.cache/dinov2_vits14_pretrain.pth",
+    "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+  },
+  "extraction_seconds": 0.43118542298907414,
+  "frames": 128,
+  "maximum_feature_difference": 0.0,
+  "peak_allocated_MiB": 298.09521484375,
+  "peak_reserved_MiB": 372.0,
+  "physical_gpu": 1,
+  "scope": "standalone_repeated_feature_probe;warm_file_cache;not_full_training_or_simulator_cost",
+  "status": "completed",
+  "wall_seconds_including_model_load": 0.6935580230201595
+}

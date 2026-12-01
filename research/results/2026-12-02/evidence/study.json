@@ -1,0 +1,67 @@
+{
+  "schema": "cmnav.two_track_study.v1",
+  "status": "numerical_work_completed_delivery_preparing_literature_pending",
+  "context_date": "2026-12-02",
+  "started_at": "2026-12-01T16:56:12.198386+00:00",
+  "deadline_at": "2026-12-02T00:51:36+00:00",
+  "max_gpu_seconds": 21600,
+  "physical_gpu": 1,
+  "baseline_commit": "a8fa61f080e21bde7d4473637bec01b299e70982",
+  "goal_file": "research/checkpoints/2026-12-02/GOAL.txt",
+  "tracks": {
+    "adaptive_hierarchy": {
+      "status": "primary_controls_continuation_paired_evaluation_and_audits_completed",
+      "preflight": "adaptive_preflight",
+      "main_config": "adaptive_main_config.json",
+      "main_output": "adaptive_main"
+    },
+    "visual_stitching": {
+      "status": "actual_RGB_baselines_ablations_and_audits_completed",
+      "feature_config": "visual_features_config.json",
+      "association_config": "visual_association_config.json",
+      "timing_note": "Feature extraction may overlap our own adaptive evaluation on GPU1; dense arithmetic counts remain reported, overlap wall time is not a fair speed comparison."
+    }
+  },
+  "completed_processes": {
+    "adaptive_main": 1071.7,
+    "visual_features": 10.36,
+    "visual_association": 2.27
+  },
+  "planned_followups": [],
+  "goal_started_at": "2026-12-01T16:51:36+00:00",
+  "additional_completed": [
+    "flow_confirmation",
+    "flow_independent_audit",
+    "identity_closure",
+    "identity_closure_exhaustive",
+    "identity_closure_goal_audit",
+    "identity_position_audit_v2",
+    "independent_audit_v2",
+    "independent_visual_audit",
+    "interface_feedback",
+    "model_conditioning",
+    "paired_training",
+    "report_full",
+    "report_v2",
+    "structure_controls",
+    "training_confirmation_audit_v2",
+    "training_continuation",
+    "visual_compute_probe",
+    "visual_duplicate_stress",
+    "visual_prediction_ablation"
+  ],
+  "pending": [
+    "POCML_full_text_confirmation",
+    "archive_and_git_delivery_receipt"
+  ],
+  "literature_access": {
+    "SPTM": "local_full_text_read",
+    "SGM": "local_full_text_read",
+    "POCML": "abstract_and_metadata_verified_full_text_captcha_pending_user_confirmation"
+  },
+  "active_processes": {},
+  "code_checkpoint": "ccc2bfdd0cfe65f04c13688c3a60bd5a0981d0cb",
+  "tests": "301 passed in 2.79s; see tests_release.log",
+  "code_checkpoint_pushed": true,
+  "updated_at": "2026-12-01T21:04:53.980654+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "elapsed_seconds": 10.36197935900418,
+  "schema": "cmnav.visual_features_run.v1",
+  "sessions": [
+    {
+      "feature_sha256": "4edd700ce566455aae233a8b888600e8a9617470e6353e9cf96f9cea2bc9228f",
+      "frames": 966,
+      "name": "pRb_train_104759",
+      "role": "train",
+      "seconds": 2.4192482559592463
+    },
+    {
+      "feature_sha256": "463c0fa58179a10b5033222ff31972075c71bc2332956a4cde36da70a30aeec4",
+      "frames": 966,
+      "name": "pRb_development_104761",
+      "role": "development",
+      "seconds": 2.2424208099837415
+    },
+    {
+      "feature_sha256": "e1ed4d8dd2e8e08938cc62ef9bb6dce4b2d3ac4b3d5f67f72a7190012e6f6ef1",
+      "frames": 966,
+      "name": "pRb_heldout_session_104773",
+      "role": "heldout_session",
+      "seconds": 2.261406907986384
+    },
+    {
+      "feature_sha256": "cdfc21e35fefd045361753e24b5c257d4ca099a10b07c8f6104cab9bd204598d",
+      "frames": 966,
+      "name": "D7_transfer_scene_104759",
+      "role": "transfer_scene",
+      "seconds": 2.3794426909880713
+    }
+  ],
+  "status": "completed"
+}

@@ -1,0 +1,44 @@
+{
+  "history": {
+    "feasible": true,
+    "precision": 0.9583333333333334,
+    "selected": 24,
+    "threshold": 0.9437593817710876,
+    "true_positive": 23
+  },
+  "prediction_17": {
+    "feasible": true,
+    "precision": 0.9583333333333334,
+    "selected": 24,
+    "threshold": 0.9395931959152222,
+    "true_positive": 23
+  },
+  "prediction_7": {
+    "feasible": true,
+    "precision": 0.9583333333333334,
+    "selected": 24,
+    "threshold": 0.9396488070487976,
+    "true_positive": 23
+  },
+  "untrained_17": {
+    "feasible": true,
+    "precision": 0.9545454545454546,
+    "selected": 22,
+    "threshold": 0.9443484544754028,
+    "true_positive": 21
+  },
+  "untrained_7": {
+    "feasible": true,
+    "precision": 0.9545454545454546,
+    "selected": 22,
+    "threshold": 0.94426429271698,
+    "true_positive": 21
+  },
+  "visual": {
+    "feasible": true,
+    "precision": 1.0,
+    "selected": 18,
+    "threshold": 0.9710986614227295,
+    "true_positive": 18
+  }
+}

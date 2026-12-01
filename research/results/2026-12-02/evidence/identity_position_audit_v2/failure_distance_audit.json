@@ -1,0 +1,124 @@
+{
+  "failed_raw_pairs": 1179,
+  "minimum_distance_quantiles_m": [
+    0.2500006731792826,
+    0.2500006731792826,
+    0.7340699662503287,
+    1.2410157767461396,
+    2.536789442138473
+  ],
+  "never_within_1m": 483,
+  "selected_far_examples": [
+    {
+      "cycle": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "goal": 106,
+      "minimum_margin": 0.010450817379239918,
+      "minimum_visited_goal_distance_m": 1.2410157767461396,
+      "raw_goal": 115,
+      "raw_start": 0,
+      "start": 0
+    },
+    {
+      "cycle": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "goal": 106,
+      "minimum_margin": 0.010450817379239918,
+      "minimum_visited_goal_distance_m": 1.2410157767461396,
+      "raw_goal": 115,
+      "raw_start": 1,
+      "start": 1
+    },
+    {
+      "cycle": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "goal": 106,
+      "minimum_margin": 0.010450817379239918,
+      "minimum_visited_goal_distance_m": 1.2410157767461396,
+      "raw_goal": 115,
+      "raw_start": 2,
+      "start": 2
+    },
+    {
+      "cycle": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "goal": 106,
+      "minimum_margin": 0.010450817379239918,
+      "minimum_visited_goal_distance_m": 1.2410157767461396,
+      "raw_goal": 115,
+      "raw_start": 3,
+      "start": 3
+    },
+    {
+      "cycle": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "goal": 106,
+      "minimum_margin": 0.010450817379239918,
+      "minimum_visited_goal_distance_m": 1.2410157767461396,
+      "raw_goal": 115,
+      "raw_start": 4,
+      "start": 4
+    }
+  ],
+  "selection": "all_failed_pairs_with_initial_distance_over_1m;rank_never_within_1m_cases_by_cycle_margin"
+}

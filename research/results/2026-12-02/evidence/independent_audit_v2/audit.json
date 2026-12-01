@@ -1,0 +1,59 @@
+{
+  "execution_traces_checked": 12816,
+  "feedback_traces_checked": 576,
+  "schema": "cmnav.two_track_audit.v1",
+  "scope": "actual executed directed paths, success and distance summaries, disjoint cohorts, certified identity contraction and RGB feature lineage;not_all_internal_imagined_candidates",
+  "split_checks": [
+    {
+      "certified_identity_edges_rechecked": 0,
+      "cohort_counts": {
+        "control": 48,
+        "development": 24,
+        "feedback": 24,
+        "test": 48,
+        "train": 24
+      },
+      "graph": 0,
+      "unique_new_queries": 168
+    },
+    {
+      "certified_identity_edges_rechecked": 10,
+      "cohort_counts": {
+        "control": 48,
+        "development": 24,
+        "feedback": 24,
+        "test": 48,
+        "train": 24
+      },
+      "graph": 1,
+      "unique_new_queries": 168
+    }
+  ],
+  "status": "passed",
+  "visual_sources": [
+    {
+      "frames": 966,
+      "role": "transfer_scene",
+      "session": "D7_transfer_scene_104759",
+      "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+    },
+    {
+      "frames": 966,
+      "role": "development",
+      "session": "pRb_development_104761",
+      "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+    },
+    {
+      "frames": 966,
+      "role": "heldout_session",
+      "session": "pRb_heldout_session_104773",
+      "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+    },
+    {
+      "frames": 966,
+      "role": "train",
+      "session": "pRb_train_104759",
+      "weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9"
+    }
+  ]
+}

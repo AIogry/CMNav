@@ -1,0 +1,222 @@
+{
+  "blocks": [
+    {
+      "method": "visual",
+      "pairs_checked": 7893,
+      "routes_found": 11,
+      "selected": 119,
+      "session": "D7_transfer_scene_104759",
+      "strictly_supported_routes": 9,
+      "tasks_checked": 11
+    },
+    {
+      "method": "history",
+      "pairs_checked": 7893,
+      "routes_found": 11,
+      "selected": 121,
+      "session": "D7_transfer_scene_104759",
+      "strictly_supported_routes": 5,
+      "tasks_checked": 11
+    },
+    {
+      "method": "prediction_7",
+      "pairs_checked": 7893,
+      "routes_found": 11,
+      "selected": 119,
+      "session": "D7_transfer_scene_104759",
+      "strictly_supported_routes": 5,
+      "tasks_checked": 11
+    },
+    {
+      "method": "untrained_7",
+      "pairs_checked": 7893,
+      "routes_found": 11,
+      "selected": 119,
+      "session": "D7_transfer_scene_104759",
+      "strictly_supported_routes": 9,
+      "tasks_checked": 11
+    },
+    {
+      "method": "prediction_17",
+      "pairs_checked": 7893,
+      "routes_found": 11,
+      "selected": 119,
+      "session": "D7_transfer_scene_104759",
+      "strictly_supported_routes": 5,
+      "tasks_checked": 11
+    },
+    {
+      "method": "untrained_17",
+      "pairs_checked": 7893,
+      "routes_found": 11,
+      "selected": 119,
+      "session": "D7_transfer_scene_104759",
+      "strictly_supported_routes": 9,
+      "tasks_checked": 11
+    },
+    {
+      "method": "visual",
+      "pairs_checked": 7628,
+      "routes_found": 11,
+      "selected": 93,
+      "session": "pRb_development_104761",
+      "strictly_supported_routes": 4,
+      "tasks_checked": 11
+    },
+    {
+      "method": "history",
+      "pairs_checked": 7628,
+      "routes_found": 11,
+      "selected": 89,
+      "session": "pRb_development_104761",
+      "strictly_supported_routes": 6,
+      "tasks_checked": 11
+    },
+    {
+      "method": "prediction_7",
+      "pairs_checked": 7628,
+      "routes_found": 11,
+      "selected": 89,
+      "session": "pRb_development_104761",
+      "strictly_supported_routes": 6,
+      "tasks_checked": 11
+    },
+    {
+      "method": "untrained_7",
+      "pairs_checked": 7628,
+      "routes_found": 11,
+      "selected": 92,
+      "session": "pRb_development_104761",
+      "strictly_supported_routes": 4,
+      "tasks_checked": 11
+    },
+    {
+      "method": "prediction_17",
+      "pairs_checked": 7628,
+      "routes_found": 11,
+      "selected": 89,
+      "session": "pRb_development_104761",
+      "strictly_supported_routes": 6,
+      "tasks_checked": 11
+    },
+    {
+      "method": "untrained_17",
+      "pairs_checked": 7628,
+      "routes_found": 11,
+      "selected": 91,
+      "session": "pRb_development_104761",
+      "strictly_supported_routes": 4,
+      "tasks_checked": 11
+    },
+    {
+      "method": "visual",
+      "pairs_checked": 7619,
+      "routes_found": 13,
+      "selected": 138,
+      "session": "pRb_heldout_session_104773",
+      "strictly_supported_routes": 8,
+      "tasks_checked": 13
+    },
+    {
+      "method": "history",
+      "pairs_checked": 7619,
+      "routes_found": 13,
+      "selected": 146,
+      "session": "pRb_heldout_session_104773",
+      "strictly_supported_routes": 4,
+      "tasks_checked": 13
+    },
+    {
+      "method": "prediction_7",
+      "pairs_checked": 7619,
+      "routes_found": 13,
+      "selected": 142,
+      "session": "pRb_heldout_session_104773",
+      "strictly_supported_routes": 8,
+      "tasks_checked": 13
+    },
+    {
+      "method": "untrained_7",
+      "pairs_checked": 7619,
+      "routes_found": 13,
+      "selected": 140,
+      "session": "pRb_heldout_session_104773",
+      "strictly_supported_routes": 8,
+      "tasks_checked": 13
+    },
+    {
+      "method": "prediction_17",
+      "pairs_checked": 7619,
+      "routes_found": 13,
+      "selected": 142,
+      "session": "pRb_heldout_session_104773",
+      "strictly_supported_routes": 8,
+      "tasks_checked": 13
+    },
+    {
+      "method": "untrained_17",
+      "pairs_checked": 7619,
+      "routes_found": 13,
+      "selected": 139,
+      "session": "pRb_heldout_session_104773",
+      "strictly_supported_routes": 8,
+      "tasks_checked": 13
+    },
+    {
+      "method": "visual",
+      "pairs_checked": 7691,
+      "routes_found": 9,
+      "selected": 205,
+      "session": "pRb_train_104759",
+      "strictly_supported_routes": 0,
+      "tasks_checked": 9
+    },
+    {
+      "method": "history",
+      "pairs_checked": 7691,
+      "routes_found": 9,
+      "selected": 206,
+      "session": "pRb_train_104759",
+      "strictly_supported_routes": 0,
+      "tasks_checked": 9
+    },
+    {
+      "method": "prediction_7",
+      "pairs_checked": 7691,
+      "routes_found": 9,
+      "selected": 200,
+      "session": "pRb_train_104759",
+      "strictly_supported_routes": 0,
+      "tasks_checked": 9
+    },
+    {
+      "method": "untrained_7",
+      "pairs_checked": 7691,
+      "routes_found": 9,
+      "selected": 192,
+      "session": "pRb_train_104759",
+      "strictly_supported_routes": 0,
+      "tasks_checked": 9
+    },
+    {
+      "method": "prediction_17",
+      "pairs_checked": 7691,
+      "routes_found": 9,
+      "selected": 200,
+      "session": "pRb_train_104759",
+      "strictly_supported_routes": 0,
+      "tasks_checked": 9
+    },
+    {
+      "method": "untrained_17",
+      "pairs_checked": 7691,
+      "routes_found": 9,
+      "selected": 191,
+      "session": "pRb_train_104759",
+      "strictly_supported_routes": 0,
+      "tasks_checked": 9
+    }
+  ],
+  "scope": "independent pose loading, threshold decisions, actual temporal edges and selected identity hypotheses;no_new_physical_execution",
+  "status": "passed"
+}

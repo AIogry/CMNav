@@ -1,0 +1,134 @@
+[
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 30,
+    "record_index": 0,
+    "start": 25,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 143,
+    "record_index": 1,
+    "start": 94,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 218,
+    "record_index": 2,
+    "start": 290,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 223,
+    "record_index": 3,
+    "start": 222,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 113,
+    "record_index": 4,
+    "start": 202,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 307,
+    "record_index": 5,
+    "start": 162,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 141,
+    "record_index": 6,
+    "start": 139,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 141,
+    "record_index": 7,
+    "start": 46,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 258,
+    "record_index": 8,
+    "start": 302,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 109,
+    "record_index": 9,
+    "start": 9,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 95,
+    "record_index": 10,
+    "start": 301,
+    "status": "no_plan"
+  },
+  {
+    "candidate_terminations": [
+      "horizon_exhausted"
+    ],
+    "failure_stage": "flat_imagination",
+    "file": "outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/graph_000/seed_7/flat_initial/test_gcml_zero_raw.jsonl.gz",
+    "goal": 20,
+    "record_index": 11,
+    "start": 117,
+    "status": "no_plan"
+  }
+]

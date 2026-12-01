@@ -17,5 +17,27 @@
   "restoration": "Extract into an empty directory. This increment contains the study, sources, features, checkpoints and local reports. Original MP3D assets and earlier results are in the base archive. Git history and the lightweight export are preserved separately in repository.bundle after final commits.",
   "offsite_backup": false,
   "deleted_or_moved_originals": false,
-  "goal_remaining": "POCML_full_text_reading"
+  "goal_remaining": "POCML_full_text_reading",
+  "supplements": [
+    {
+      "schema": "cmnav.study_supplement.v1",
+      "verified_at": "2026-12-01T21:24:42.544536+00:00",
+      "archive": "/home/eai/Navigation/.research_backups/CMNav/2026-12-02_study_6cc877e8/report-breakdowns-supplement.tar.zst",
+      "bytes": 1248723,
+      "sha256": "1ad6e60fc6bb09aef532c7836e1fed6a4275d43a59fab8d17a354723a73e15f7",
+      "members": [
+        "outputs/two_track_study/20261201T165612Z_10649cde/report_breakdowns",
+        "outputs/two_track_study/20261201T165612Z_10649cde/report_breakdowns_config.json",
+        "outputs/two_track_study/20261201T165612Z_10649cde/report_breakdowns.log",
+        "outputs/two_track_study/20261201T165612Z_10649cde/tests_breakdowns.log",
+        "docs/12-02",
+        "outputs/experiment_invocations/20261201T211733Z_c1db1850"
+      ],
+      "verification": "native tar --compare; all members matched; exit 0",
+      "code_commit": "593b0f1d23ab8f70800a05c8f86c82e10e15f240",
+      "previous_archives_replaced": false,
+      "purpose": "required query-length and failure/visual/storage breakdowns omitted from earlier presentation",
+      "restore_order": "base archive, study archive, this supplement, each at its declared root in an empty recovery tree; never extract over the live worktree"
+    }
+  ]
 }

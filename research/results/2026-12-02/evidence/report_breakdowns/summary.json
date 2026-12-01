@@ -1,0 +1,32 @@
+{
+  "banks_counted": 24,
+  "bins_selected_after_observing_overall_results": true,
+  "confidence_intervals_claimed": false,
+  "failed_task_candidate_terminations": {
+    "empty_affordance": 228,
+    "horizon_exhausted": 212,
+    "predicted_goal": 26,
+    "retrieved_state_cycle": 20
+  },
+  "failure_scope": "recorded_exit_stage_and_candidate_termination;not_a_causal_gate_error_intervention",
+  "length_bins": [
+    "1-4",
+    "5-16",
+    "17-64",
+    "65-256",
+    "257+"
+  ],
+  "length_execution_records": 20352,
+  "length_rows": 1592,
+  "memory_scope": "tensor_bytes_and_serialized_explicit_structure;not_peak_training_or_query_RAM",
+  "primary_execution_records_rechecked": 7296,
+  "primary_failures": 2261,
+  "scope": "post_hoc_descriptive_saved_record_breakdowns;no_new_training",
+  "sources": {
+    "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/adaptive_main/summary.json": "59c1c1646bddce8c4ed7057443c24b8a580379abb494b0326085643352938878",
+    "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/independent_audit_v2/task_census.csv": "48efda2995a33e15c697a093fb93c63532f29c592391d00775719080ebe1bd51",
+    "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/training_confirmation_audit_v2/task_census.csv": "8761efbd12032ffdbcb7e76863b8f6124f55022e4ba898d0001f339e7d6f645e"
+  },
+  "status": "completed",
+  "visual_conditions_rechecked": 24
+}

@@ -16,6 +16,8 @@
 
 本包不含 MP3D 原始资产、图像、完整权重或论文全文，可以离线阅读，不是独立训练复现包。配置保留原机器路径；重跑需恢复原始资产、对应源码和环境，并更换输出目录。完整本地产物在本轮增量归档，既有数据在研究前归档中；恢复说明及校验见 `preservation.json`。同磁盘副本不等于异地备份。
 
-`report_sources.json` 记录出图时训练审计 v1；随后更严格的 `training_confirmation_audit_v2` 验证全条件覆盖与冻结结构，数值未改变。两个版本均保留。301 项测试通过；外层 shell 收集测试返回码时发生的只读变量错误已在执行记录中说明。
+`report_sources.json` 记录出图时训练审计 v1；随后更严格的 `training_confirmation_audit_v2` 验证全条件覆盖与冻结结构，数值未改变。两个版本均保留。最新 301 项测试通过（2.88 秒），本次命令正常退出。此前测试包装命令的只读变量错误仍保留在执行记录中。
 
 后续代码和本包推送到现有 `proto/pipeline` 分支。推送后的确切远端身份由本地备份目录的 `delivery-receipt.json` 记录，不把配置准备或本地提交当作远端成功。
+
+补充验收发现原报告缺少查询长度分组，现已补齐：见报告第 8 节、`tables/query_length_strata.csv`、`tables/primary_failure_stages.csv`、`tables/visual_pair_categories.csv` 和 `tables/bank_storage.csv`。原运行未重训，旧归档保留，新增产物另有增量归档。最新推送回执为备份目录中的 `delivery-receipt-after-breakdowns.json`。

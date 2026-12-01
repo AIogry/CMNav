@@ -1,6 +1,6 @@
 {
   "schema": "cmnav.goal_acceptance.v1",
-  "recorded_at": "2026-12-01T21:04:53.980654+00:00",
+  "recorded_at": "2026-12-01T21:24:42.548826+00:00",
   "all_mandatory_met": false,
   "numerical_work_complete": true,
   "remaining_scientific_requirement": "POCML_full_text_reading",
@@ -109,11 +109,35 @@
     },
     {
       "requirement": "reports_and_recovery_sources",
-      "status": "prepared",
+      "status": "passed",
       "detail": "Chinese technical and student explanations, figures, configs, source snapshots and failure cases exported",
       "evidence": "report_full/sources.json"
+    },
+    {
+      "requirement": "query_length_breakdown",
+      "status": "passed",
+      "detail": "20,352 existing evaluation records; same graph/seed/cohort kept separate",
+      "evidence": "evidence/report_breakdowns/summary.json"
+    },
+    {
+      "requirement": "failure_stage_breakdown",
+      "status": "passed",
+      "detail": "7,296 primary test traces; entry/exit/macro/imagination and candidate stopping separated",
+      "evidence": "evidence/report_breakdowns/summary.json"
+    },
+    {
+      "requirement": "visual_category_breakdown",
+      "status": "passed",
+      "detail": "24 conditions; byte identity, geometric proxy, heading alias and other-place pairs separated",
+      "evidence": "evidence/report_breakdowns/summary.json"
+    },
+    {
+      "requirement": "explicit_storage_breakdown",
+      "status": "passed",
+      "detail": "24 banks; tensor bytes and explicit JSON storage; not peak RAM",
+      "evidence": "evidence/report_breakdowns/summary.json"
     }
   ],
-  "delivery_verification": "Local archive and Git push are verified separately after this preparation snapshot; consult delivery-receipt.json in the backup directory.",
+  "delivery_verification": "Study and supplemental archives verified; consult post-commit delivery-receipt-after-breakdowns.json for remote and bundle identities.",
   "negative_findings_are_valid_results": true
 }

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "operation": "visual-memory",
+  "profile": "features",
+  "working_directory": "../..",
+  "options": {"protocol": "configs/contracts/visual_stitching_mp3d.json"}
+}

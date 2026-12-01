@@ -1,0 +1,52 @@
+{
+  "schema": "cmnav.visual_stitching_protocol.v1",
+  "scope": "pilot_fixed_RGB_features_causal_history_and_state_conditioned_CML_increment",
+  "device": "cuda:0",
+  "physical_gpu_mapping": "CUDA_VISIBLE_DEVICES=1",
+  "prediction_device": "cpu",
+  "encoder_repository": ".cache/dinov2",
+  "encoder_commit": "e1277af2ba9496fbadf7aec6eba56e8d882d1e35",
+  "encoder_weights": ".cache/dinov2_vits14_pretrain.pth",
+  "encoder_weights_sha256": "b938bf1bc15cd2ec0feacfe3a1bb553fe8ea9ca46a7e1d8d00217f29aef60cd9",
+  "encoder_weights_url": "https://dl.fbaipublicfiles.com/dinov2/dinov2_vits14/dinov2_vits14_pretrain.pth",
+  "batch_size": 32,
+  "state_dimension": 64,
+  "prediction_epochs": 80,
+  "seeds": [7, 17],
+  "development_precision": 0.95,
+  "history_weights": [0.1, 0.25, 0.5],
+  "prediction_weights": [0.1, 0.25, 0.5],
+  "sessions": [
+    {
+      "name": "pRb_train_104759", "role": "train",
+      "learning_manifest": ".worktrees/proto-data/data/research_batches/20261023_multiscene_pRbA3pwrgk9_v1/seed_104759/delivery/learning.json",
+      "task_suite": ".worktrees/proto-data/data/research_batches/20261023_multiscene_pRbA3pwrgk9_v1/seed_104759/tasks/suite.json"
+    },
+    {
+      "name": "pRb_development_104761", "role": "development",
+      "learning_manifest": ".worktrees/proto-data/data/research_batches/20261023_multiscene_pRbA3pwrgk9_v1/seed_104761/delivery/learning.json",
+      "task_suite": ".worktrees/proto-data/data/research_batches/20261023_multiscene_pRbA3pwrgk9_v1/seed_104761/tasks/suite.json"
+    },
+    {
+      "name": "pRb_heldout_session_104773", "role": "heldout_session",
+      "learning_manifest": ".worktrees/proto-data/data/research_batches/20261023_multiscene_pRbA3pwrgk9_v1/seed_104773/delivery/learning.json",
+      "task_suite": ".worktrees/proto-data/data/research_batches/20261023_multiscene_pRbA3pwrgk9_v1/seed_104773/tasks/suite.json"
+    },
+    {
+      "name": "D7_transfer_scene_104759", "role": "transfer_scene",
+      "learning_manifest": ".worktrees/proto-data/data/research_batches/20261023_multiscene_D7N2EKCX4Sj_v1/seed_104759/delivery/learning.json",
+      "task_suite": ".worktrees/proto-data/data/research_batches/20261023_multiscene_D7N2EKCX4Sj_v1/seed_104759/tasks/suite.json"
+    }
+  ],
+  "controls": {
+    "observations": "RGB only for all paired methods; stored depth remains unused; primitive actions and past observation histories available",
+    "projection": "PCA whitening fit only to training session; visual encoder frozen",
+    "training": "local forward increment residual and inverse action residual; no pose, identity, route or navigation reward labels",
+    "selection": "only development pose-based geometric correspondence labels select thresholds and mixing weights; report this privileged validation explicitly",
+    "test": "heldout session and transfer scene do not influence training or selection; no adjacent-window random split",
+    "prediction_claim": "CML-style state/history conditioned primitive-action increment probe, not unchanged original edge-specific CML or full learned hierarchy",
+    "planning": "same explicit Dijkstra on actual action edges and hypothesized identity links for all conditions; raw observation index endpoints common to all; separate from original PointGoal task success",
+    "truth": "position<=0.2m and orientation<=30deg is an association proxy; only pose error<=1e-5m and orientation<=0.001deg supports zero-cost identity certification",
+    "novelty": "SPTM SGM and POCML remain related-work and future baseline targets; no complete reproduction claim"
+  }
+}

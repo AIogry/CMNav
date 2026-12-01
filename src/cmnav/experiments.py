@@ -24,6 +24,16 @@ OPERATIONS = {
     ("diagnose-cml", "flow-sampling"): ("cmnav.workflows.nonnegative_inverse", "sampling_main"),
     ("hierarchy", "mechanisms"): ("cmnav.workflows.hierarchy_mechanisms", "main"),
     ("hierarchy", "partitioned-cml"): ("cmnav.workflows.partitioned_cml", "main"),
+    ("hierarchy", "adaptive-regions"): ("cmnav.workflows.adaptive_hierarchy", "main"),
+    ("hierarchy", "structure-controls"): ("cmnav.workflows.adaptive_hierarchy", "controls_main"),
+    ("hierarchy", "training-continuation"): ("cmnav.workflows.adaptive_hierarchy", "continuation_main"),
+    ("hierarchy", "interface-feedback"): ("cmnav.workflows.interface_feedback", "main"),
+    ("diagnose-cml", "identity-closure"): ("cmnav.workflows.identity_closure", "main"),
+    ("diagnose-cml", "identity-closure-exhaustive"): ("cmnav.workflows.identity_closure", "exhaustive_main"),
+    ("visual-memory", "features"): ("cmnav.workflows.visual_stitching", "features_main"),
+    ("visual-memory", "association"): ("cmnav.workflows.visual_stitching", "main"),
+    ("visual-memory", "duplicate-stress"): ("cmnav.workflows.visual_stitching", "duplicate_stress_main"),
+    ("visual-memory", "prediction-ablation"): ("cmnav.workflows.visual_stitching", "prediction_ablation_main"),
     ("hierarchy", "abstraction-audit"): ("cmnav.workflows.graph_abstraction", "main"),
     ("hierarchy", "verified-macro-training"): ("cmnav.workflows.verified_macro_training", "main"),
     ("hierarchy", "replay-goal-readout"): ("cmnav.workflows.replay_goal_readout", "main"),
@@ -49,6 +59,7 @@ OPERATIONS = {
     ("analyze", "full-goal"): ("cmnav.analysis.gcml_diagnostics", "full_goal_failures_main"),
     ("analyze", "failure-gates"): ("cmnav.analysis.affordance", "failure_gates_main"),
     ("analyze", "training"): ("cmnav.analysis.training_comparison", "main"),
+    ("analyze", "two-track"): ("cmnav.analysis.two_track_audit", "main"),
     ("analyze", "collection"): ("cmnav.analysis.collection", "quality_main"),
     ("audit", "collection"): ("cmnav.analysis.collection", "audit_main"),
     ("report", "navigation"): ("cmnav.reporting.commands", "navigation_main"),
@@ -60,6 +71,7 @@ OPERATIONS = {
     ("report", "cognitive-mechanisms"): ("cmnav.reporting.cognitive_mechanisms", "main"),
     ("report", "nonnegative-inverse"): ("cmnav.reporting.nonnegative_inverse", "main"),
     ("report", "partitioned-cml"): ("cmnav.reporting.partitioned_cml", "main"),
+    ("report", "two-track"): ("cmnav.reporting.two_track_study", "main"),
 }
 
 

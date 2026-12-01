@@ -1,0 +1,11 @@
+{
+  "schema": "cmnav.exact_identity_closure_protocol.v1",
+  "graph": ".worktrees/proto-data/data/research_graph_diagnostics/20261025_v1/pRbA3pwrgk9_104759/graph.json",
+  "identity_seed": 2026120302,
+  "task_seed": 2026120303,
+  "queries": 48,
+  "fractions": [0.0, 0.25, 0.5, 1.0],
+  "flow_iterations": 4000,
+  "scope": "post_hoc_mechanism_probe;not_visual_identity_learning_or_new_heldout_scene",
+  "information": "explicit_new_privileged_protocol: all_recorded_exact_poses_certify_identity_links;original_source_permissions_unchanged"
+}

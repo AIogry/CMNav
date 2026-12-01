@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "operation": "hierarchy",
+  "profile": "adaptive-regions",
+  "working_directory": "../..",
+  "options": {"protocol": "configs/contracts/adaptive_hierarchy_mp3d.json"}
+}

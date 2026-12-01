@@ -10,12 +10,40 @@ from __future__ import annotations
 from collections import Counter
 from time import perf_counter
 import torch
+import numpy as np
 
 from cmnav.evaluation.gcml_diagnostics import audit_graph_actions
 from cmnav.planning.graph_routes import breadth_first_routes, dijkstra_route
+from cmnav.methods.nonnegative_inverse import NonnegativeDisplacementInverse
 
 
-HIGH_METHODS = ("dijkstra", "cml", "gcml_zero", "gcml_sample")
+HIGH_METHODS = ("dijkstra", "cml", "gcml_zero", "gcml_sample", "flow")
+
+
+def fixed_macro_flow(model, edges, start, goal, *, tolerance=1e-7, iterations=4000):
+    encoding = model.Q.detach().cpu().numpy().astype(np.float64)
+    forward = np.stack([encoding[:, target] - encoding[:, source] for source, target in edges], axis=1)
+    solver = NonnegativeDisplacementInverse(forward)
+    result = solver.solve(encoding[:, goal] - encoding[:, start], tolerance=tolerance, max_iterations=iterations)
+    flow = result.pop("flow")
+    result.pop("dual_state")
+    current, visited, planned = start, {start}, []
+    if result["converged"]:
+        for _ in range(model.n_states):
+            if current == goal:
+                break
+            legal = [action for action, (source, _) in enumerate(edges) if source == current and flow[action] > 1e-6]
+            if not legal:
+                break
+            action = max(legal, key=lambda index: (flow[index], -index))
+            planned.append(action)
+            current = edges[action][1]
+            if current in visited:
+                break
+            visited.add(current)
+    return {"actions": planned if current == goal else None, "flow": flow.tolist(), "solver": result,
+            "setup_seconds": solver.setup_seconds,
+            "information": "calibrate_macro_forward_from_observed_interface_and_high_Q;global_nonnegative_flow;no_learned_future_gate"}
 
 
 def choose_portal_attachments(interface, start, goal, mode="nearest"):
@@ -197,7 +225,7 @@ def evaluate_partitioned_task(graph, interface, global_model, regional_models, h
     if high_model is not None and (high_model.n_states != len(interface["port_nodes"])
                                   or high_model.edges != tuple(map(tuple, interface["edges"]))):
         raise ValueError("High model vocabulary differs from portal identities")
-    if high_method in {"cml", "gcml_zero", "gcml_sample"} and interface["edges"] and high_model is None:
+    if high_method in {"cml", "gcml_zero", "gcml_sample", "flow"} and interface["edges"] and high_model is None:
         raise ValueError("Neural high-level planning needs a matching high model")
     started = perf_counter()
     task = _Execution(graph, interface, global_model, regional_models, high_model, start, goal, config, seed)
@@ -239,6 +267,11 @@ def evaluate_partitioned_task(graph, interface, global_model, regional_models, h
                     if high_method == "dijkstra":
                         high_plan = dijkstra_route(len(ports), interface["edges"], costs, high_start, high_goal)
                         task.counts["graph_expansions"] += high_plan["expansions"]
+                        planned = high_plan["actions"]
+                    elif high_method == "flow":
+                        high_plan = fixed_macro_flow(high_model, interface["edges"], high_start, high_goal)
+                        task.counts["flow_solves"] += 1
+                        task.counts["flow_matrix_vector_products"] += high_plan["solver"].get("dual_matrix_vector_products", 0)
                         planned = high_plan["actions"]
                     elif high_method.startswith("gcml"):
                         planned, high_plan = task.imagine(high_model, high_start, high_goal,
@@ -304,5 +337,6 @@ def evaluate_partitioned_task(graph, interface, global_model, regional_models, h
             "information": {"low": "actual_state_feedback_and_observed_current_internal_actions",
                 "high_cml": "actual_completed_macro_feedback_and_observed_current_macro_availability",
                 "high_gcml": "continuous_imagination;learned_future_G_and_V;no_audit_repair",
+                "high_flow": "query_fixed_nonnegative_macro_flow_on_calibrated_observed_interface;extra_global_solve",
                 "bridge": "one_explicit_previously_observed_boundary_action;reset_to_destination_local_code",
                 "witness_execution": False, "failures": "terminate_without_fallback_or_retraining"}}

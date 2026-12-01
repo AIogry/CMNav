@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter, defaultdict
 import csv
+import gzip
 import json
 from pathlib import Path
+import re
 
 import numpy as np
 
@@ -19,15 +22,177 @@ def write_table(path, rows):
         writer.writerows(rows)
 
 
+def write_study_breakdowns(run, output):
+    """Post-hoc length, failure-stage and storage summaries of frozen runs."""
+    import torch
+    from cmnav.analysis.two_track_audit import audit_visual_associations, execution_prefix
+
+    sources = {}
+    def read_census(name):
+        path = run / name / "task_census.csv"
+        if json.loads((run / name / "audit.json").read_text())["status"] != "passed":
+            raise ValueError("Breakdowns require a passed source census audit")
+        sources[str(path)] = sha256_file(path)
+        with path.open() as stream:
+            return list(csv.DictReader(stream))
+
+    all_rows = read_census("independent_audit_v2") + read_census("training_confirmation_audit_v2")
+    groups = defaultdict(list)
+    bounds = [(4, "1-4"), (16, "5-16"), (64, "17-64"), (256, "65-256"), (float("inf"), "257+")]
+    for row in all_rows:
+        if row["split"] in {"train", "development"}:
+            continue
+        length = int(row["shortest_steps"])
+        if length <= 0:
+            raise ValueError("Expected distinct reachable start/goal observations")
+        label = next(label for upper, label in bounds if length <= upper)
+        key = tuple(row[name] for name in ("stage", "graph", "bank", "split", "method", "condition"))
+        groups[key + (label,)].append(row)
+    strata = []
+    for key, rows in sorted(groups.items()):
+        successful = [row for row in rows if row["success"] == "True"]
+        strata.append({**dict(zip(("stage", "graph", "bank", "split", "method", "condition", "length_bin"), key)),
+            "tasks": len(rows), "successes": len(successful), "success_rate": len(successful) / len(rows),
+            "mean_reference_steps": float(np.mean([int(row["shortest_steps"]) for row in rows])),
+            "mean_executed_steps_including_failure": float(np.mean([int(row["graph_steps"]) for row in rows])),
+            "mean_successful_stretch": float(np.mean([int(row["graph_steps"]) / int(row["shortest_steps"])
+                                                      for row in successful])) if successful else None})
+    write_table(output / "query_length_strata.csv", strata)
+    # Every group remains within a scene, seed, bank, cohort and condition.
+    assert sum(row["tasks"] for row in strata) == sum(row["split"] not in {"train", "development"} for row in all_rows)
+
+    failures, terminations = Counter(), Counter()
+    failure_examples, checked = [], 0
+    summary_path = run / "adaptive_main/summary.json"
+    sources[str(summary_path)] = sha256_file(summary_path)
+    for block in json.loads(summary_path.read_text())["blocks"]:
+        if block["split"] != "test":
+            continue
+        path = Path(block["file"])
+        if sha256_file(path) != block["sha256"]:
+            raise AssertionError("A frozen execution log changed")
+        graph = next(part for part in Path(block["bank"]).parts if part.startswith("graph_"))
+        seed = next(part for part in Path(block["bank"]).parts if part.startswith("seed_"))
+        prefix = (graph, seed, Path(block["bank"]).name, block["method"], block["condition"])
+        statuses = Counter()
+        with gzip.open(path, "rt", encoding="utf-8") as stream:
+            for index, line in enumerate(stream):
+                row = execution_prefix(line)
+                checked += 1
+                statuses[row["status"]] += 1
+                if row["success"]:
+                    continue
+                stage = row.get("failure_stage", "not_recorded")
+                failures[prefix + (stage, row["status"])] += 1
+                # This saved schema has one scalar termination field per imagined candidate.
+                reasons = re.findall(r'"termination":\s*"([^"\\]+)"', line)
+                if block["method"].startswith("gcml"):
+                    # Check a representative full parse against the lightweight extraction.
+                    if len(failure_examples) < 12:
+                        full = json.loads(line)
+                        candidates = (full.get("high_plan") or {}).get("planning", {}).get("candidates", [])
+                        if reasons != [candidate["termination"] for candidate in candidates]:
+                            raise AssertionError("Candidate termination extraction disagrees with JSON structure")
+                        failure_examples.append({"file": str(path), "record_index": index,
+                            "start": row["start"], "goal": row["goal"], "failure_stage": stage,
+                            "status": row["status"], "candidate_terminations": reasons})
+                terminations.update({prefix + (reason,): count for reason, count in Counter(reasons).items()})
+        if dict(statuses) != block["statuses"]:
+            raise AssertionError("Failure-stage census changed the original outcome totals")
+    failure_rows = [{**dict(zip(("graph", "seed", "bank", "method", "condition", "failure_stage", "status"), key)),
+                     "tasks": count} for key, count in sorted(failures.items())]
+    termination_rows = [{**dict(zip(("graph", "seed", "bank", "method", "condition", "candidate_termination"), key)),
+                         "candidates": count} for key, count in sorted(terminations.items())]
+    write_table(output / "primary_failure_stages.csv", failure_rows)
+    write_table(output / "failed_task_imagination_terminations.csv", termination_rows)
+    atomic_write_json(output / "failure_examples.json", failure_examples)
+
+    visual = audit_visual_associations(run)
+    atomic_write_json(output / "visual_pair_audit.json", visual)
+    categories = [{"session": block["session"], "method": block["method"], "category": label, **counts}
+                  for block in visual["blocks"] for label, counts in block["pair_categories"].items()]
+    write_table(output / "visual_pair_categories.csv", categories)
+
+    memory = []
+    protocol = json.loads((run / "training_continuation/protocol.json").read_text())
+    for source in sorted((run / "training_continuation").glob("graph_*/seed_*/*/source.json")):
+        bank = source.parent / f"extra_{protocol['continuation_epochs'][-1]:04d}"
+        files = sorted(bank.glob("*.pt"))
+        parameter_count = tensor_bytes = 0
+        for path in files:
+            checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+            parameter_count += sum(checkpoint[key].numel() for key in ("Q", "V", "W", "G"))
+            tensor_bytes += sum(checkpoint[key].numel() * checkpoint[key].element_size() for key in ("Q", "V", "W", "G"))
+        interface = json.loads((bank / "interface.json").read_text())
+        graph_name, seed_name, arm = source.parts[-4:-1]
+        memory.append({"graph": graph_name, "seed": seed_name, "arm": arm,
+            "checkpoint_models": len(files), "tensor_parameters": parameter_count, "tensor_bytes": tensor_bytes,
+            "serialized_checkpoint_bytes": sum(path.stat().st_size for path in files),
+            "serialized_interface_and_partition_bytes": sum((bank / name).stat().st_size for name in ("interface.json", "partition.json")),
+            "shared_source_graph_json_bytes": (run / "adaptive_main" / graph_name / "graph.json").stat().st_size,
+            "regions": len(interface["regions"]), "ports": len(interface["port_nodes"]), "macro_edges": len(interface["edges"]),
+            "stored_local_distance_scalars": sum(len(row) for row in interface["local_distances"]),
+            "scope": "stored_bank_tensors_and_JSON;not_peak_RAM;excludes_training_snapshots_and_shared_reference_model"})
+    write_table(output / "bank_storage.csv", memory)
+
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    labels = {"flat_d1000": "Flat 1000", "flat_d2000": "Flat 2000", "balanced_bfs": "Fixed BFS",
+              "spectral_connected": "Fixed spectral", "adaptive_proposal": "Adaptive proposal"}
+    figure, axes = plt.subplots(1, 2, figsize=(12, 4.4), sharey=True)
+    for graph, axis in enumerate(axes):
+        rows = [row for row in strata if row["stage"] == "paired_training" and row["graph"] == str(graph)
+                and row["condition"] == "raw" and Path(row["bank"]).name == "after"]
+        bins = [label for _, label in bounds if any(row["length_bin"] == label for row in rows)]
+        counts = [sum(row["tasks"] for row in rows if row["length_bin"] == label
+                      and Path(row["bank"]).parent.name == "flat_d1000") for label in bins]
+        for arm, label in labels.items():
+            values = []
+            for length_bin in bins:
+                group = [row for row in rows if row["length_bin"] == length_bin and Path(row["bank"]).parent.name == arm]
+                if sum(row["tasks"] for row in group) != counts[bins.index(length_bin)]:
+                    raise AssertionError("Length strata differ across paired arms")
+                values.append(100 * sum(row["successes"] for row in group) / sum(row["tasks"] for row in group))
+            axis.plot(range(len(bins)), values, marker="o", label=label)
+        axis.set_xticks(range(len(bins)), [f"{label}\nn={count}" for label, count in zip(bins, counts)])
+        axis.set_title("331-state position graph" if graph == 0 else "961-state observation graph")
+        axis.set_xlabel("Observed-graph shortest length (actions)")
+        axis.set_ylim(-3, 103)
+        axis.grid(alpha=.2)
+    axes[0].set_ylabel("Successful graph executions (%)")
+    handles, names = axes[0].get_legend_handles_labels()
+    figure.legend(handles, names, loc="upper center", ncol=5, fontsize=9, bbox_to_anchor=(.5, 1.01))
+    figure.suptitle("After additional training: identical CPU queries\nn counts executions over two seeds, not independent environments", y=1.12, fontsize=11)
+    figure.tight_layout()
+    figure.savefig(output / "success_by_length.png", dpi=150, bbox_inches="tight")
+    plt.close(figure)
+    atomic_write_json(output / "summary.json", {"status": "completed", "scope": "post_hoc_descriptive_saved_record_breakdowns;no_new_training",
+        "length_bins": [label for _, label in bounds], "length_rows": len(strata),
+        "length_execution_records": sum(row["tasks"] for row in strata),
+        "primary_execution_records_rechecked": checked, "primary_failures": sum(failures.values()),
+        "failed_task_candidate_terminations": dict(Counter({reason: sum(count for key, count in terminations.items() if key[-1] == reason)
+                                                            for reason in {key[-1] for key in terminations}})),
+        "visual_conditions_rechecked": len(visual["blocks"]), "banks_counted": len(memory),
+        "sources": sources, "memory_scope": "tensor_bytes_and_serialized_explicit_structure;not_peak_training_or_query_RAM",
+        "failure_scope": "recorded_exit_stage_and_candidate_termination;not_a_causal_gate_error_intervention",
+        "bins_selected_after_observing_overall_results": True, "confidence_intervals_claimed": False})
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--full", action="store_true")
+    parser.add_argument("--breakdowns-only", action="store_true")
     args = parser.parse_args(argv)
     run, output = args.run.resolve(), args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     archive_package_sources(output / "source")
+    if args.breakdowns_only:
+        write_study_breakdowns(run, output)
+        print(f"Saved-record query and memory breakdowns: {output}", flush=True)
+        return 0
     names = ["adaptive_main", "structure_controls", "visual_features", "visual_association", "visual_duplicate_stress",
              "visual_prediction_ablation", "interface_feedback", "identity_closure", "identity_closure_goal_audit"]
     if args.full:

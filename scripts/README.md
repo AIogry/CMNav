@@ -132,6 +132,11 @@ does not contain MP3D assets or full checkpoints; its manifest identifies the
 local sources. With `CUDA_VISIBLE_DEVICES=1`, a GPU configuration's `cuda:0`
 selects physical GPU 1. CPU audits do not require CUDA.
 
+`report/two-track --breakdowns-only` reads the audited saved cohorts to group
+success and route cost by query length, recheck recorded failure stages and
+visual pair categories, and count stored model/explicit-interface bytes.
+These are descriptive analyses of frozen runs; the byte census is not peak RAM.
+
 ## Landmark hierarchy capabilities
 
 The existing experiment dispatcher provides `hierarchy` with `build`, `train`,

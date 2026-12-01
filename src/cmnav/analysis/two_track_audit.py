@@ -206,6 +206,18 @@ def audit_visual_associations(run):
         angles = np.degrees(2 * np.arccos(np.clip(np.abs(np.sum(rotations[pairs[:, 0]] * rotations[pairs[:, 1]], axis=1)), 0, 1)))
         truth = (difference <= .2) & (angles <= 30.0001)
         exact = (difference <= 1e-5) & (angles <= .001)
+        duplicate = np.asarray([metadata["image_sha256"][first] == metadata["image_sha256"][second]
+                                for first, second in pairs])
+        categories = {
+            "identical_RGB_exact_pose": duplicate & exact,
+            "identical_RGB_nonexact_pose": duplicate & ~exact,
+            "different_RGB_exact_pose": ~duplicate & exact,
+            "different_RGB_near_pose_proxy": ~duplicate & truth & ~exact,
+            "different_RGB_same_place_other_heading": ~duplicate & (difference <= .2) & ~truth,
+            "different_RGB_other_place": ~duplicate & (difference > .2),
+        }
+        if not np.all(np.sum(list(categories.values()), axis=0) == 1):
+            raise AssertionError("Visual pair categories do not partition the candidates")
         actual_edges = set()
         by_observation = {(frame["trajectory_id"], frame["step"]): index for index, frame in enumerate(metadata["frames"])}
         for identity, source in by_observation.items():
@@ -247,7 +259,10 @@ def audit_visual_associations(run):
                 raise AssertionError("Visual aggregate differs from its route artifact")
             records.append({"session": session, "method": method, "pairs_checked": len(pairs),
                             "selected": int(selected.sum()), "tasks_checked": len(routes["queries"]),
-                            "routes_found": found, "strictly_supported_routes": int(strict)})
+                            "routes_found": found, "strictly_supported_routes": int(strict),
+                            "pair_categories": {name: {"candidates": int(mask.sum()),
+                                "selected": int(np.count_nonzero(mask & selected))}
+                                for name, mask in categories.items()}})
     return {"status": "passed", "blocks": records,
             "scope": "independent pose loading, threshold decisions, actual temporal edges and selected identity hypotheses;no_new_physical_execution"}
 

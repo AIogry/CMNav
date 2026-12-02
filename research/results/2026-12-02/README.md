@@ -1,6 +1,6 @@
 # CMNav 双方向研究结果（2026-12-02）
 
-实际实验及数值复核已完成；POCML 正文精读尚未完成，整个 goal 不标记为全部达成。
+实际实验、数值复核及指定文献核对已完成。POCML 阅读对象为取得的 OpenReview 投稿修订版，未冒称期刊终版或算法复现。最终 Git 交付核验见备份目录的 `final-delivery-receipt.json`。
 
 - [完整报告](REPORT.md)：科学解释、必要推导、学生说明、正负结果与下一步判断。
 - [执行记录](execution-notes.md)与[方法核对](related-work.md)：实际实现、信息权限、文献边界。
@@ -21,3 +21,5 @@
 后续代码和本包推送到现有 `proto/pipeline` 分支。推送后的确切远端身份由本地备份目录的 `delivery-receipt.json` 记录，不把配置准备或本地提交当作远端成功。
 
 补充验收发现原报告缺少查询长度分组，现已补齐：见报告第 8 节、`tables/query_length_strata.csv`、`tables/primary_failure_stages.csv`、`tables/visual_pair_categories.csv` 和 `tables/bank_storage.csv`。原运行未重训，旧归档保留，新增产物另有增量归档。最新推送回执为备份目录中的 `delivery-receipt-after-breakdowns.json`。
+
+用户授权网页验证后，POCML 全文已取得并精读。方法笔记已更新：它已实现动作—观测序列上的状态信念与结构学习；双隧道案例使用给定策略，未证明自主大图规划或真实视觉导航。下一阶段 CML 模型基线优先复现 POCML，小型离散复现与视觉扩展分别报告。原 PDF 和页面仅在本地文献增量归档中保存。

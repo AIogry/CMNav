@@ -17,7 +17,7 @@
   "restoration": "Extract into an empty directory. This increment contains the study, sources, features, checkpoints and local reports. Original MP3D assets and earlier results are in the base archive. Git history and the lightweight export are preserved separately in repository.bundle after final commits.",
   "offsite_backup": false,
   "deleted_or_moved_originals": false,
-  "goal_remaining": "POCML_full_text_reading",
+  "goal_remaining": null,
   "supplements": [
     {
       "schema": "cmnav.study_supplement.v1",
@@ -38,6 +38,20 @@
       "previous_archives_replaced": false,
       "purpose": "required query-length and failure/visual/storage breakdowns omitted from earlier presentation",
       "restore_order": "base archive, study archive, this supplement, each at its declared root in an empty recovery tree; never extract over the live worktree"
+    },
+    {
+      "archive": "/home/eai/Navigation/.research_backups/CMNav/2026-12-02_study_6cc877e8/pocml-literature-supplement.tar.zst",
+      "bytes": 4428862,
+      "sha256": "c220ec143c1fbbcd13d7c513dbd371e8a5c4a819ff3b2aeec9417dc2baa559db",
+      "members": [
+        "outputs/two_track_study/20261201T165612Z_10649cde/pocml_fulltext_review",
+        "docs/12-02"
+      ],
+      "verified_at": "2026-12-02T00:45:16.684528+00:00",
+      "verification": "native tar --compare against all members; exit 0",
+      "scope": "POCML source PDF, full text, rendered pages, review metadata and updated local reports",
+      "raw_paper_in_Git": false,
+      "previous_archives_replaced": false
     }
   ]
 }

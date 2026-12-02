@@ -1,0 +1,46 @@
+{
+  "obtained_at": "2026-12-02T00:40:00.472607+00:00",
+  "source": "https://openreview.net/pdf?id=Oq8bDXRf4F",
+  "forum": "https://openreview.net/forum?id=Oq8bDXRf4F",
+  "downloaded_from_visible_Download_PDF_link": true,
+  "user_captcha_authorization": "允许尝试网页验证",
+  "captcha_completed_via_keyboard": true,
+  "pages": 12,
+  "bytes": 2038625,
+  "sha256": "b984dc86ca2a150c94753425d8ce90a423161270e452e9ac6b81b3d86eea4530",
+  "version": "OpenReview submission PDF, generated 2024-11-28; journal final version not asserted",
+  "status": "full_text_review_completed",
+  "review_completed_at": "2026-12-02T00:45:16.670102+00:00",
+  "text_pages_read": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "visual_pages_inspected": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    12
+  ],
+  "source_version_scope": "OpenReview submission revision only; journal-final text not claimed",
+  "review_scope": "state superposition and binding; memory and local updates; random-walk prediction; zero-shot memory adaptation and known initial state; supplied navigation policy; limitations and overlaps",
+  "key_findings": {
+    "pages_3_to_6": "RFF state mixture, shared-action binding, expected-count associative memory and local next-observation learning",
+    "page_8": "Same-structure relabeling; exploration populates memory; initial states provided in both trajectories",
+    "pages_9_to_10": "Two-tunnel case supplies a policy; does not evaluate autonomous learned large-graph planning",
+    "page_12": "Simple environments, discrete observations and environment-provided affordances"
+  },
+  "reproduction_completed": false
+}

@@ -14,10 +14,14 @@
   "POCML": {
     "doi": "10.1016/j.iswa.2025.200551",
     "openreview_id": "Oq8bDXRf4F",
-    "read_scope": "abstract_and_publication_metadata_only",
+    "read_scope": "state superposition and binding; memory and local updates; random-walk prediction; zero-shot memory adaptation and known initial state; supplied navigation policy; limitations and overlaps",
     "publisher_full_api": "401 AUTHENTICATION_ERROR Invalid API Key",
     "openreview_pdf_api": "403 ChallengeRequiredError",
-    "captcha_permission": "pending_explicit_user_reply",
-    "full_text_reading_completed": false
+    "captcha_permission": "explicitly_authorized_and_completed",
+    "full_text_reading_completed": true,
+    "full_text_source": "/home/eai/Navigation/CMNav/outputs/two_track_study/20261201T165612Z_10649cde/pocml_fulltext_review/POCML_OpenReview_revision.pdf",
+    "full_text_sha256": "b984dc86ca2a150c94753425d8ce90a423161270e452e9ac6b81b3d86eea4530",
+    "version": "OpenReview submission revision only; journal-final text not claimed",
+    "prior_API_failures_are_historical": true
   }
 }

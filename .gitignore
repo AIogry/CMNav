@@ -1,5 +1,6 @@
 .env/
 .env-gpu/
+.environments/
 .venv/
 .cache/
 data/*

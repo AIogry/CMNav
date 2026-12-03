@@ -8,23 +8,23 @@ dimension, seed, checkpoint, noise level or output run does not need a new scrip
 From the CMNav checkout, using the environment belonging to this worktree:
 
 ```bash
-.env/bin/python -m cmnav experiment --list
-.env/bin/python -m cmnav experiment --config configs/experiments/train_gcml_3000.yaml --describe
-.env/bin/python -m cmnav experiment --config configs/experiments/train_gcml_5000.yaml --describe
+.environments/cmnav/bin/python -m cmnav experiment --list
+.environments/cmnav/bin/python -m cmnav experiment --config configs/experiments/train_gcml_3000.yaml --describe
+.environments/cmnav/bin/python -m cmnav experiment --config configs/experiments/train_gcml_5000.yaml --describe
 ```
 
 `--describe` only resolves and displays configuration. It does not import a
 model, train, evaluate, create an output directory or reserve a GPU. The two
 examples use the same replay training implementation with different parameters.
 Before an actual run, choose a new output path; existing training outputs are
-refused. To execute a GPU configuration, use `.env-gpu/bin/python` and omit
+refused. To execute a GPU configuration, use `.environments/cmnav-gpu/bin/python` and omit
 `--describe`. CUDA availability is required when CUDA is requested.
 
 Direct invocation and operation-specific help also use the same registry:
 
 ```bash
-.env/bin/python -m cmnav experiment --operation train-gcml --profile replay -- --help
-.env/bin/python -m cmnav experiment --operation report --profile mechanisms -- --help
+.environments/cmnav/bin/python -m cmnav experiment --operation train-gcml --profile replay -- --help
+.environments/cmnav/bin/python -m cmnav experiment --operation report --profile mechanisms -- --help
 ```
 
 The JSON/YAML schema contains `schema_version: 1`, `operation`, `profile`,
@@ -182,8 +182,8 @@ high-level landmark planner. New code is split across `methods`, `memory`,
 `planning`, `data`, `evaluation` and `workflows`; no standalone script is needed.
 
 ```bash
-.env-gpu/bin/python -m cmnav experiment --config configs/experiments/calibrate_spatial_gcml.yaml --describe
-.env-gpu/bin/python -m cmnav experiment --config configs/experiments/plan_spatial_gcml.yaml --describe
+.environments/cmnav-gpu/bin/python -m cmnav experiment --config configs/experiments/calibrate_spatial_gcml.yaml --describe
+.environments/cmnav-gpu/bin/python -m cmnav experiment --config configs/experiments/plan_spatial_gcml.yaml --describe
 ```
 
 These are unexecuted example configurations using `cuda:0` and a hand-specified

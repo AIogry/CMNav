@@ -1,5 +1,11 @@
 # CMNav
 
+## 换机或接手研究
+
+- [CML / GCML 实验交接](research/CML-experiment-guide.md)汇总已经试过的训练量、维数、读出拟合、分区和噪声设置，标明建议复用的配置及对应证据。请先读这份交接，再安排新的调参实验。
+- [最新研究成果](research/results/2026-12-02/README.md)提供原报告、图表、逐种子数据与恢复清单。
+- [新服务器环境](#开始使用)列出 `cmnav`、`cmnav-gpu` 和 `cmnav-data` 的重建方法。历史配置中的数据路径需指向恢复后的资产。
+
 ## MP3D 分区与状态抽象探索（2026-11-17）
 
 `configs/experiments/partitioned_cml_mp3d.json` 将独立区域 CML、高层 Dijkstra/CML/GCML
@@ -113,7 +119,7 @@ MP3D 已获得使用资格，并已取得官方下载脚本。当前采用官方
 ```bash
 cd /home/eai/Navigation/CMNav
 # 已有默认任务清单；直接复用，不重复生成覆盖。
-.env/bin/python -m cmnav diagnose-graph-navigation \
+.environments/cmnav/bin/python -m cmnav diagnose-graph-navigation \
   --config configs/mp3d_oracle_graph.yaml \
   --plan data/navigation_plans/196ef31279f361ce1046978db4cb1fad5d4328ec1a3fadf79c00daf2cc619ecb.json
 ```
@@ -141,12 +147,12 @@ cd /home/eai/Navigation/CMNav
 训练、冻结评测、读出拟合、分析和报告通过同一能力注册表调用。后续更换维度、轮数、种子或条件时，新增配置及运行目录，复用包内实现：
 
 ```bash
-.env/bin/python -m cmnav experiment --list
-.env/bin/python -m cmnav experiment --config configs/experiments/train_gcml_3000.yaml --describe
-.env/bin/python -m cmnav experiment --operation evaluate-gcml --profile condition -- --help
+.environments/cmnav/bin/python -m cmnav experiment --list
+.environments/cmnav/bin/python -m cmnav experiment --config configs/experiments/train_gcml_3000.yaml --describe
+.environments/cmnav/bin/python -m cmnav experiment --operation evaluate-gcml --profile condition -- --help
 ```
 
-`--describe` 只展示解析结果。实际 GPU 训练使用 `.env-gpu/bin/python`，移除 `--describe`，并在配置中指定新的输出目录。两份 3000/5000 维配置是复用入口的示例，本轮整理未执行它们。
+`--describe` 只展示解析结果。实际 GPU 训练使用 `.environments/cmnav-gpu/bin/python`，移除 `--describe`，并在配置中指定新的输出目录。两份 3000/5000 维配置是复用入口的示例，本轮整理未执行它们。
 
 2026-10-26 已将 21 个训练、分析和报告脚本改为兼容入口，业务分别归入 `workflows/`、`methods/`、`evaluation/`、`analysis/`、`reporting/` 和 `runtime/`。旧文件名暂留，数据准备工具保留独立职责。统一入口保存调用配置及源码快照；协议差异仍由明确的 profile 和契约校验，不因入口统一而合并。
 
@@ -162,38 +168,40 @@ cd /home/eai/Navigation/CMNav
 
 ## 开始使用
 
-项目目录是 `/home/eai/Navigation/CMNav`。依赖安装见 [环境搭建](docs/before10-22/setup.md)，数据目录说明见 [数据准备](data/README.md)。现有 Conda 环境按路径创建，位置为 `/home/eai/Navigation/CMNav/.env`，使用 `conda activate /home/eai/Navigation/CMNav/.env` 激活。它不是一个已注册名称为 `cmnav` 的环境。目标版本为 Python 3.9、Habitat-Sim 0.3.3 headless、Habitat-Lab 0.3.3、NumPy 1.26.4，以及新增的 PyTorch 2.8.0。
+以下命令从 CMNav 根目录运行。环境集中放在本地 `.environments/`，按项目路径使用，可以直接调用各自的 `bin/python`。三个环境都使用 Python 3.9。
 
-在已配置 Habitat 的环境中，安装 CML 学习依赖：
+| 环境 | 用途 | 类型 |
+| --- | --- | --- |
+| `.environments/cmnav` | 主线基础环境，包含 Habitat 0.3.3 与 CPU 版 PyTorch 2.8.0 | Conda |
+| `.environments/cmnav-gpu` | GPU 学习、评测与分析，复用 `cmnav` 的 Habitat，另装 PyTorch 2.8.0+cu126 | Python venv |
+| `.environments/cmnav-data` | 数据采集，使用 `proto/data` 工作区的代码和独立 Conda 依赖 | Conda |
+
+本机保留 `.env`、`.env-gpu` 及数据工作区旧环境，历史命令仍可使用。新机器按下面的命令重建。数据采集环境见 [工作区说明](WORKTREES.md#independent-environments)，场景和任务文件见 [数据准备](data/README.md)。
+
+主线环境使用 [environment.yml](environment.yml) 中的 Conda 依赖，并安装固定版本的 Habitat-Lab 和 CPU 版 PyTorch：
 
 ```bash
-cd /home/eai/Navigation/CMNav
-.env/bin/python -m pip install -e '.[learning]'
+conda env create --prefix "$PWD/.environments/cmnav" --file environment.yml
+.environments/cmnav/bin/python -m pip install -r requirements-habitat.txt -e '.[dev]'
+.environments/cmnav/bin/python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0+cpu'
 ```
 
-本次采用 CPU 版 PyTorch，CML 默认 `cml_device: cpu`。重建同类环境时，可先安装 CPU wheel，再执行上面的 editable 安装：
+日常可以直接调用 `.environments/cmnav/bin/python`，也可以运行 `conda activate "$PWD/.environments/cmnav"`。CML 的计算设备和 Habitat 的渲染设备分别设置。
+
+在支持 CUDA 12.6 版 PyTorch 的机器上，从已配好的 `cmnav` 创建 `cmnav-gpu`：
 
 ```bash
-.env/bin/python -m pip install --index-url https://pypi.org/simple \
-  --extra-index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0+cpu'
-```
-
-代码支持在图导航 YAML 中独立选择 `cuda:N`，使用前需将 PyTorch 更换为匹配机器和驱动的 CUDA 构建。CML 与 Habitat 的渲染 GPU 分别管理，CPU 版 PyTorch 不改变 Habitat 原有的 GPU 1 渲染设置。需要运行完整开发测试时还需安装 `dev` 依赖。
-
-GPU 机制实验使用项目内的 `.env-gpu`，这是继承 `.env` 依赖的 Python venv，单独安装 CUDA 版 PyTorch 2.8.0。它不是 Conda 环境名称，运行时直接指定解释器即可。重建命令如下，CUDA 12.6 wheel 来自 [PyTorch 官方版本安装页](https://pytorch.org/get-started/previous-versions/)：
-
-```bash
-.env/bin/python -m venv --system-site-packages .env-gpu
-.env-gpu/bin/python -m pip install 'torch==2.8.0+cu126' --index-url https://download.pytorch.org/whl/cu126
+.environments/cmnav/bin/python -m venv --system-site-packages .environments/cmnav-gpu
+.environments/cmnav-gpu/bin/python -m pip install 'torch==2.8.0+cu126' --index-url https://download.pytorch.org/whl/cu126
 ```
 
 `scripts/train_gcml_checkpoints.py` 按运行目录的 `protocol.json` 在 CUDA 上训练并发布每 20 轮 checkpoint；`scripts/evaluate_gcml_mechanisms.py` 执行单个冻结条件；`scripts/run_gcml_gpu_mechanisms.py --run <运行目录>` 调度 GPU1 训练与 GPU0/1 评估；完成后用 `scripts/report_gcml_gpu_mechanisms.py --run <运行目录>` 汇总。GCML 张量运算要求 CUDA，设备不可用时直接失败。CPU 仍负责仿真控制、日志和文件存储，Dijkstra 使用常规图搜索。驱动被沙箱隔离时，需在允许访问 NVIDIA 驱动的宿主执行环境启动。
 
 ```bash
 cd /home/eai/Navigation/CMNav
-.env/bin/python scripts/prepare_mp3d_data.py
-.env/bin/python -m cmnav doctor --config configs/mp3d_smoke.yaml --output outputs/doctor_mp3d.json
-.env/bin/python -m cmnav run --config configs/mp3d_smoke.yaml
+.environments/cmnav/bin/python scripts/prepare_mp3d_data.py
+.environments/cmnav/bin/python -m cmnav doctor --config configs/mp3d_smoke.yaml --output outputs/doctor_mp3d.json
+.environments/cmnav/bin/python -m cmnav run --config configs/mp3d_smoke.yaml
 ```
 
 `doctor` 检查包信息、episode 文件和其引用的场景资源；缺少依赖或数据时退出码为 `2`。它不会初始化 GPU、EGL 或 NavMesh。静态检查通过后，仍需实际 `run` 验证场景加载和渲染。
@@ -201,15 +209,15 @@ cd /home/eai/Navigation/CMNav
 也可先下载公开测试数据并执行渲染检查：
 
 ```bash
-.env/bin/python scripts/download_test_data.py
-.env/bin/python -m cmnav doctor --config configs/habitat_test_smoke.yaml --output outputs/doctor_habitat_test.json
-.env/bin/python -m cmnav run --config configs/habitat_test_smoke.yaml
+.environments/cmnav/bin/python scripts/download_test_data.py
+.environments/cmnav/bin/python -m cmnav doctor --config configs/habitat_test_smoke.yaml --output outputs/doctor_habitat_test.json
+.environments/cmnav/bin/python -m cmnav run --config configs/habitat_test_smoke.yaml
 ```
 
 默认配置使用 GPU `1`。如果机器只提供一张 GPU，可在运行时指定 `--gpu 0`。其他常用覆盖项为 `--episodes`、`--max-steps`、`--seed` 和 `--output-dir`：
 
 ```bash
-.env/bin/python -m cmnav run --config configs/mp3d_smoke.yaml --gpu 0 --episodes 1 --max-steps 20
+.environments/cmnav/bin/python -m cmnav run --config configs/mp3d_smoke.yaml --gpu 0 --episodes 1 --max-steps 20
 ```
 
 ## 环境检查命令的输入与协议

@@ -61,24 +61,26 @@ or disk throughput, so coordinate resource-intensive jobs separately.
 
 ## Independent environments
 
-The pipeline uses `/home/eai/Navigation/CMNav/.env`. The data checkout uses
-`/home/eai/Navigation/CMNav/.worktrees/proto-data/.env` and can manage its own
-dependencies. Do not install or upgrade packages in the other checkout's env.
+The project keeps its local environments under `.environments/` in the
+pipeline root. Use `cmnav` for the pipeline, `cmnav-gpu` for GPU work and
+`cmnav-data` for collection. `cmnav-data` is a separate Conda environment and
+its editable CMNav installation points at the `proto/data` checkout.
 
-To create the data environment once, when its target does not already exist:
+From the pipeline root, with the data checkout already present, create the
+data environment on a new machine with:
 
 ```bash
-conda create --prefix /home/eai/Navigation/CMNav/.worktrees/proto-data/.env \
-  --clone /home/eai/Navigation/CMNav/.env --copy
+conda env create --prefix "$PWD/.environments/cmnav-data" \
+  --file .worktrees/proto-data/environment.yml
 
-/home/eai/Navigation/CMNav/.worktrees/proto-data/.env/bin/python -m pip install \
-  --no-deps --no-build-isolation -e /home/eai/Navigation/CMNav/.worktrees/proto-data
+.environments/cmnav-data/bin/python -m pip install \
+  -r .worktrees/proto-data/requirements-habitat.txt -e '.worktrees/proto-data[dev]'
 ```
 
-Use Conda's cloning mechanism instead of a plain directory copy. Reinstalling
-the editable project is required because the original installation references
-the pipeline checkout's `src/`. Run commands using the environment belonging
-to the checkout, preferably its explicit `.env/bin/python` path.
+Run collection commands from the data checkout using the full path to
+`.environments/cmnav-data/bin/python` under the pipeline root. The old `.env`
+paths are still available on the original machine for historical commands.
+Use the [pipeline setup](README.md#开始使用) to create `cmnav` and `cmnav-gpu`.
 
 Record dependency changes with each dataset release. Separate environments
 allow different package versions; reproducibility still requires recording

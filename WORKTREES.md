@@ -41,7 +41,8 @@ interoperable dataset deliveries.
 - Data-agent data: `/home/eai/Navigation/CMNav/.worktrees/proto-data/data`.
 - Each checkout writes its own `outputs/` and unique run directories.
 - Existing scene assets and official task files may be shared as read-only
-  inputs through absolute paths in ignored `configs/*.local.yaml` files.
+  inputs through absolute paths in local configs. Git ignores `*.local.yaml`,
+  `*.local.yml` and `*.local.json` at every depth under `configs/`.
 - Do not symlink the entire `data/` directory to the other checkout.
 - Keep the data checkout's `project_root` pointing to its own root. The current
   collection implementation requires output and plan paths under that root's
@@ -61,24 +62,12 @@ or disk throughput, so coordinate resource-intensive jobs separately.
 
 ## Independent environments
 
-The pipeline uses `/home/eai/Navigation/CMNav/.env`. The data checkout uses
-`/home/eai/Navigation/CMNav/.worktrees/proto-data/.env` and can manage its own
-dependencies. Do not install or upgrade packages in the other checkout's env.
-
-To create the data environment once, when its target does not already exist:
-
-```bash
-conda create --prefix /home/eai/Navigation/CMNav/.worktrees/proto-data/.env \
-  --clone /home/eai/Navigation/CMNav/.env --copy
-
-/home/eai/Navigation/CMNav/.worktrees/proto-data/.env/bin/python -m pip install \
-  --no-deps --no-build-isolation -e /home/eai/Navigation/CMNav/.worktrees/proto-data
-```
-
-Use Conda's cloning mechanism instead of a plain directory copy. Reinstalling
-the editable project is required because the original installation references
-the pipeline checkout's `src/`. Run commands using the environment belonging
-to the checkout, preferably its explicit `.env/bin/python` path.
+Use the independent Conda environment `cmnav-data` for collection. For a
+standalone data checkout, create it under that checkout's `.environments/`
+using the [setup instructions](README.md#开始使用). If the pipeline checkout
+already hosts `cmnav-data`, use its full interpreter path. Install the
+editable package from the data checkout on the machine where it will run.
+Each checkout manages its own dependencies.
 
 Record dependency changes with each dataset release. Separate environments
 allow different package versions; reproducibility still requires recording

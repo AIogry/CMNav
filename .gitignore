@@ -1,4 +1,5 @@
 .env/
+.environments/
 .venv/
 .cache/
 data/*
@@ -11,6 +12,8 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
-configs/*.local.yaml
+configs/**/*.local.yaml
+configs/**/*.local.yml
+configs/**/*.local.json
 docs/
 .worktrees/

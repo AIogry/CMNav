@@ -2,6 +2,8 @@
 
 本 checkout 为 `proto/data`。最新完成 2026-11-17 采集质量 Goal：19 个路段案例的上限诊断、pRb 三 seed 的路标16→32同预算对照，新增72条物理轨迹；370个新机制任务和37个旧任务的新证据均实际重放通过。参数决策、消费入口及标签边界见 [采集质量报告](DATA_QUALITY_REPORT.md)。此前两个大场景的6/12/24条对照见 [预算实验报告](DATA_BUDGET_REPORT.md)，四场景基线见 [扩展报告](DATA_SCALE_REPORT.md)，原始开发版见 [研究数据交付](DATA_DELIVERY.md)，规则见 [研究数据协议](DATA_PROTOCOL.md)。
 
+换服务器或在不同目录使用本分支时，先看 [采集环境](#开始使用) 和 [各机器的本地路径](#各机器的本地路径)。
+
 CMNav 是面向 CML / GCML 视觉导航研究的代码框架。现有环境检查可在 Habitat 中运行 RGB-D PointNav episode；第二阶段已加入固定起点的探索采集、完整轨迹离线读取和场景记忆快照接口。
 
 **本数据分支不包含主线最新的 GCML 训练与导航实现。** 以下基础框架说明保留早期开发背景；研究采集的当前状态以顶部报告与协议为准。随机策略仅用于检查环境和数据流，其成功率不能作为研究结论。
@@ -24,13 +26,20 @@ MP3D 已获得使用资格，并已取得官方下载脚本。当前采用官方
 
 ## 开始使用
 
-项目目录是 `/home/eai/Navigation/CMNav`。依赖安装见 [环境搭建](docs/setup.md)，数据目录说明见 [数据准备](data/README.md)。现有 Conda 环境按路径创建，位置为 `/home/eai/Navigation/CMNav/.env`，使用 `conda activate /home/eai/Navigation/CMNav/.env` 激活。它不是一个已注册名称为 `cmnav` 的环境。目标版本为 Python 3.9、Habitat-Sim 0.3.3 headless、Habitat-Lab 0.3.3、NumPy 1.26.4。
+以下命令从当前 `proto/data` 检出目录运行。独立检出时，可以在本项目下重建 `cmnav-data`。依赖包括 Python 3.9、Habitat-Sim 0.3.3 headless、Habitat-Lab 0.3.3 和 NumPy 1.26.4。场景和任务见 [数据准备](data/README.md)。
 
 ```bash
-cd /home/eai/Navigation/CMNav
-.env/bin/python scripts/prepare_mp3d_data.py
-.env/bin/python -m cmnav doctor --config configs/mp3d_smoke.yaml --output outputs/doctor_mp3d.json
-.env/bin/python -m cmnav run --config configs/mp3d_smoke.yaml
+conda env create --prefix "$PWD/.environments/cmnav-data" --file environment.yml
+.environments/cmnav-data/bin/python -m pip install -r requirements-habitat.txt -e '.[dev]'
+conda activate "$PWD/.environments/cmnav-data"
+```
+
+若已按主线说明将 `cmnav-data` 建在主线根目录下，可以激活那个环境。采集环境里的 `cmnav` 应安装自当前的 `proto/data` 检出目录。激活后可按下例准备或检查资源：
+
+```bash
+python scripts/prepare_mp3d_data.py
+python -m cmnav doctor --config configs/mp3d_smoke.yaml --output outputs/doctor_mp3d.json
+python -m cmnav run --config configs/mp3d_smoke.yaml
 ```
 
 `doctor` 检查包信息、episode 文件和其引用的场景资源；缺少依赖或数据时退出码为 `2`。它不会初始化 GPU、EGL 或 NavMesh。静态检查通过后，仍需实际 `run` 验证场景加载和渲染。
@@ -38,15 +47,15 @@ cd /home/eai/Navigation/CMNav
 也可先下载公开测试数据并执行渲染检查：
 
 ```bash
-.env/bin/python scripts/download_test_data.py
-.env/bin/python -m cmnav doctor --config configs/habitat_test_smoke.yaml --output outputs/doctor_habitat_test.json
-.env/bin/python -m cmnav run --config configs/habitat_test_smoke.yaml
+python scripts/download_test_data.py
+python -m cmnav doctor --config configs/habitat_test_smoke.yaml --output outputs/doctor_habitat_test.json
+python -m cmnav run --config configs/habitat_test_smoke.yaml
 ```
 
 默认配置使用 GPU `1`。如果机器只提供一张 GPU，可在运行时指定 `--gpu 0`。其他常用覆盖项为 `--episodes`、`--max-steps`、`--seed` 和 `--output-dir`：
 
 ```bash
-.env/bin/python -m cmnav run --config configs/mp3d_smoke.yaml --gpu 0 --episodes 1 --max-steps 20
+python -m cmnav run --config configs/mp3d_smoke.yaml --gpu 0 --episodes 1 --max-steps 20
 ```
 
 ## 环境检查命令的输入与协议
@@ -91,6 +100,24 @@ CMNav/
 ```
 
 YAML 中的 `project_root` 相对 **YAML 所在目录** 解析；`episodes_path`、`scenes_dir`、可选的 `scene_dataset_config` 和 `output_dir` 再相对 `project_root` 解析。MP3D 显式加载官方场景配置，以记录资源关联与坐标约定。默认配置中的 `project_root: ..` 指向 CMNav。`episodes_path` 支持 `{split}` 占位符。命令行 `--config` 相对当前工作目录解析。
+
+### 各机器的本地路径
+
+两台服务器可以把 `proto/data` 放到不同目录。共享配置保留相对路径。场景或任务放在外部磁盘时，把基础配置和采集配置分别复制到原目录，使用 `.local.yaml` 文件名：
+
+```bash
+cp -n configs/mp3d_smoke.yaml configs/mp3d_smoke.local.yaml
+cp -n configs/mp3d_collect.yaml configs/mp3d_collect.local.yaml
+```
+
+在基础配置副本里填写本机的 `dataset.scenes_dir`、`dataset.episodes_path`、`dataset.scene_dataset_config`，需要时调整 `environment.gpu_device_id`。保留 `project_root: ..` 指向本机采集检出目录。在采集副本中把 `base_config` 改成 `mp3d_smoke.local.yaml`。研究采集的 `oracle_collection.yaml` 也可以按同样方式创建本机副本。
+
+```bash
+python -m cmnav doctor --config configs/mp3d_smoke.local.yaml
+python -m cmnav plan-collection --config configs/mp3d_collect.local.yaml
+```
+
+采集计划和新轨迹写入当前采集检出目录的 `data/`。Git 会忽略 `configs/` 各层的 `*.local.yaml`、`*.local.yml` 和 `*.local.json`。历史计划与清单保留原样。换机后如需重新采集，按本机配置生成新计划。批量采集的本机 JSON 规格也可放在 `configs/` 中并以 `*.local.json` 命名，通过 `--spec` 显式选用。
 
 ## 环境检查运行产物
 

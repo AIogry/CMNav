@@ -35,6 +35,13 @@ produce multiple arguments, `true` adds a flag and `false`/`null` omits it. Only
 registered operations can be selected. Configurations do not import modules or
 execute shell fragments.
 
+For machine-specific paths, keep an explicitly selected `*.local.yaml`,
+`*.local.yml`, or `*.local.json` copy under `configs/`. Git ignores those files
+at every depth. Keep the copy beside the shared config so its relative
+`working_directory` stays valid. If the protocol contains the local paths,
+point `options.protocol` at the local protocol copy as well. See the
+[per-machine path guide](../README.md#各机器的本地路径).
+
 Each actual dispatch records the resolved invocation, configuration and package
 source snapshot under `outputs/experiment_invocations/<run_id>/`. The snapshot
 includes Python sources, packaging metadata and public JSON/YAML definitions in

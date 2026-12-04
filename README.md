@@ -4,7 +4,7 @@
 
 - [CML / GCML 实验交接](research/CML-experiment-guide.md)汇总已经试过的训练量、维数、读出拟合、分区和噪声设置，标明建议复用的配置及对应证据。请先读这份交接，再安排新的调参实验。
 - [最新研究成果](research/results/2026-12-02/README.md)提供原报告、图表、逐种子数据与恢复清单。
-- [新服务器环境](#开始使用)列出 `cmnav`、`cmnav-gpu` 和 `cmnav-data` 的重建方法。历史配置中的数据路径需指向恢复后的资产。
+- [新服务器环境](#开始使用)列出 `cmnav`、`cmnav-gpu` 和 `cmnav-data` 的重建方法。不同机器的数据和模型放置方式见 [各机器的本地路径](#各机器的本地路径)。
 
 ## MP3D 分区与状态抽象探索（2026-11-17）
 
@@ -263,6 +263,24 @@ CMNav/
 ```
 
 YAML 中的 `project_root` 相对 **YAML 所在目录** 解析；`episodes_path`、`scenes_dir`、可选的 `scene_dataset_config` 和 `output_dir` 再相对 `project_root` 解析。MP3D 显式加载官方场景配置，以记录资源关联与坐标约定。默认配置中的 `project_root: ..` 指向 CMNav。`episodes_path` 支持 `{split}` 占位符。命令行 `--config` 相对当前工作目录解析。
+
+### 各机器的本地路径
+
+两台机器可以把同一分支克隆到不同目录。共享配置尽量用相对路径。`cmnav experiment` 从配置文件所在的位置解析 `working_directory`，随后在该工作目录执行实验。Habitat 配置中的 `project_root` 也从配置文件所在的位置解析。
+
+如果场景、数据或模型放在各机器自己的磁盘目录，从共享配置复制一份到**同一目录**，将后缀改成 `.local.yaml`、`.local.yml` 或 `.local.json`，然后只在副本中填写本机路径。Git 会忽略 `configs/` 各层的这些文件。执行时用 `--config` 显式选择副本。
+
+例如，在 CMNav 根目录为 Habitat 检查准备本机配置：
+
+```bash
+cp -n configs/mp3d_smoke.yaml configs/mp3d_smoke.local.yaml
+# 在本机副本中设置 dataset.scenes_dir、dataset.episodes_path 和 dataset.scene_dataset_config
+.environments/cmnav/bin/python -m cmnav doctor --config configs/mp3d_smoke.local.yaml
+```
+
+如果路径写在实验引用的协议中，也在 `configs/contracts/` 制作本机副本，再让 `configs/experiments/` 下的本机调用配置通过 `options.protocol` 指向它。保留已有的输入校验值，并为新运行指定新输出目录。部分工作流要求输出留在本仓库的 `outputs/` 内。
+
+历史运行的配置、轨迹清单和模型清单可能记录了原机器的绝对路径。复用时从 [研究归档](research/results/2026-12-02/README.md) 恢复对应资产，按需要在本机副本中调整引用。原始记录保留作为来源证据。
 
 ## 环境检查运行产物
 

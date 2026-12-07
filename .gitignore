@@ -3,8 +3,10 @@
 .environments/
 .venv/
 .cache/
-data/*
-!data/README.md
+# Track reviewed setup files explicitly. Local data and upstream downloads stay ignored.
+/data/*
+!/data/README.md
+!/data/mp3d_sources.json
 outputs/*
 !outputs/.gitkeep
 __pycache__/

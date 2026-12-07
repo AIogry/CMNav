@@ -1,0 +1,15 @@
+{
+  "access_request_url": "https://niessner.github.io/Matterport/#download",
+  "habitat_download_guide_url": "https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/DATASETS.md#matterport3d-mp3d-dataset",
+  "example_scene": {
+    "scene_id": "17DRP5sb8fy",
+    "name": "mp3d_example_v1.1.zip",
+    "url": "https://dl.fbaipublicfiles.com/habitat/mp3d/mp3d_example_v1.1.zip",
+    "bytes": 67765004
+  },
+  "pointnav_v1": {
+    "name": "pointnav_mp3d_v1.zip",
+    "url": "https://dl.fbaipublicfiles.com/habitat/data/datasets/pointnav/mp3d/v1/pointnav_mp3d_v1.zip",
+    "bytes": 418680926
+  }
+}

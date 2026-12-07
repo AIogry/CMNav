@@ -43,9 +43,32 @@ python -m cmnav.research_data audit --run "$run_dir" --output "$run_dir/quality.
 
 检查 `dataset.json` 的状态、动作数、reset 数和轨迹清单，并用审计确认每条轨迹的动作与观测对齐。短跑用于验收环境与记录流程，正式批次的场景、种子和预算另行冻结。需要生成开发任务或交付已有批次时，继续使用 `tasks`、`replay`、`freeze`、`verify`。`oracle_waypoints_v1` 使用 NavMesh 和真值位姿协助采集，学习轨迹和真值审计分开保存。完整数据契约见 `proto/data` 根目录的 `DATA_PROTOCOL.md` 和 `DATA_DELIVERY.md`。
 
-扩展到其他场景时，为每个场景准备对应的 Habitat 资产和 PointNav episode 主文件及其分片。在基础配置副本中指定 `dataset.scene_ids`、`dataset.scenes_dir`、`dataset.scene_dataset_config` 和 `dataset.episodes_path`，创建新的计划。历史扩展脚本 `prepare_research_scenes.py` 的默认输入路径指向原机器，单场景开工不依赖它。
+扩展到其他场景时，使用下面的 [官方下载和安装步骤](#用官方下载器准备其他-mp3d-场景)。
 
-交接时共享仓库、配置模板、所需场景 ID 和采集预算即可。使用旧数据做对照时，通过批准的渠道单独提供对应的封存批次及清单。原始场景、任务包、RGB-D、官方下载脚本和真值审计留在本地，按项目的数据交付约定分发。带本机路径的 `*.local.yaml` 与生成的计划、采集产物继续由 Git 忽略。
+主线 Git 通过白名单跟踪本说明和 [MP3D 下载来源配置](mp3d_sources.json)。可执行的数据准备工具在 `scripts/`，采集模板在 `proto/data` 分支的 `configs/oracle_collection.yaml`。本机下载、任务包、原始轨迹、真值审计、生成的计划及 `*.local.yaml` 保持本地存放。使用旧数据做对照时，另行提供对应的封存批次及清单。
+
+## 用官方下载器准备其他 MP3D 场景
+
+1. 按 [Matterport3D 官方下载页](https://niessner.github.io/Matterport/#download)申请数据访问，并使用获准渠道提供的 `download_mp.py`。将脚本保存在本机，例如 `data/downloads/matterport/download_mp.py`。Habitat 需要转换后的场景 ZIP，命令参数以获准渠道提供的脚本 `--help` 为准。当前项目使用的脚本接受 `--task_data habitat`，需要独立的 Python 2.7 环境。参见 [Habitat-Sim v0.3.3 数据说明](https://github.com/facebookresearch/habitat-sim/blob/v0.3.3/DATASETS.md#matterport3d-mp3d-dataset)。
+
+   ```bash
+   python2.7 data/downloads/matterport/download_mp.py \
+     -o /path/to/local/mp3d-downloads --task_data habitat
+   ```
+
+   等 Habitat ZIP 下载完成。当这一版脚本提示继续下载原始扫描时，按 `Ctrl-C` 停在该提示。得到的文件通常是 `/path/to/local/mp3d-downloads/v1/tasks/mp3d_habitat.zip`。
+
+2. 从 **`proto/pipeline` 检出根目录** 用项目的 Python 3 准备工具安装场景。第一条命令准备示例场景、场景配置和完整 PointNav 任务包，第二条命令从本机 ZIP 提取指定训练场景和对应任务分片。换场景时替换 `--scene` 的值。ZIP 可以一直保存在仓库外。
+
+   ```bash
+   python3 scripts/prepare_mp3d_data.py
+   python3 scripts/prepare_mp3d_data.py --scene pRbA3pwrgk9 \
+     --habitat-archive /path/to/local/mp3d-downloads/v1/tasks/mp3d_habitat.zip
+   ```
+
+3. 回到 `proto/data` 检出，更新 `configs/mp3d_smoke.local.yaml` 中的 `dataset.scene_ids`，并用绝对路径将 `dataset.scenes_dir`、`dataset.scene_dataset_config` 和 `dataset.episodes_path` 指向上一步安装后的数据。`project_root` 和采集输出继续指向数据检出。先运行 `doctor`，再用同一份本机采集配置生成新计划并采集。
+
+本机的 `.worktrees/proto-data/` 是 Git 为 `proto/data` 分支建立的额外检出目录。它能和主检出并行工作，也有自己的 `data/`。在新机器可以直接克隆 `proto/data` 到同级的 `CMNav-data/`，目录名可自行选择。Git 推送传输已提交的内容，本机的 `.worktrees/` 和生成的数据由主线忽略规则排除。参见 [工作区约定](../WORKTREES.md)。
 
 ## PointNav 场景划分与 CMNav 评测协议
 

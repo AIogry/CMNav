@@ -45,7 +45,7 @@ python -m cmnav.research_data audit --run "$run_dir" --output "$run_dir/quality.
 
 扩展到其他场景时，使用下面的 [官方下载和安装步骤](#用官方下载器准备其他-mp3d-场景)。
 
-主线 Git 通过白名单跟踪本说明和 [MP3D 下载来源配置](mp3d_sources.json)。可执行的数据准备工具在 `scripts/`，采集模板在 `proto/data` 分支的 `configs/oracle_collection.yaml`。本机下载、任务包、原始轨迹、真值审计、生成的计划及 `*.local.yaml` 保持本地存放。使用旧数据做对照时，另行提供对应的封存批次及清单。
+`proto/pipeline` 和 `proto/data` 都通过白名单跟踪本说明和 [MP3D 下载来源配置](mp3d_sources.json)。可执行的数据准备工具在 `scripts/`，采集模板在 `proto/data` 分支的 `configs/oracle_collection.yaml`。本机下载、任务包、原始轨迹、真值审计、生成的计划及 `*.local.yaml` 保持本地存放。使用旧数据做对照时，另行提供对应的封存批次及清单。
 
 ## 用官方下载器准备其他 MP3D 场景
 
@@ -58,7 +58,7 @@ python -m cmnav.research_data audit --run "$run_dir" --output "$run_dir/quality.
 
    等 Habitat ZIP 下载完成。当这一版脚本提示继续下载原始扫描时，按 `Ctrl-C` 停在该提示。得到的文件通常是 `/path/to/local/mp3d-downloads/v1/tasks/mp3d_habitat.zip`。
 
-2. 从 **`proto/pipeline` 检出根目录** 用项目的 Python 3 准备工具安装场景。第一条命令准备示例场景、场景配置和完整 PointNav 任务包，第二条命令从本机 ZIP 提取指定训练场景和对应任务分片。换场景时替换 `--scene` 的值。ZIP 可以一直保存在仓库外。
+2. 从 **`proto/data` 检出根目录** 用项目的 Python 3 准备工具安装场景。第一条命令准备示例场景、场景配置和完整 PointNav 任务包，第二条命令从本机 ZIP 提取指定训练场景和对应任务分片。换场景时替换 `--scene` 的值。ZIP 可以一直保存在仓库外。如果主工作区统一管理场景资产，也可以在 `proto/pipeline` 运行相同的命令。
 
    ```bash
    python3 scripts/prepare_mp3d_data.py
@@ -66,7 +66,7 @@ python -m cmnav.research_data audit --run "$run_dir" --output "$run_dir/quality.
      --habitat-archive /path/to/local/mp3d-downloads/v1/tasks/mp3d_habitat.zip
    ```
 
-3. 回到 `proto/data` 检出，更新 `configs/mp3d_smoke.local.yaml` 中的 `dataset.scene_ids`，并用绝对路径将 `dataset.scenes_dir`、`dataset.scene_dataset_config` 和 `dataset.episodes_path` 指向上一步安装后的数据。`project_root` 和采集输出继续指向数据检出。先运行 `doctor`，再用同一份本机采集配置生成新计划并采集。
+3. 在 `proto/data` 检出更新 `configs/mp3d_smoke.local.yaml` 中的 `dataset.scene_ids`。如果资源装在这个检出的 `data/`，其余数据路径可以沿用模板。若从另一个检出读取资源，在基础配置副本中用绝对路径设置 `dataset.scenes_dir`、`dataset.scene_dataset_config` 和 `dataset.episodes_path`。`project_root` 和采集输出继续指向数据检出。先运行 `doctor`，再用同一份本机采集配置生成新计划并采集。
 
 本机的 `.worktrees/proto-data/` 是 Git 为 `proto/data` 分支建立的额外检出目录。它能和主检出并行工作，也有自己的 `data/`。在新机器可以直接克隆 `proto/data` 到同级的 `CMNav-data/`，目录名可自行选择。Git 推送传输已提交的内容，本机的 `.worktrees/` 和生成的数据由主线忽略规则排除。参见 [工作区约定](../WORKTREES.md)。
 

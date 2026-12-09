@@ -24,8 +24,9 @@ import zlib
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path("/home/eai/Navigation/CMNav/data")
 DATA = ROOT / "data"
+_DEFAULT_SOURCE = Path("/home/eai/Navigation/CMNav/data")
+SOURCE = _DEFAULT_SOURCE if _DEFAULT_SOURCE.is_dir() else DATA
 CACHE = DATA / "downloads/research_scenes_v1"
 MANIFEST = DATA / "manifests/research_scenes_v1.json"
 SEED = 20261023

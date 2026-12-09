@@ -69,7 +69,7 @@ def validate_config(config: dict[str, Any]) -> None:
     _number(env["max_episode_steps"], "max_episode_steps", 2, integer=True)
     _number(env["forward_step_size"], "forward_step_size", 0.001)
     _number(env["turn_angle"], "turn_angle", 1, 180, integer=True)
-    _number(env["gpu_device_id"], "gpu_device_id", 0, integer=True)
+    _number(env["gpu_device_id"], "gpu_device_id", -1, integer=True)
     if env["goal_sensor"] != "fixed" or type(env["goal_dimensions"]) is not int or env["goal_dimensions"] != 3:
         raise ConfigError("Milestone 1 requires a fixed, 3D Cartesian PointGoal")
     sensor = env["rgbd"]
